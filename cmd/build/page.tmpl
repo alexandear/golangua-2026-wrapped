@@ -207,7 +207,7 @@ fmt.Println(b)</pre>
 
 <div class="card reveal quiz" data-name="TestLongestConversation" data-fact="12 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
 <p class="meta">$ go test -run TestLongestConversation</p>
-<p>Увечері 12 березня почалася найдовша безперервна розмова року. Вгадайте, скільки повідомлень вона тривала?</p>
+<p>12 березня тривала найдовша розмова. Скільки повідомлень було написано?</p>
 <div class="opts"><button>120</button><button>285</button><button data-ok>466</button><button>610</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -366,13 +366,15 @@ function story(blocks) {
   ctx.fillStyle = '#007d9c';
   ctx.fillRect(0, 0, 1080, 1920);
   ctx.textBaseline = 'top';
+  const gopher = document.querySelector('.brand img');
+  const width = 270, gopherTop = 1920 - width * gopher.naturalHeight / gopher.naturalWidth;
   let y = 120;
-  for (const {text, size, bold, mono, color = '#fff', panel} of [{text: 'GolangUA 2026 Wrapped', size: 44, bold: true}, ...blocks]) {
-    ctx.font = `${bold ? 700 : 400} ${size}px ${mono ? 'Menlo, Consolas, monospace' : '-apple-system, "Segoe UI", Arial, sans-serif'}`;
+  for (const {text, size, bold, color = '#fff', top, foot} of [{text: 'GolangUA 2026 Wrapped', size: 30, bold: true}, ...blocks]) {
+    ctx.font = `${bold ? 700 : 400} ${size}px -apple-system, "Segoe UI", Arial, sans-serif`;
     const lines = text.split('\n').flatMap(paragraph => {
       const wrapped = [''];
       // a non-breaking space keeps numbers like 4 283 on one line
-      for (const word of paragraph.replace(/(\d) (?=\d{3})/g, '$1\u00a0').split(' ')) {
+      for (const word of paragraph.replace(/(\d) (?=\d{3})/g, '$1\u00a0').split(/(?<=\S) /)) {
         const line = wrapped.at(-1), next = line ? line + ' ' + word : word;
         if (line && ctx.measureText(next).width > 880) wrapped.push(word);
         else wrapped[wrapped.length - 1] = next;
@@ -380,33 +382,30 @@ function story(blocks) {
       return wrapped;
     });
     const height = lines.length * size * 1.35;
-    if (panel) {
-      ctx.fillStyle = '#202224';
-      ctx.fillRect(60, y, 960, height + 60);
-      y += 30;
-    }
+    // variants and footers start at the same height on every picture
+    if (foot) y = gopherTop - 250;
+    y = top ?? y;
     ctx.fillStyle = color;
     lines.forEach((line, i) => ctx.fillText(line, 100, y + i * size * 1.35));
-    y += height + (panel ? 90 : 56);
+    y += height + 56;
   }
-  const gopher = document.querySelector('.brand img');
-  const width = 340, height = width * gopher.naturalHeight / gopher.naturalWidth;
-  ctx.drawImage(gopher, 60, 1920 - height, width, height);
-  ctx.font = '36px -apple-system, "Segoe UI", Arial, sans-serif';
+  ctx.drawImage(gopher, 100, gopherTop, width, 1920 - gopherTop);
+  ctx.font = '28px -apple-system, "Segoe UI", Arial, sans-serif';
   ctx.fillStyle = '#fff';
-  ctx.fillText('t.me/golang_ua_official', 560, 1840);
+  ctx.textAlign = 'right';
+  ctx.fillText('t.me/golang_ua_official', 980, 1848);
   return canvas;
 }
 function stories(quizzes) {
   const pages = [
-    [{text: $('out').textContent, size: 38, mono: true, panel: true}],
-    ...quizzes.map(q => {
-      const code = q.querySelector('pre');
+    [{text: 'Рік у цифрах', size: 60, bold: true}, {text: $('out').textContent.trim(), size: 38, top: 610}],
+    // the Go code quiz makes no sense as a picture
+    ...quizzes.filter(q => q.dataset.name !== 'TestAppend').map(q => {
+      const texts = selector => [...q.querySelectorAll(selector)].map(b => b.textContent);
       return [
         {text: q.querySelector(':scope > p:not(.meta, .note)').textContent, size: 60, bold: true},
-        ...code ? [{text: code.textContent, size: 40, mono: true, panel: true}] : [],
-        {text: [...q.querySelectorAll('[data-ok]')].map(b => b.textContent).join('\n'), size: 80, bold: true, color: '#b4e6f7'},
-        {text: q.dataset.fact, size: 48},
+        {text: texts('.opts button').map(t => '• ' + t).join('\n'), size: 52, top: 610},
+        {text: q.dataset.fact, size: 30, color: '#b4e6f7', foot: true},
       ];
     }),
   ];
@@ -593,17 +592,17 @@ const month = n => `${monthFmt.format(Date.UTC(2026, months.indexOf(n)))}, ${plu
 const [weekday, weekdayN] = [...weekdays].sort((a, b) => b[1] - a[1])[0];
 $('out').textContent = [
   '',
-  `повідомлень за рік: ${fmt(D.days.reduce((sum, [n]) => sum + n, 0))}`,
-  `учасників, які написали хоч щось: ${fmt(D.authors)}`,
+  `Повідомлень за рік: ${fmt(D.days.reduce((sum, [n]) => sum + n, 0))}`,
+  `Учасників, які написали хоч щось: ${fmt(D.authors)}`,
   '',
-  'активність в каналах:',
+  'Активність в каналах:',
   ...D.channels.map(([name, share]) => `  ${name}: ${share.toFixed(1)}%`),
   '',
-  `активний місяць: ${month(Math.max(...months))}`,
-  `спокійний місяць: ${month(Math.min(...months))}`,
-  `повна тиша: нуль повідомлень за ${D.days.filter(([n]) => !n).length} днів`,
-  `найактивніший день тижня: ${weekday}, ${plural(weekdayN)}`,
-  `піковий час, щоб поспілкуватися: ${D.peakHour[0]}:00, ${plural(D.peakHour[1])}`,
+  `Активний місяць: ${month(Math.max(...months))}`,
+  `Спокійний місяць: ${month(Math.min(...months))}`,
+  `Повна тиша: нуль повідомлень за ${D.days.filter(([n]) => !n).length} днів`,
+  `Найактивніший день тижня: ${weekday}, ${plural(weekdayN)}`,
+  `Піковий час, щоб поспілкуватися: ${D.peakHour[0]}:00, ${plural(D.peakHour[1])}`,
 ].join('\n');
 
 document.querySelector('.bottom').prepend(document.querySelector('.brand img').cloneNode());
