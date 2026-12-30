@@ -207,7 +207,7 @@ fmt.Println(b)</pre>
 
 <div class="card reveal quiz" data-name="TestLongestConversation" data-fact="12 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
 <p class="meta">$ go test -run TestLongestConversation</p>
-<p>Увечері 12 березня почалася найдовша безперервна розмова року. Скільки повідомлень у ній було?</p>
+<p>Увечері 12 березня почалася найдовша безперервна розмова року. Вгадайте, скільки повідомлень вона тривала?</p>
 <div class="opts"><button>120</button><button>285</button><button data-ok>466</button><button>610</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -219,20 +219,31 @@ fmt.Println(b)</pre>
 <ol class="posts" id="talks"></ol>
 </div>
 
-<div class="card reveal quiz" data-name="TestMostReactions" data-fact="@alexandear отримав 4 283 реакції. @baibula наступний з 3 672.">
+<div class="card reveal quiz" data-name="TestMostReactions" data-fact="@alexandear отримав 4 289 реакцій 🔥 @baibula наступний з 3 672 👏">
 <p class="meta">$ go test -run TestMostReactions</p>
-<p>Хто отримав найбільше реакцій у 2026 році?</p>
+<p>Хто з гоферів отримав найбільше реакцій на свої повідомлення? ❤️</p>
 <div class="opts"><button>Микола С. @Ox101010</button><button>Олег Б. @baibula</button><button data-ok>Олександр Р. @alexandear</button><button>Андрій Д. @andrsj</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
 <div data-after="TestMostReactions" hidden>
-<div class="card reveal"><h3>Хто отримав найбільше реакцій</h3><div id="reacted"></div><p class="note">Скільки реакцій отримали за рік.</p></div>
+<div class="card reveal"><h3>Хто отримав найбільше реакцій ❤️</h3><div id="reacted"></div><p class="note">Скільки реакцій отримали за рік. Найчастіше в чаті ставили 😁 👍 🤣 🔥 ❤️</p></div>
 </div>
 
-<div class="card reveal quiz" data-name="TestTopAuthor" data-fact="@Ox101010 написав 5 200 повідомлень, це 13.9% усього чату. @andrsj відстав на 393 повідомлення.">
+<div class="card reveal quiz" data-name="TestTopReactor" data-fact="Will R. поставив щонайменше 7 620 реакцій на чужі повідомлення. @andrsj наступний, у нього щонайменше 7 022.">
+<p class="meta">$ go test -run TestTopReactor</p>
+<p>Хто поставив найбільше реакцій на повідомлення інших? 👍</p>
+<div class="opts"><button>Андрій Д. @andrsj</button><button>Артем З. @we_are_boo</button><button data-ok>Will R.</button><button>Микола С. @Ox101010</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+<div data-after="TestTopReactor" hidden>
+<div class="card reveal"><h3>Хто поставив найбільше реакцій 👍</h3><div id="reactors"></div><p class="note">Скільки реакцій поставили на чужі повідомлення. Дамп зберігає не всіх, хто реагував, тому справжні числа більші.</p></div>
+</div>
+
+<div class="card reveal quiz" data-name="TestTopAuthor" data-fact="@Ox101010 написав 5 214 повідомлень, це 13.9% усього чату. @andrsj відстав на 404 повідомлення.">
 <p class="meta">$ go test -run TestTopAuthor</p>
-<p>Хто написав найбільше повідомлень у 2026 році?</p>
+<p>Хто з учасників надіслав найбільше повідомлень?</p>
 <div class="opts"><button>Андрій Д. @andrsj</button><button data-ok>Микола С. @Ox101010</button><button>Андрій Х. @xomiachuna</button><button>Олег Б. @baibula</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -245,10 +256,10 @@ fmt.Println(b)</pre>
 <section id="themes" data-name="Теми">
 <h2>Теми</h2>
 <p class="sub">Про що говорили, які AI-інструменти згадували і на які мови заглядалися.</p>
-<div class="card reveal quiz" data-name="TestPopularTopics" data-fact="Про AI та LLM говорили найбільше, далі йдуть робота й співбесіди. Війна та політика відстала лише на 5 повідомлень.">
+<div class="card reveal quiz" data-name="TestPopularTopics" data-fact="Про AI та LLM говорили найбільше, далі йдуть робота та співбесіди. Війна та політика відстала лише на 4 повідомлення.">
 <p class="meta">$ go test -run TestPopularTopics</p>
-<p>Які дві теми були найпопулярнішими? Виберіть обидві.</p>
-<div class="opts"><button>Go та інструменти</button><button data-ok>AI та LLM</button><button>Гроші та ціни</button><button>Інші мови</button><button data-ok>Робота та співбесіди</button><button>Бекенд та бази даних</button><button>Мобілізація та бронювання</button><button>Спорт і кава</button></div>
+<p>Які дві теми були найпопулярнішими? Правильним є два варіанти.</p>
+<div class="opts"><button>Go: мова та інструменти</button><button data-ok>AI та LLM: Claude, Copilot, вайбкодинг</button><button>Гроші, банки та ціни</button><button>Інші мови програмування</button><button data-ok>Робота, співбесіди та ринок праці</button><button>Бекенд, бази даних та архітектура</button><button>Мобілізація та бронювання</button><button>Війна та політика</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
@@ -257,7 +268,7 @@ fmt.Println(b)</pre>
 <div class="card reveal"><h3>Теми, які найчастіше обговорювали</h3><div id="topics"></div><p class="note">Відсотки від повідомлень із текстом. Одне повідомлення може потрапити в кілька тем. Кольорові числа показують різницю з 2025 роком у відсоткових пунктах.</p></div>
 </div>
 
-<div class="card reveal quiz" data-name="TestFavoriteAI" data-fact="Claude згадали 574 рази. Це більше, ніж усі інші інструменти разом.">
+<div class="card reveal quiz" data-name="TestFavoriteAI" data-fact="Claude згадали 574 рази. Це більше, ніж усі інші інструменти разом взяті. Anthropic гарну роботу проводить з адвокацією своїх агентів.">
 <p class="meta">$ go test -run TestFavoriteAI</p>
 <p>Який AI-інструмент згадували найчастіше?</p>
 <div class="opts"><button>ChatGPT</button><button>GitHub Copilot</button><button data-ok>Claude</button><button>Gemini</button></div>
@@ -269,16 +280,16 @@ fmt.Println(b)</pre>
 <div class="card reveal"><h3>AI-інструменти, які найчастіше згадувались</h3><div id="ai"></div><p class="note">Скільки разів згадували.</p></div>
 </div>
 
-<div class="card reveal quiz" data-name="TestRivalLanguage" data-fact="Rust згадали трішки більше, ніж Python - 186 проти 182. Що наступне переписуємо на Rust?">
+<div class="card reveal quiz" data-name="TestRivalLanguage" data-fact="Rust згадали лиш трішки більше, ніж Python - 187 проти 183. Ну, що наступне переписуємо на Rust?">
 <p class="meta">$ go test -run TestRivalLanguage</p>
-<p>Яку іншу мову згадували найчастіше?</p>
+<p>Про яку мову програмування, крім Go, найбільше говорили?</p>
 <div class="opts"><button>Python</button><button data-ok>Rust</button><button>Java</button><button>Zig</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
 
 <div data-after="TestRivalLanguage" hidden>
-<div class="card reveal"><h3>Мови, які найчастіше згадувались</h3><div id="langs"></div><p class="note">Скільки разів згадували інші мови.</p></div>
+<div class="card reveal"><h3>Мови, які найчастіше згадувались</h3><div id="langs"></div><p class="note">Скільки разів згадували інші мови програмування.</p></div>
 </div>
 
 <h3 class="reveal">Результати тестів</h3>
@@ -440,9 +451,10 @@ function report() {
     result,
     `${result === 'PASS' ? 'ok  ' : 'FAIL'} github.com/alexandear/golangua-2026-wrapped`,
     '',
-    `пройдено: ${count('PASS')}`,
-    `провалено: ${count('FAIL')}`,
+    `правильно: ${count('PASS')}`,
+    `неправильно: ${count('FAIL')}`,
     `пропущено: ${count('SKIP')}`,
+    ...count('PASS') === quizzes.length ? ['', 'Усе вгадано! Ви справжній фанат GolangUA, який читає всі повідомлення.'] : [],
   ].join('\n');
 }
 // picked option texts by quiz name, null for a skipped quiz
@@ -558,6 +570,7 @@ function bars(box, rows) {
 const years = [['2018', 300], ['2019', 816], ['2020', 1317], ['2021', 2171], ['2022', 9678], ['2023', 17342], ['2024', 26306], ['2025', 26489], ['2026', D.days.reduce((sum, [n]) => sum + n, 0)]];
 bars('years', years.map(([year, n]) => [year, n, fmt(n)]));
 bars('reacted', D.reacted.map(([name, n]) => [name, n, fmt(n)]));
+bars('reactors', D.reactors.map(([name, n]) => [name, n, fmt(n)]));
 bars('authors', D.top.map(([name, n]) => [name, n, fmt(n)]));
 bars('topics', D.topics.map(([name, now, was]) => [name, now, now.toFixed(1) + '%', now - was]));
 bars('ai', D.ai.slice(0, 5).map(([name, n]) => [name, n, fmt(n)]));

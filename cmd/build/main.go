@@ -36,6 +36,7 @@ const (
 	maxTalks    = 10
 	maxAuthors  = 10
 	maxReacted  = 4
+	maxReactors = 4
 	deletedName = "видалений акаунт"
 	maxTopics   = 8
 	maxChannels = 4
@@ -149,6 +150,7 @@ type pageData struct {
 	PeakHour [2]int   `json:"peakHour"` // Kyiv hour and its message count
 	Top      [][2]any `json:"top"`      // most active authors
 	Reacted  [][2]any `json:"reacted"`  // people with the most reactions received
+	Reactors [][2]any `json:"reactors"` // people who reacted to others' messages the most
 	Days     [][2]int `json:"days"`     // message count and ID of the message to open
 	Spikes   []spike  `json:"spikes"`
 	Talks    []talk   `json:"talks"`
@@ -167,6 +169,7 @@ type activity struct {
 	members  int
 	total    int
 	received map[string]int // reactions by sender ID
+	given    map[string]int // reactions to others by reactor ID
 	last     int64          // Unix time of the newest message
 }
 
@@ -217,15 +220,8 @@ func run(history, out string) error {
 		return err
 	}
 	data.Top = top
-	for _, r := range ranked(act.received) {
-		name, ok := names[r[0].(string)]
-		if !ok || name == deletedName {
-			continue
-		}
-		if data.Reacted = append(data.Reacted, [2]any{name, r[1]}); len(data.Reacted) == maxReacted {
-			break
-		}
-	}
+	data.Reacted = topPeople(act.received, names, maxReacted)
+	data.Reactors = topPeople(act.given, names, maxReactors)
 	peak := slices.Max(act.hours[:])
 	data.PeakHour = [2]int{slices.Index(act.hours[:], peak), peak}
 	// json.Marshal escapes "<", so the result is safe inside a script element.
@@ -234,6 +230,21 @@ func run(history, out string) error {
 		return err
 	}
 	return os.WriteFile(out, []byte(strings.NewReplacer(placeholder, string(encoded), gopherPlaceholder, html.EscapeString(string(gopher)), "__REVIEW__", review).Replace(page)), 0o644)
+}
+
+// topPeople returns the names with the highest counts, leaving out the unnamed.
+func topPeople(counts map[string]int, names map[string]string, limit int) [][2]any {
+	var top [][2]any
+	for _, r := range ranked(counts) {
+		name, ok := names[r[0].(string)]
+		if !ok || name == deletedName {
+			continue
+		}
+		if top = append(top, [2]any{name, r[1]}); len(top) == limit {
+			break
+		}
+	}
+	return top
 }
 
 // message quotes, their image previews and IDs of deleted users must not get into the page
@@ -309,7 +320,11 @@ func readActivity(path string) (activity, error) {
 		FromID struct {
 			UserID int64 `json:",string"`
 		}
-		Reactions struct{ Results []struct{ Count int } }
+		Reactions struct {
+			Results []struct{ Count int }
+			// only a few of the latest reactors are listed for a popular message
+			RecentReactions []struct{ PeerID struct{ UserID int64 } }
+		}
 	}
 	var messages []message
 	members := make(map[int64]bool)
@@ -337,6 +352,7 @@ func readActivity(path string) (activity, error) {
 
 	act.days = make(map[string]day)
 	act.received = make(map[string]int)
+	act.given = make(map[string]int)
 	for _, m := range messages {
 		t := time.Unix(m.Date, 0).In(loc)
 		act.hours[t.Hour()]++
@@ -351,6 +367,11 @@ func readActivity(path string) (activity, error) {
 		sender := strconv.FormatInt(m.FromID.UserID, 10)
 		for _, r := range m.Reactions.Results {
 			act.received[sender] += r.Count
+		}
+		for _, r := range m.Reactions.RecentReactions {
+			if id := r.PeerID.UserID; id != 0 && id != m.FromID.UserID {
+				act.given[strconv.FormatInt(id, 10)]++
+			}
 		}
 	}
 	act.members, act.total = len(members), len(messages)
