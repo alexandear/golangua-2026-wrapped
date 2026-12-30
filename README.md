@@ -24,6 +24,17 @@ This overwrites `index.html`. Edit `cmd/build/page.tmpl`, not the output. A push
 
 The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed into the template and into `cmd/build/main.go`.
 
+### Live reload
+
+[Air](https://github.com/air-verse/air) rebuilds the page and reloads the browser when a `.go` or `.tmpl` file changes:
+
+```sh
+go install github.com/air-verse/air@latest
+air
+```
+
+Then open <http://localhost:8080>. `.air.toml` reads the dump from `../../alexandear-org/tg_history_dumper/history_2026`. Change the path there if your dump is elsewhere.
+
 ## Year in review 2025
 
 The committed `reports/2025_yearinreview_GolangUA.md` was generated with the [`golangua-year-in-review-2025` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2025).
