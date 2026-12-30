@@ -24,8 +24,6 @@ This overwrites `index.html`. Edit `cmd/build/page.tmpl`, not the output. A push
 
 The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed into the template and into `cmd/build/main.go`.
 
-## Markdown report
+## Year in review 2025
 
-```sh
-go run ./cmd/report -history ../tg_history_dumper/history -year 2026 -chat-id 1204859208 > review.md
-```
+The committed `reports/2025_yearinreview_GolangUA.md` was generated with the [`golangua-year-in-review-2025` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2025).
