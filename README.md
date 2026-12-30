@@ -4,7 +4,13 @@ The 2026 year in review of the Ukrainian Go community chat [GolangUA](https://t.
 
 ## Run
 
-The repository is private, so Go must fetch it directly from GitHub with your Git credentials:
+The repository is private, so Go must fetch it directly from GitHub. Tell Git once to use SSH for it:
+
+```sh
+git config --global url."git@github.com:alexandear/golangua-2026-wrapped".insteadOf https://github.com/alexandear/golangua-2026-wrapped
+```
+
+Then run:
 
 ```sh
 GOPRIVATE=github.com/alexandear/golangua-2026-wrapped go run github.com/alexandear/golangua-2026-wrapped@latest
