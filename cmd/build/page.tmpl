@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007d9c">
+<title>GolangUA 2026 — v2026.0 Release Notes</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f8f8f8;--line:#c6c8ca;--fg:#202224;--mut:#6e7072;--link:#007d9c;--brand:#007d9c;--add:#1a7f37;--del:#cf222e;
+--l0:#ebedef;--l1:#c5e7f2;--l2:#8acfe6;--l3:#3fa9cf;--l4:#007d9c;--l5:#004b5e;
+--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';
+--mono:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#202224;--soft:#2b2d2f;--line:#6e7072;--fg:#f0f1f2;--mut:#c6c8ca;--link:#50b7e0;--add:#57d17a;--del:#ff7b72;
+--l0:#2f3235;--l1:#0f3f50;--l2:#0a6179;--l3:#1788ab;--l4:#50b7e0;--l5:#b4e6f7}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);overflow-wrap:break-word}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header{position:fixed;inset:0 0 auto;z-index:10;background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(171,171,171,.3);padding:env(safe-area-inset-top) 24px 0}
+.nav{max-width:48rem;margin:0 auto;height:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap}
+.brand{font-size:1.25rem;font-weight:700}
+.where{font:12px/1.4 var(--mono);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis}
+main{max-width:51rem;margin:0 auto;padding:calc(3.5rem + env(safe-area-inset-top)) 24px 0}
+section{padding-top:40px;scroll-margin-top:3.5rem}
+section+section{border-top:1px solid var(--line);margin-top:40px}
+h1{font-size:2.25rem;line-height:1.2;margin-bottom:8px}
+h2{font-size:1.4rem;margin-bottom:8px}
+h3{font-size:1.125rem;margin:32px 0 12px}
+.byline,.meta{font-size:.875rem;color:var(--mut)}
+.lead{margin-top:16px}
+.sub{color:var(--mut)}
+.note{font-size:.875rem;color:var(--mut);margin-top:8px}
+.cmd,.diff{background:var(--soft);border-radius:4px;font:.83rem/1.6 var(--mono)}
+.cmd{padding:8px 28px;margin-bottom:24px;min-height:3.6em}
+.typing #hero{visibility:hidden}
+.diff{padding:12px 0;margin-top:24px;overflow:hidden}
+.diff p{padding:0 28px}
+.diff .a{color:var(--add);background:color-mix(in srgb,var(--add) 10%,transparent)}
+.diff .d{color:var(--del);background:color-mix(in srgb,var(--del) 10%,transparent)}
+.diff .h{color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:4px;padding:20px;margin-top:24px;min-width:0}
+.card h3{margin-top:0}
+.quiz{background:var(--soft)}
+.quiz>.meta{font-family:var(--mono);margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0 8px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.opts button{padding:10px;color:var(--link);font-weight:700}
+.opts button:not(:disabled):hover{border-color:var(--link)}
+.opts button:disabled{cursor:default;color:var(--mut);font-weight:400}
+.opts button.ok{border:2px solid var(--add);color:var(--add);font-weight:700}
+.opts button.no{border:2px solid var(--del);color:var(--del)}
+.quiz .skip{border:0;background:none;color:var(--mut);font-size:.875rem;text-decoration:underline;padding:4px 0}
+.result b{font-family:var(--mono);font-size:.875rem;display:block;margin:4px 0}
+.pass{color:var(--add)}.fail{color:var(--del)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.hm{display:inline-block;--c:11px}
+.months,.grid{display:grid;grid-auto-columns:var(--c);gap:2px}
+.months{grid-template-columns:repeat(53,var(--c));font-size:11px;color:var(--mut);height:18px;white-space:nowrap}
+.grid{grid-template-rows:repeat(7,var(--c));grid-auto-flow:column}
+.grid button,.legend i{width:var(--c);height:var(--c);border:0;border-radius:2px;padding:0}
+.l0{background:var(--l0)}.l1{background:var(--l1)}.l2{background:var(--l2)}.l3{background:var(--l3)}.l4{background:var(--l4)}.l5{background:var(--l5)}
+.grid button.future{background:none;border:1px dashed var(--line)}
+.grid button.sel{outline:2px solid var(--fg);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--mut);--c:12px}
+.legend span{display:flex;align-items:center;gap:4px}
+#day{font-size:.875rem;min-height:3.4em;margin-top:12px}
+.posts{list-style:none}
+.posts li{padding:12px 0}
+.posts a{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;margin-bottom:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:12px;font-size:.875rem}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:8px}
+.track i{display:block;height:100%;background:var(--brand);border-radius:0 4px 4px 0;min-width:2px}
+.up{color:var(--add)}.down{color:var(--del)}
+footer{background:#253443;color:#fff;font-size:.875rem;margin-top:64px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));text-align:center}
+.js .reveal{opacity:0;transform:translateY(8px);transition:opacity .25s ease-out,transform .25s ease-out}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:480px){h1{font-size:1.75rem}.cmd,.diff p{padding-left:12px;padding-right:12px}.card{padding:16px}}
+@media (pointer:coarse){.hm{--c:18px}}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header aria-hidden="true">
+<div class="nav">
+<span class="brand">GolangUA</span>
+<div class="where"><div id="chname">func init()</div><div><span id="ch">chapter 0/2</span> <span id="bar">░░░░░░░░░░ 0%</span></div></div>
+</div>
+</header>
+<main>
+
+<section data-name="func init()">
+<p class="cmd" id="cmd">$ go run ./golangua-2026 --wrapped</p>
+<div id="hero">
+<h1>GolangUA 2026 — v2026.0 Release Notes</h1>
+<p class="byline">30 грудня 2026, спільнота GolangUA</p>
+<p class="lead">Що змінилося в українській Go-спільноті за рік. Головний breaking change: флудити ми стали ще більше.</p>
+</div>
+<div class="card diff reveal">
+<p class="h">$ git diff v2025.0 v2026.0 -- chat/</p>
+<p class="h">@@ повідомлення @@</p>
+<p class="d">- total_messages = 26 498</p><p class="a">+ total_messages = 37 487</p>
+<p class="d">- flood_share    = 82.5%</p><p class="a">+ flood_share    = 89.9% // 33 693 пов.</p>
+<p class="h">@@ теми @@</p>
+<p class="d">- ai_llm_share   = 3.1%</p><p class="a">+ ai_llm_share   = 5.7%</p>
+<p class="d">- go_share       = 4.9%</p><p class="a">+ go_share       = 3.4% // defer learnGo()</p>
+<p class="h">@@ люди та місяці @@</p>
+<p class="d">- active_members = 273</p><p class="a">+ active_members = 200</p>
+<p class="d">- peak_month     = "Грудень: 4 921"</p><p class="a">+ peak_month     = "Лютий: 7 043"</p>
+<p class="d">- quiet_month    = "Вересень: 996"</p><p class="a">+ quiet_month    = "Листопад: 428"</p>
+</div>
+<p class="note">Дані за 2026 рік зібрано до 30 грудня, 16:59 за Києвом. Частку flood рахували від усіх повідомлень, а AI та Go приблизно, за ключовими словами, від повідомлень із текстом. Активні учасники: ті, хто написав хоча б раз.</p>
+</section>
+
+<section data-name="runtime.Trace">
+<h2>runtime.Trace</h2>
+<p class="sub">Коли в чаті було гаряче, а коли тихо.</p>
+
+<div class="card reveal quiz" data-name="TestLongestConversation" data-fact="12 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
+<p class="meta">$ go test -run TestLongestConversation</p>
+<p>Скільки повідомлень тривала найдовша безперервна розмова в чаті (вечір 12 березня)?</p>
+<div class="opts"><button>120</button><button>285</button><button data-ok>466</button><button>610</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+
+<h3 class="reveal">Активність по днях</h3>
+<div class="card reveal">
+<div class="scroll"><div class="hm"><div class="months" id="months"></div><div class="grid" id="grid"></div></div></div>
+<div class="legend" id="legend"></div>
+<div id="day" aria-live="polite">// наведіть на клітинку або торкніться її</div>
+</div>
+
+<h3 class="reveal">Найдовші розмови</h3>
+<p class="note reveal">Розмовою вважаємо повідомлення в одній темі, між якими минало не більше 30 хвилин.</p>
+<ol class="posts" id="talks"></ol>
+
+<div class="card reveal quiz" data-name="TestHottestDay" data-fact="17 лютого написали 889 повідомлень. Того дня «Віктор» прийшов із фейковою вакансією, і чат узявся перевіряти, хто тут справжній.">
+<p class="meta">$ go test -run TestHottestDay</p>
+<p>Який день став найгарячішим у 2026 році?</p>
+<div class="opts"><button>13 лютого</button><button data-ok>17 лютого</button><button>13 березня</button><button>21 травня</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+
+<h3 class="reveal">Найгарячіші дні</h3>
+<ol class="posts" id="spikes"></ol>
+</section>
+
+<section data-name="go.mod">
+<h2>go.mod</h2>
+<p class="sub">Про що говорили, які AI-інструменти згадували і на які мови заглядалися.</p>
+<div class="card reveal quiz" data-name="TestFavoriteAI" data-fact="Claude згадали 574 рази. Це більше, ніж усі інші інструменти разом.">
+<p class="meta">$ go test -run TestFavoriteAI</p>
+<p>Який AI-інструмент згадували найчастіше?</p>
+<div class="opts"><button>ChatGPT</button><button>GitHub Copilot</button><button data-ok>Claude</button><button>Gemini</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+<div class="card reveal quiz" data-name="TestRivalLanguage" data-fact="Rust згадали 186 разів, Python 182. Майже фотофініш.">
+<p class="meta">$ go test -run TestRivalLanguage</p>
+<p>Яку іншу мову згадували найчастіше?</p>
+<div class="opts"><button>Python</button><button data-ok>Rust</button><button>Java</button><button>Zig</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+<div class="card reveal"><h3>require ( теми )</h3><div id="topics"></div><p class="note">Відсотки від повідомлень із текстом. Одне повідомлення може потрапити в кілька тем. Кольорові числа показують різницю з 2025 роком у відсоткових пунктах.</p></div>
+<div class="card reveal"><h3>require ( AI-інструменти )</h3><div id="ai"></div><p class="note">Скільки разів згадували.</p></div>
+<div class="card reveal"><h3>replace golang.org/go =&gt; ???</h3><div id="langs"></div><p class="note">Скільки разів згадували інші мови.</p></div>
+</section>
+</main>
+<footer>// EOF. Побачимось у v2027.0</footer>
+
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const url = id => 'https://t.me/golang_ua_official/' + id;
+const link = (href, text) => {
+  const a = el('a', '', text);
+  a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+};
+const fmt = n => n.toLocaleString('uk-UA');
+const plural = n => {
+  const d = n % 10, h = n % 100;
+  if (d === 1 && h !== 11) return fmt(n) + ' повідомлення';
+  if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return fmt(n) + ' повідомлення';
+  return fmt(n) + ' повідомлень';
+};
+const dateFmt = new Intl.DateTimeFormat('uk-UA', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+const dayOf = i => new Date(Date.UTC(2026, 0, 1 + i));
+
+// quizzes
+document.querySelectorAll('.quiz').forEach(quiz => {
+  const opts = [...quiz.querySelectorAll('.opts button')];
+  const skip = quiz.querySelector('.skip');
+  const {name} = quiz.dataset;
+  function answer(btn) {
+    const want = opts.find(b => 'ok' in b.dataset);
+    opts.forEach(b => b.disabled = true);
+    want.classList.add('ok');
+    const ok = btn === want;
+    if (btn && !ok) btn.classList.add('no');
+    const title = !btn ? `--- SKIP: ${name}` : ok ? `--- PASS: ${name}` : `--- FAIL: ${name} (want ${want.textContent}, got ${btn.textContent})`;
+    quiz.querySelector('.result').append(el('b', !btn ? 'sub' : ok ? 'pass' : 'fail', title), el('p', '', quiz.dataset.fact));
+    skip.hidden = true;
+  }
+  opts.forEach(b => b.onclick = () => answer(b));
+  skip.onclick = () => answer(null);
+});
+
+// heatmap
+const offset = (dayOf(0).getUTCDay() + 6) % 7; // Monday-first weeks
+const limits = [1, 50, 100, 200, 400];
+for (let i = 0; i < offset; i++) $('grid').append(el('span'));
+let pointer, selected;
+function show(i, cell) {
+  selected?.classList.remove('sel');
+  (selected = cell).classList.add('sel');
+  const [n, id] = D.days[i] || [null, 0];
+  const box = $('day');
+  box.textContent = dateFmt.format(dayOf(i)) + ': ' + (n == null ? 'ще не настало' : n ? plural(n) : 'тиша, як у select {}');
+  if (id) box.append(el('br'), link(url(id), 'відкрити тред'));
+}
+for (let i = 0; i < 365; i++) {
+  const n = D.days[i]?.[0];
+  const cell = el('button', n == null ? 'future' : 'l' + limits.filter(l => n >= l).length);
+  cell.setAttribute('aria-label', dateFmt.format(dayOf(i)) + ': ' + (n == null ? 'ще не настало' : plural(n)));
+  cell.onpointerdown = e => pointer = e.pointerType;
+  cell.onpointerenter = e => { if (e.pointerType === 'mouse') show(i, cell); };
+  cell.onfocus = () => show(i, cell);
+  cell.onclick = () => {
+    show(i, cell);
+    // touch and keyboard users get the link below the grid instead of being navigated away
+    if (pointer === 'mouse' && D.days[i]?.[1]) window.open(url(D.days[i][1]), '_blank', 'noopener');
+    pointer = null;
+  };
+  $('grid').append(cell);
+}
+['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'].forEach((name, m) => {
+  const doy = (Date.UTC(2026, m, 1) - Date.UTC(2026, 0, 1)) / 864e5;
+  const s = el('span', '', name);
+  s.style.gridColumn = Math.floor((doy + offset) / 7) + 1;
+  s.style.gridRow = 1;
+  $('months').append(s);
+});
+['0', '1-49', '50-99', '100-199', '200-399', '400+'].forEach((t, i) => {
+  const s = el('span');
+  s.append(el('i', 'l' + i), t);
+  $('legend').append(s);
+});
+
+// timelines
+function item(list, meta, title, href) {
+  const li = el('li', 'reveal');
+  li.append(link(href, title), el('div', 'meta', meta));
+  $(list).append(li);
+}
+D.talks.forEach(c => item('talks', `${dateFmt.format(new Date(c.date))}, ${plural(c.n)}, учасників: ${c.people}, #${c.channel}`, c.title, c.link));
+D.spikes.forEach(s => item('spikes', `${dateFmt.format(new Date(s.date))}, ${plural(s.n)}`, s.title, url(s.id)));
+
+// bars
+function bars(box, rows) {
+  const max = Math.max(...rows.map(r => r[1]));
+  for (const [name, value, label, delta] of rows) {
+    const row = el('div', 'row'), val = el('b', '', label), track = el('div', 'track'), fill = el('i');
+    if (delta != null) val.append(' ', el('span', delta > 0 ? 'up' : delta < 0 ? 'down' : 'sub', (delta > 0 ? '+' : '') + delta.toFixed(1)));
+    fill.style.width = value / max * 100 + '%';
+    track.append(fill);
+    row.append(el('span', '', name), val, track);
+    $(box).append(row);
+  }
+}
+bars('topics', D.topics.map(([name, now, was]) => [name, now, now.toFixed(1) + '%', now - was]));
+bars('ai', D.ai.map(([name, n]) => [name, n, fmt(n)]));
+bars('langs', D.langs.map(([name, n]) => [name, n, fmt(n)]));
+
+// status bar
+const sections = [...document.querySelectorAll('section')];
+let queued;
+function status() {
+  queued = false;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  let cur = 0;
+  sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight / 2) cur = i; });
+  if (p > .995) cur = sections.length - 1;
+  const full = Math.round(p * 10);
+  $('ch').textContent = `chapter ${cur}/${sections.length - 1}`;
+  $('chname').textContent = sections[cur].dataset.name;
+  $('bar').textContent = '█'.repeat(full) + '░'.repeat(10 - full) + ' ' + Math.round(p * 100) + '%';
+}
+const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(status); } };
+addEventListener('scroll', schedule, {passive: true});
+addEventListener('resize', schedule);
+status();
+
+// reveals
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {rootMargin: '0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+  document.documentElement.classList.add('js');
+}
+
+// typing
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const cmd = $('cmd'), text = cmd.textContent, start = performance.now();
+  document.body.classList.add('typing');
+  cmd.textContent = '';
+  const tick = now => {
+    const t = Math.min(1, (now - start) / 1300);
+    cmd.textContent = text.slice(0, Math.ceil(t * text.length));
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  setTimeout(() => { cmd.textContent = text; document.body.classList.remove('typing'); }, 1500);
+}
+</script>
+</body>
+</html>
