@@ -4,6 +4,7 @@ package main
 import (
 	_ "embed"
 	"flag"
+	"fmt"
 	"log"
 	"net"
 	"net/http"
@@ -11,6 +12,9 @@ import (
 
 //go:embed index.html
 var page []byte
+
+//go:embed gopher.txt
+var gopher string
 
 func main() {
 	addr := flag.String("addr", "localhost:8080", "listen address")
@@ -26,6 +30,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	fmt.Print(gopher)
 	log.Printf("serving on http://%s", ln.Addr())
 	log.Fatal(http.Serve(ln, mux))
 }

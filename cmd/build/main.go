@@ -5,10 +5,12 @@ import (
 	"bytes"
 	"cmp"
 	_ "embed"
+	"encoding/csv"
 	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
+	"html"
 	"io"
 	"log"
 	"maps"
@@ -22,16 +24,23 @@ import (
 )
 
 const (
-	year         = 2026
-	historyFile  = "1204859208_GolangUA"
-	statsFile    = "year_in_review_2026.json"
-	messageURL   = "https://t.me/golang_ua_official/"
-	maxSpikes    = 6
-	maxTalks     = 8
-	maxTopics    = 8
-	placeholder  = "__DATA__"
-	dateLayout   = time.DateOnly
-	timeZoneName = "Europe/Kyiv"
+	year        = 2026
+	historyFile = "1204859208_GolangUA"
+	statsFile   = "year_in_review_2026.json"
+	sendersFile = "golangua_senders.csv"
+	messageURL  = "https://t.me/golang_ua_official/"
+	maxSpikes   = 6
+	maxTalks    = 10
+	maxAuthors  = 10
+	maxReacted  = 4
+	deletedName = "видалений акаунт"
+	maxTopics   = 8
+	maxChannels = 4
+	placeholder = "__DATA__"
+
+	gopherPlaceholder = "__GOPHER__"
+	dateLayout        = time.DateOnly
+	timeZoneName      = "Europe/Kyiv"
 )
 
 //go:embed page.tmpl
@@ -42,6 +51,38 @@ var manual = map[string]spike{
 	"2026-02-17": {Title: "«Віктор» із фейковою вакансією і перевірка, хто тут справжній", ID: 103665},
 	"2026-02-19": {Title: "Тестові від AI, суперечки про соціалізм і чи потрібна Cobra", ID: 104663},
 	"2026-03-13": {Title: "Після марафону: мова, найм і архітектура", ID: 109215},
+}
+
+// ukrainian holds first and last names that the profiles spell in Latin letters.
+var ukrainian = map[string][2]string{
+	"Ox101010":      {"Микола", "С"},
+	"SergTc":        {"SergUA"},
+	"alexandear":    {"Олександр", "Редько"},
+	"andrsj":        {"Андрій", "Деркач"},
+	"arbrix":        {"Іван", "Кутузов"},
+	"maxisgrom":     {"Макс", "Гром"},
+	"we_are_boo":    {"Артем", "Зубрич"},
+	"yura_korovkin": {"Юрій", "Коровкін"},
+}
+
+// restored names people whose accounts are deleted, by sender ID.
+var restored = map[string]string{
+	"406830545": "Олег Б. @baibula",
+}
+
+// displayName formats a person as "First L. @username".
+func displayName(username, first, last string) string {
+	if u, ok := ukrainian[username]; ok {
+		first, last = u[0], u[1]
+	}
+	name := first
+	if initial := []rune(last); len(initial) > 0 {
+		name += " " + string(initial[0]) + "."
+	}
+	if username != "" {
+		name += " @" + username
+	}
+	return name
 }
 
 type conversation struct {
@@ -56,7 +97,12 @@ type conversation struct {
 type stats struct {
 	Meta struct {
 		TotalMessages int `json:"total_messages"`
+		Authors       int `json:"authors"`
 	} `json:"meta"`
+	Channels []struct {
+		Name    string  `json:"name"`
+		Percent float64 `json:"percent"`
+	} `json:"channels"`
 	LongConversations struct {
 		Top             []conversation `json:"top"`
 		TopOutsideFlood []conversation `json:"top_outside_flood"`
@@ -91,16 +137,30 @@ type talk struct {
 }
 
 type pageData struct {
-	Days   [][2]int `json:"days"` // message count and ID of the message to open
-	Spikes []spike  `json:"spikes"`
-	Talks  []talk   `json:"talks"`
-	Topics [][3]any `json:"topics"`
-	AI     [][2]any `json:"ai"`
-	Langs  [][2]any `json:"langs"`
+	Members  int      `json:"members"` // wrote or joined during the year
+	Authors  int      `json:"authors"`
+	Channels [][2]any `json:"channels"`
+	PeakHour [2]int   `json:"peakHour"` // Kyiv hour and its message count
+	Top      [][2]any `json:"top"`      // most active authors
+	Reacted  [][2]any `json:"reacted"`  // people with the most reactions received
+	Days     [][2]int `json:"days"`     // message count and ID of the message to open
+	Spikes   []spike  `json:"spikes"`
+	Talks    []talk   `json:"talks"`
+	Topics   [][3]any `json:"topics"`
+	AI       [][2]any `json:"ai"`
+	Langs    [][2]any `json:"langs"`
 }
 
 type day struct {
 	count, firstID int
+}
+
+type activity struct {
+	days     map[string]day
+	hours    [24]int
+	members  int
+	total    int
+	received map[string]int // reactions by sender ID
 }
 
 func main() {
@@ -114,6 +174,10 @@ func main() {
 }
 
 func run(history, out string) error {
+	gopher, err := os.ReadFile("gopher.txt")
+	if err != nil {
+		return err
+	}
 	raw, err := os.ReadFile(filepath.Join(history, statsFile))
 	if err != nil {
 		return err
@@ -123,51 +187,115 @@ func run(history, out string) error {
 		return err
 	}
 
-	days, total, err := readDays(filepath.Join(history, historyFile))
+	act, err := readActivity(filepath.Join(history, historyFile))
 	if err != nil {
 		return err
 	}
-	if total != st.Meta.TotalMessages {
-		return fmt.Errorf("dump has %d messages, %s has %d", total, statsFile, st.Meta.TotalMessages)
+	if act.total != st.Meta.TotalMessages {
+		return fmt.Errorf("dump has %d messages, %s has %d", act.total, statsFile, st.Meta.TotalMessages)
 	}
 
-	data, err := newPageData(st, days)
+	data, err := newPageData(st, act.days)
 	if err != nil {
 		return err
 	}
+	data.Members = act.members
+	top, names, err := readSenders(filepath.Join(history, sendersFile))
+	if err != nil {
+		return err
+	}
+	data.Top = top
+	for _, r := range ranked(act.received) {
+		name, ok := names[r[0].(string)]
+		if !ok || name == deletedName {
+			continue
+		}
+		if data.Reacted = append(data.Reacted, [2]any{name, r[1]}); len(data.Reacted) == maxReacted {
+			break
+		}
+	}
+	peak := slices.Max(act.hours[:])
+	data.PeakHour = [2]int{slices.Index(act.hours[:], peak), peak}
 	// json.Marshal escapes "<", so the result is safe inside a script element.
 	encoded, err := json.Marshal(data)
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(out, []byte(strings.Replace(page, placeholder, string(encoded), 1)), 0o644)
+	return os.WriteFile(out, []byte(strings.NewReplacer(placeholder, string(encoded), gopherPlaceholder, html.EscapeString(string(gopher))).Replace(page)), 0o644)
 }
 
-// readDays counts user messages per Kyiv calendar day.
-func readDays(path string) (map[string]day, int, error) {
+// readSenders returns the most active authors and the names of all senders by ID.
+// It expects the file to be sorted by message count.
+func readSenders(path string) ([][2]any, map[string]string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, nil, err
+	}
+	defer f.Close()
+
+	rows, err := csv.NewReader(f).ReadAll()
+	if err != nil {
+		return nil, nil, err
+	}
+	var top [][2]any
+	names := make(map[string]string)
+	// columns: id, username, first_name, last_name, is_bot, is_deleted, messages
+	for _, r := range rows[1:] {
+		name := displayName(r[1], r[2], r[3])
+		if r[5] == "True" {
+			name = cmp.Or(restored[r[0]], deletedName)
+		}
+		names[r[0]] = name
+		if r[4] == "True" || len(top) == maxAuthors {
+			continue
+		}
+		n, err := strconv.Atoi(r[6])
+		if err != nil {
+			return nil, nil, err
+		}
+		top = append(top, [2]any{name, n})
+	}
+	return top, names, nil
+}
+
+// readActivity aggregates the year's messages by Kyiv time.
+func readActivity(path string) (activity, error) {
+	var act activity
 	loc, err := time.LoadLocation(timeZoneName)
 	if err != nil {
-		return nil, 0, err
+		return act, err
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return nil, 0, err
+		return act, err
 	}
 
 	type message struct {
-		Type string `json:"_"`
-		ID   int
-		Date int64
+		Type   string `json:"_"`
+		ID     int
+		Date   int64
+		FromID struct {
+			UserID int64 `json:",string"`
+		}
+		Reactions struct{ Results []struct{ Count int } }
 	}
 	var messages []message
+	members := make(map[int64]bool)
 	for dec := json.NewDecoder(bytes.NewReader(raw)); ; {
 		var m message
 		if err := dec.Decode(&m); errors.Is(err, io.EOF) {
 			break
 		} else if err != nil {
-			return nil, 0, err
+			return act, err
 		}
-		if m.Type == "TL_message" && time.Unix(m.Date, 0).In(loc).Year() == year {
+		if time.Unix(m.Date, 0).In(loc).Year() != year {
+			continue
+		}
+		// service messages count too: joining makes a member
+		if m.FromID.UserID != 0 {
+			members[m.FromID.UserID] = true
+		}
+		if m.Type == "TL_message" {
 			messages = append(messages, m)
 		}
 	}
@@ -175,21 +303,35 @@ func readDays(path string) (map[string]day, int, error) {
 		return cmp.Or(cmp.Compare(a.Date, b.Date), cmp.Compare(a.ID, b.ID))
 	})
 
-	days := make(map[string]day)
+	act.days = make(map[string]day)
+	act.received = make(map[string]int)
 	for _, m := range messages {
-		key := time.Unix(m.Date, 0).In(loc).Format(dateLayout)
-		d := days[key]
+		t := time.Unix(m.Date, 0).In(loc)
+		act.hours[t.Hour()]++
+		key := t.Format(dateLayout)
+		d := act.days[key]
 		if d.count == 0 {
 			d.firstID = m.ID
 		}
 		d.count++
-		days[key] = d
+		act.days[key] = d
+
+		sender := strconv.FormatInt(m.FromID.UserID, 10)
+		for _, r := range m.Reactions.Results {
+			act.received[sender] += r.Count
+		}
 	}
-	return days, len(messages), nil
+	act.members, act.total = len(members), len(messages)
+	return act, nil
 }
 
 func newPageData(st stats, days map[string]day) (pageData, error) {
 	var data pageData
+
+	data.Authors = st.Meta.Authors
+	for _, c := range st.Channels[:min(maxChannels, len(st.Channels))] {
+		data.Channels = append(data.Channels, [2]any{c.Name, c.Percent})
+	}
 
 	// the longest conversation that started on each day
 	best := make(map[string]conversation)

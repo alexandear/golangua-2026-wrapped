@@ -20,7 +20,7 @@ Then open <http://localhost:8080>. Use `-addr` to listen elsewhere.
 
 ## Rebuild the page
 
-Chat history is not stored here. Dump it with [tg_history_dumper](https://github.com/3bl3gamer/tg_history_dumper), then point the builder at the directory that holds the `1204859208_GolangUA` dump and `year_in_review_2026.json`:
+Chat history is not stored here. Dump it with [tg_history_dumper](https://github.com/3bl3gamer/tg_history_dumper), then point the builder at the directory that holds the `1204859208_GolangUA` dump, `year_in_review_2026.json` and `golangua_senders.csv`:
 
 ```sh
 go run ./cmd/build -history ../tg_history_dumper/history_2026

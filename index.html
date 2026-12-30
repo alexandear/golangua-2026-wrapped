@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#007d9c">
-<title>GolangUA 2026 — v2026.0 Release Notes</title>
+<title>GolangUA 2026 Wrapped</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAe80lEQVR42u2aeXhW5Zn/P2d5z7skb/Z9JQshKyGsEheQRcomiCBaq9Vap7a17dR27Mz0N9NxFv11qlWrdazlp1Dr1AUUobKDAoZ9TQLZCRCykf1N3v2c88wfbwhEUOj8Lqd/TO8r50quK+d5zn1/n/v53svzwF/kL/K/WqQ/twL/U7J582ZkWWbcuHHya6+9tiwhIeGI3+8/q/65Ffsy5fTp07S3t+N2u0lJSaG0tJQHHnjglkAgsCAmJuZTXdf/3Cp+OSKE4NVXX+X48eMsWbKE2tpaGeDrX//65PHjxx+ZNWvWXwMcO3aMP5sHbNmyhZdffpmlS5dy9uxZPB4PycnJ+P1+PB4PhmEQFhaGoijccccdTJ48GQBJ+vxdK4Rg0qRJ7Nu3j8OHD/PYY4/xxBNP5FVUVKR95zvfYfPmzc/Ksqzcfvvt61NTU2lra/uf5YBXXnkFi8VCe3s74eHh7N+/n/fee49jx45p7777bmxCQoLd5/OpPp/Pq2mae8KECd6FCxf6JEkSJSUllJWVcdtttzFz5kxycnJGADl27BgXLlwgPj6e9957jzVr1rB8+fKYjo6OlU6ns9Dtdvft27dvha7rmeXl5d/fuHHjqurqaoqLi/9nAPB6vSxbtoy8vDyeeuopafv27UpsbKzy5ptvjmtoaLjN5XJNHRoaKtY0LSIYDCrBYNBtGEav3W7vcTgczXa7/bTNZqsrKiq6sHDhwq6FCxcOARQUFJCenk5LSws1NTUIIeRnnnkmY9euXbeoqnq/ECKts7PT09jYWKDrurOoqOj5559//qcHDhzwxsTE8M1vfvPLB0AIQXl5OWPHjiUrK8vmcDjucblcUVu3bi0OBAJfkWU5BVBM08Tj8eDxePB6vfj9fkzTBEBRFF1RlEGn09lls9nqnE5nTXx8/DlN05pjY2OHwsLCEl0uV3JNTc0Yt9s9VwiR53Q6ra2trcHOzk6Lqqrk5+evX758+bc7Ozs7gsEgP//5z4mJifnyAXjjjTeoq6sjLS3NsXbt2icdDsf329raLJGRkeFFRUVYrVY6Ojpoamqiq6uLQCCArusjvw3DGAHSMAx0XUeSJCwWi6mqqs9isfiFEA5d161CCCwWCz6fD5/PB4DNZjMKCgrWzp49+2937Nhx9sSJEwghRrjkSyVB0zQ5cOAADz30kDRnzpyHT548+TexsbGOGTNmkJaWRnV1NUePHqWzsxNd15FleeRRFAVJklAUZWQ+VVWRZRkhBKZpyrquOyRJcjidTjRNQ9d1+vr68Pl8yLKM0+nszM7Ofm3FihUvrl69uqeuro7t27ePItIvDYBLKJeVlVFWVlZWW1v7o+TkZMeSJUvwer28/fbbNDQ0YJrmiLGX4rIkSaOAUFUVTdOw2+1omobVasXn8xEMBjEMAyEEPT09uN1uhBA4HA5fTEzM3tzc3GfXrl2784c//KFRX19Pc3Mzd9xxxyg9v7QtsHnzZnbt2kV6enrEqlWrXjMMY+Xy5ctpaWlhw4YNdHd3I8syFosFXdcxTRMhxKg5ZFkeAeTSc6V3XRozDJIZHh7e63Q6D+Xk5KwtKSnZ+MILL3Q//fTTtLe3M2/ePBYtWnSVnl+aB5SUlDB//nzmzp17r8/nu/Puu++mo6ODdevW4XK5iI6ORtM03G43gUAAAIvFQmJiIvHx8YMej2ePruudqqpaLSGxSZLk8Pv9smEYsmmahqIo1sjISF94eHiHzWY7lZSU9GlJSUnVD37wgwGn00lLSwvr1q3jpZde4qWXXrqmnl+KB7z55ptUVFTgcDiytmzZ8uG0adNKkpKSWL16NRcvXiQhIQFJkuju7iYQCKBpmsjIyKhOT0/fNWnSpNaCgoLm+Pj4nYsXL3a1tbXJgBwIBOTe3l6lt7dXHhoakgzDMFVVVUpKSvTs7GyfJEn6vHnzmD17DhKCPXt303z2PKYuUVJUwMq7l9JYW8+8ZUsoLZ3w3/OAmOgE1r3/HvsqKkhIiKP8pum0t7YxZ/68Ue9lZmbywAMPUF5ePjs6OrogKyuLjRs30tXVRUREBH6/n76+PgCioqJ68vPz35wyZcrLv/rVr85ERUWJ+++/n8TERHbt2kVkZKQRGRmJw+EYYfhAIIDf78fhcODxeGhpaeHXz7/E0y/+kuf+5m8ta3dsTbeqSmpebk6ijAUR8J+aPDan8e2164JPPvUzuge6iYuMu3EPWP/uOpbeczeLFy5l46FD/N/SAiV/wQJl6RM/Cnzn29/nlf/4FX/cuIlFixcghOCJJ54gNzfX/pvf/GbNpEmTVvh8PjZt2oSu6yiKgsfjQQghUlNTK0tLS/9pw4YNG2bOnWvGxsWQmpBMXlYuOWOzsVhUsjLGkFswblTouiT791cwffrNPPTgw3wtOl3+9dmT0z2K5cGIlLSZWnRUohYeYQ/6vWbvmaYOvatrw7TSkn/fuePj1n2H9o/Md8NboHTqNApTMuIGrdpSa3zcBIssRep9/RXpkVEfvP3hh51t58+w5vXfkZ6Xye9WrcY0jZwzZ85sGj9+fN727dtpa2tFkhSCegA9qFM2cWLf1Jum/VaWLZ+6B13mkMfd6x4cGEhLSPLFWBwDU8blDC3/8Y/8MdljWVBeTkZqMg898jCNjY3Mn7+AztYOktKSuemWmZTl5sScunjxkYxpU7+XN2NmelJePnZnBJIk09vZwWBnJzW7ttOyd/frEzIyf2BqlqGvP/oIkyeUXR+AY8eO88ILL5IUG5PR5Pb+Mv/ORYtTi8ZrRiDImSOH9LMff7wtKhB4oubMmbrvPPwQH27dzvodO1kwfercoKG/p6pK5N69ewkEgpiGiVBg0vxFTPnKfNM0CVqsNqHrASEM3ePzeryG1+cNuAZ6vb0954THVyf8/qpoTTud7nQ0//Orr3oe/NrXuK28nKd//TK3lt9MWmxcctOQ59m08lvuyZ89Ww2LicY0ASGQBAS8HnrbOxAKfPLrlweDDQ0Pbdny0fun62spzMu/PgeYpsnvfreaZV/7+r0FK5bfXXzHAoQASYAzMUm1R0YuOPHuu54JY/MffeAbD/WvX78hZ+nihXN6ervukzw+Z1tbTyijM01MYTD9rntZ+tP/gz0qRkYI66XAJ5mmXQgwDAPD78Xnck0b6ulhoL3N13/+XMeJlgtVS5av/FTSgx8+MnlKw0cFRWZ6TFR8o2vo6bxFi+8bM226pNntmMblUCoAWdNwRDoxdIPsaVOd57s6ZwohPti2fZu4IRJ0DQyw6d/+Vf3tuda8pIIixDC6gtCHMidO4WJD46Lm7Vt+ev93v0fMzBkLxkyalNfX1qrue+UVent7Q0bpAdKLJzDvu9/HHhmF0I1hBhqO8bKMJIGsKmg2DXtUNDEZYxBlk2yGzzumr+3CmOYjhxd21Zz+5px//pc/xtmsb/VGxi0ac1P+g6kTJkiawz7MEeIKahNIQMDtRTd0/O4hhgb6NUBy9fXfGAD5+eNImT1Ln3//11oHu7qJTs1ASAJ0E1dPD+11NXS0nLeFFRX/9YTlK9SE/AJsDgcN+w/Q09+Le2gQwzCxOiOY++hfEZORjjBMJFlBVoZT3kt/y6GMEAmECD0IgbBZsUdFEpuRIXeeKRvbe+7sD9srq1YmTpzoSJ86XdYcNiRkkEBGwu9xIxBomgPd78fn8yAMg6YDB/0OTTssSZK5r6KCGwIgOSWFeUvuIkGz7mw5evixmMyMBCHA63Zz5sghavfuIXfiJCYtulMNj4/H7/Ph9/qJSkjA1Cz4/H4MU2fi7LkUzr0DJAnVqqFYLKiKiqzIyMOp8JUsP8qRQz9YNRs2RxjphcVkTpySYrVb0ex2ZABJEPD4qKvYw9mTlfjcg0y7eznRyWmYus6Bt//AQH3Dtnl3L/6wdNIEWtvabgwAgHuW3ElWZMSBVzZvf7EpOekfUorG2+oP7OdCdRVTFt1J9pQpaPYwAl4vsqKgWiyEx8USk5rOuZOVqBaN8bPnEhYVjaIqqBYtZLQsf47RV4p06QdZlrCGhSOEIN5mA/kyaAG/n92/W01n8xkyi0uoP9BM0B9gqLeHit//jubdO/cX5+X93Y+f+JvuK1Nu+XrGS5JE28VOPthbEci2ar/qPnLk5ZodW70d9XVMXnQnaUUlWKxWBCayqqKqFgQCmzOCsTdNx0QiPDaO9KISbHY7VpsdVdNGVv2GRYApDYMkSSgWC4oyvH6yxFBnOwG/lylL7kILD+fme1Zi+Hx88K9PieZd27ZNLil67O233zklhOB0Xc3It68LAMCc6bey/+B+Gi52DMX4fG+1nTjRUVh+C/FZY4hIiEfRrMOrqoYUFCHgCm6biTM2jti0dJLGZKNqFuQryts/Sa7E6jOuIoTAERfPtGUrSBmXT1phIS2nqln3T//Q01N14hfl0yY/smHDxkohBL//w5sU5ReOjL0hbRSblXG5WYxNSYxs8vj+pWTFPbfFZWVLjqhILA4HsiSD9BksBYTHx6OqCrlTppJ3y82h9wiF0D9l8b8QDMA0DPRAgP4LbVRt28L2/3hZP//p7t3RqvLkM8/8/Le7P93Tf+zoCbZs3cTdd60YNfaGPOD28nJ+8YvnpOPnLvxVwuTJK1OLSqXY9HRsEZEgrmWJhAAsmpX5j/81tz/0CLKsXF456fP2+39PDMNgsLuHtoZ6/H4/VnuYSE9O+nhPRcVHNQ01wdS0TH7/1u+Z/5WF18PyainIH09CTiZZySk32Qry/5C/YOEYq91JRHLC5xg/LOIKdIfD2g0bfilHH55eDGd1gtFRfhQIuo7u8yMkQXttDZue+ZfWRFV68IP1G3cJIXAPDhAeEXXVuGtGgcrKSmRZpvi+Z7h/WT6Btk57nV19vHDGjDFaWDjOmNgvNn5YeXPY1cUNQC0ByBKmYRAYHCLg8WAYOoqqotrs2MPCkC0WMAXmNWBQFAWhWQj4vCRk5VKyaEnqvt+++pNvfePBqvvuXdFVUFxyze+OAuD06dMUFBTw2muv8f7775PQeZwNh3tJsjluzVly1/yo1AysYQ5kTQXzBlbzOiseytsEkiwT9Hrpaz6DebED69AgdgTCFPgCQXq8HvoMQXhWNhkTJ2KPiBiV8l7yGsWiIgdVgoafcTNmcubQodtrm+q//sknnzy3fcdWca2KUgGoqakhISEBXde56667mDFjhtPlct1aUFBwd1pM7EpJUR60hkfk+vr70YMBLHYHms3+/72PJULRoqu5ic69H1OkSMwpLOCW8eOZVFhAWUE+EwsLmJyfz9joKPrqajn56R4Cskx0cgqSLF32nuG5JFkh6PMhywrhcXFK/cEDWXu3bt11+MjRrorD+zm478DVnvfYY48RFhbGs88+y6JFi25KT0//UVFR0ezS0tLo1LQ0NE0jEAgw5HZztq2dxv4BjNR0kkrGo9rtmEIgic/bnV8AgATnjh5Cqq5ixZxZZGdlXXeO2vp61qzfgDc1lSlL70a2aJiYyCJEvEIIAh4Pg/39YOh8suo12vbu/vmBfRV//9HWTebCeQtGeYG0atUqLly4QEFBgeWtt966r6io6J9WrlyZVVRUhKpeO1F0uVwcPV1D9ZAbR/F4wmLiMMWf5g+yDBfr6+nZuZWHFy9mTFbWDY/t6evlpd+sojcpkWn3fBVJVS5zkhCYhsFgXx8Br5euM2fY8dzPmwpTE5f2DLiqN3ywfrQeSUlJ/OxnP5Pef//9B8rLy5//7ne/m1VaWvq5xgsgIiKC22+axvzsMXTs3M5AR9uIO1531Qm56mB3Ny07t7Bsxm2kZ47hxgOjIDY6hu89+gjmqVPUVuwd7h6LEbeSZBmbw4FpmsRlZJA8vjSnta1z+Yfvf8DevZ+Omk1paWlhx44dkzIyMl569NFHU1JTU69rwCWJiY7GKUtUfFpBdM5YFE27YSPqtm1hYkQEUyZPxmq1/glpceg9h8NBpMPOlj/+kcwp07DY7Fe9FfB5MQwDi81Gzd49ttpjJzaerq1z7ztQwVNPPRXygGXLljkURfnurFmzsiMiIq7qzX+hGUKQO2YM+XYrzYf231B2J0kSrq6LSBdamD51Sqga/JyBhmHg8/muqZMwBQWFBSSqCuerq0YlopIkgSxjs4e8IDE3l8isrKKGs03lL7z4S67sBMo7duyYlJOT85XCwkIcDsc1V8Lr9dLb24vf77/KGIuqMLm4mP7T1QS93usDIMPFujqyY2OIjo7GYXdcE9iamhqefPJJVq5cyU9+8hNqa2s/M4+E0xnBuKwxtFaeRLoqKkojRZfFbidz4mSn3xTLhRDWjw9c3gayoigzy8rKEux2+8hJzJXS1dXF66+/zsqVK/nWt77F0aNHR/1ftViIj48jBkFf2/W5QAjoO3+WlPj4z60I+/v7aWxs5Pz582zdupVf/OIXPP744zQ3N496T5ZlykrH425vI+D1jtqfkiQhKQqKRcXQddKKS+gPBMoe/Op9iWt+s4r9R0LhUE5KSpqanZ2tREREXKWMy+Wio6ODyMhIANasWcP3vvc96uvrLwMgK9gdDpyqwmBn53W3gTAFnr5ewsLCEObVrh0MBmkbblbk5+dTUlJCVFQUH3/8MW+++SZCCIQQBINBfD4fCQkJ+Ht7cLv6Gd3klkCS0DQrpmESlZSCMzk140J7W9ma1WuIiI4KAWCz2eIlSRo5Tr4kpmnS2dlJe3s7QgjmzZtHVlYW+/fvZ8OGDVdCTTAYwGGz4unr5boiBHpQR1FkBgcHR46/L4nH4+H48eO88847bNu2jaeffprHHnsM0zSprKwcORT1+Xz4fT5kWSXc4UAyP/MdCSRkFNWCIstIqkJqYVF4wBQzhRBy7fGqEACBQMDmcrkYGhr6jJ6C4QjBtm3bmDt3LjfffDPACCgAuq6jaTZSEpPx9vddN5pJiowjJpZgUMdms11FcIZhsH79et59911qa2vZtGkTBw8eRJIkxo8fj6Io+P1+/H4/QV0PAeH381lnCoXbEFcgywgECXnj0CVl8prfvhbtdntCHuz3+xuB0ri4uFETKIpCfX09q1evxu12c/bsWRobG4mNjWXmzJlIkhRaCb8fn8eL1+fDvIEAIklgjY7h5KlT3D5z5lV4RUdHM2vWLHbu3El/fz8vvPACAHPmzOH+++8fdXlCkiRMoaNFRmILD2NUJ1GSQs1bKXSvwDs0RExaKpaIyNwDhw5l9Q0O9QCohmF83N3dvVjTrg7is2bNYsuWLezZs4cjR44QFxfHk08+ybx58wgGg/j9fnw+H5IEF/sHiMjMvm42LASkFhZRd+gArkEXERGRnwFI4uGHHyY+Pp7du3fj9XrJyMjg3nvvJTU1FY/HQzAYxDRNNE3j3PkWwtPSsTqdmIjLPCBC9bMEKJqGNSwMXVVxpqRGn2tuyKqsPn2ksrIS1Wq17q6qqjoza9as/LCwsFHK5OXlsWrVKurq6hgYGCAlJYWCggJkWR5xPZ/Xi9fj4Wx3Fzlzv8L10gghIC4jg2N2B0eOHmXW7bOuesdut7NixQqWLVs2cv5vGAZut3vkUsSlc72j1adIu+kWZFnCvIIHJK4okmQJQ9cJi4ggaVy+ta6muvRC64W1h48cEfKPf/zjmoaGhg8rKyuHFRSj9mVcXBw333wzCxYsYMKECaiqOnI66/f7URSFuoZ6fBFRRCYngSmQZAlZCT1XhUUhsNisjJ09m492fozX4xm57PBZuXQ7xDCMkYtTIdKU0Kwazc1naTUEKcXFoVrkCvAFV5wtIDHY083gQD8RSUloNtu0mpPHwwf6+1CampqEYRhthmHMKS4ujoMQEV26fXFlv14IMeL2gUAgdNLrdvPWxo/IXriEiMQETF2n73wLF5sa6W/vQA/4sTnCUK0qkiwhISGEIDIhgaqDB7EMDTJmzBg8Hg82m23ku5ceXdfxer34fD4MXUcIgWpRMYI6f9i0hYRZs4lNzxgOqVdUeUJg6ga6oSNME4tmCaXLpqBxf4Vv8GLnB/WNjf3Kc889xz/+4z92r169WlUUZWZiYqKqD3/IMIwRMEzTxO/34/V4CfgDw57g540//AEjv4C86eUMdndx9L33aFq3lkDNKQZOHOf09q00HD9Gb0c7ro5OFE3D7gxH0TQikpPZvnYdmXFxpKSkEAwGR+4KBYNBAoEAPq+XQCCAaRogQNOs6HqQtz/ciCc7l9zp5ddsOQnDHNY/BICsKqG2vVXjzOFDdrse/OTsuZZGZfLkyaxfv56IiIiqxsZGq2maZXFxcdrQ0FBosBAEDR2f14vb7UY3dTSLSuuFVv7f2+/gzcolMTeXTS8+z4E3XkdvauDbX72PqaWlJEVGo7rdVFfsZe/ad9m/bi3VO7bjGxwkLb+A6NQ0tPgEtq5bh+TxXE7FBSMghK7KmQSDOgG/n67ubt7etA1f9ljGzZqNJMvXjLyXADANA2GaCFNgBIOYhs6FkycUZWhw73vr1h5Ttm3bRkpKCqZpBrOzs/cdP378fFtrW5rX701w9Q/IvT3d9PX0cLHzIoODLtpaW9m2ew+bT5wkbsZMZM3C6z94HOfFdn648i48Q0O0dVxkqH+QurpaqmpPI8wg37p7MTmJ8dTXNVC55xMEMHbqdKLS0ojJy2PfwYNUHTmEf8jN4KALl8vFQH8/vT09tLW20nDmDPsqKzna00vUzbeSOWUqinSpDL6aZ0zDwND1EABCEPT78A0O4oyO4UJVpRzo7DhaU1OzW4FQE3Tbtm2oqhp89tlnT0RGRGw5eux4f/X5lqntQV2rbT5LVfMZTrS0UDswiFY8nuI7l2IPD+c///ZJuNjBU088zvSyUrJTU6hrbODkqSr6e3uIdjq4a+5Mbp1YTFFWOlbVQv35C5yra6Bk1iycCfE4IqJInzARERtHU18vp86ep6rpDFVnmjjX188Zj5ueyCicZZPInH4LkUlJI4RncvUtDyEEhh5yf9MwQh2r4RBrsdroaGrE1dRQV19ft0kFRpofP/37v2fnjp28vvqN82FW6/puxfKd3OX3hms2G0ICzWZHtdpQ1NBRdvW2bZw/eZK50yaRn5WJKUySEmL4xoo76R8YRJFlwhx2LIqC7vNgt2lMyc9hy8HDVJ5poenYEVIKC9FNgWzRyJhQRkZpGaauEwwGMIM6kqygWjVUiyXE7KbAvCLjulbaIUwx7PbDV++EQFIUtOEwHx4bS5thJPtcA7ZR5d+/Pf00s+fMprCogKTEeLcqM6hYNOxRkWhWG6qmIUkSwhCYAYP6gxUM9vViUVV0I0RSQkioqoW46CiinGFYFAURCCB0nYDPj1VTiAl34Hd7uFB9ClO/XAuYxrBxsoKqWQEJ39AgkmFiCnHN4unqPCNkvGkamOIzdw+H/wyPjkEXIrFi377wa54MJaWkkJU1ZlCFAW9vHx0NjXgGXCOxWpIkBi920nDgELphUHW6lvNnmjA8Lgz/ELp7gMBAT+jp78Y32IfuGcII+OkfGOR8WxdC6NTu38dgd/c1SmiB0HUQgp4LLRzb/Ed0r+9zs0xx2bbha7QGhmmEPAExKqyawsQRFYUhy5bqyqprN/7iYqIZO6HE9+HuvX3VH28nMiGRSXctG6YbCUyT45s+oq22FkVR6UNm9Y69zGw5j4LMxb4+dMMg3GYjOzmRzOQETMOgua2dNZt2Ut/SihAS56srqdq+lfKvPThswKUvSMgWCzbNSnxaGrvfeIMxEyYSl5V1ze7QqHNTwwzt+2H2vypECFCtNsKjoqQwu02+JgCGKSgYP8lrtdnP+gb6ObV3D7HpmSTl5eF3DVK5YwubX36BoN+Haejk3Xwbhd94mMPHjtB/+jRFKWmhai/SyY6mJnoqjoIjDF+4kxN9nlBnSZYwvR4+evGXOKJiKLx9FqrdNkJpAvD09bDtN/9Ba10tFqvtupWmMEPGG5dC32ey2pGtBvT39zlO19barwlAamo6YXGJxvKldx5yDwx8o/vsWXXVt79JZmEhAxc76WxqwjM4iEAgqxbSS4rJLS8nc/JUgscPs6y4kAMHDlJSUoLH7eHV9z/ANnEyCWOyGPrls5w/XY1FUlEtFjydHWz4159xcstHjC2/lYTsbOzOcLrOtVDxzn9y/KONLHnyJ0QkJn5xnSEur34o/F3e/1eCIJCwWjX6+/rTDvYdv/OaAJy/cJ6H71tBRFhYZaPb3zV5/qLkza/8iqGONmKiYrDKEl4EQb+fnGnTmbhwIaYBhmnQc7GLYNBAVVXCw8JQVZmwyEiiMjOxR0YxafGdnNy2me5zZ1FVFSEkhM9D24EK6j/ehc8wMJEY6uvF3d/PlKVLmfHgw8iy/IVnD5eIz9CDI7H/WiIBQ309aJIUlpiY+O1r3g947+13+LsnnyQ3LdV96ETl7fnz5mfHpKVSf/go/b29eLwe3G4viTm5fPXfniFn0lRMTBRJpudsMzmRTnp6u3GGO9GsNqpbO4jML8LqcBCfOQZHWBgN+w+g+/0osoxu6LjdHtwuF/3dXbh6utEDfsq+Mp/7n/l3YjPHfLHxQmAaZuiEOBC4ZmEVYhbcwaGhCxVv/2fV+NTkPfn54yr4i/xF/iL/q+W/ALM7/eflrMxYAAAAAElFTkSuQmCC">
+<script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
 <style>
-:root{color-scheme:light dark;--bg:#fff;--soft:#f8f8f8;--line:#c6c8ca;--fg:#202224;--mut:#6e7072;--link:#007d9c;--brand:#007d9c;--add:#1a7f37;--del:#cf222e;
---l0:#ebedef;--l1:#c5e7f2;--l2:#8acfe6;--l3:#3fa9cf;--l4:#007d9c;--l5:#004b5e;
+:root{color-scheme:light dark;--bg:light-dark(#fff,#202224);--soft:light-dark(#f8f8f8,#2b2d2f);--line:light-dark(#c6c8ca,#6e7072);--fg:light-dark(#202224,#f0f1f2);--mut:light-dark(#6e7072,#c6c8ca);--link:light-dark(#007d9c,#50b7e0);--brand:#007d9c;--add:light-dark(#1a7f37,#57d17a);--del:light-dark(#cf222e,#ff7b72);
+--l0:light-dark(#ebedef,#2f3235);--l1:light-dark(#c5e7f2,#0f3f50);--l2:light-dark(#8acfe6,#0a6179);--l3:light-dark(#3fa9cf,#1788ab);--l4:light-dark(#007d9c,#50b7e0);--l5:light-dark(#004b5e,#b4e6f7);
 --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';
 --mono:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#202224;--soft:#2b2d2f;--line:#6e7072;--fg:#f0f1f2;--mut:#c6c8ca;--link:#50b7e0;--add:#57d17a;--del:#ff7b72;
---l0:#2f3235;--l1:#0f3f50;--l2:#0a6179;--l3:#1788ab;--l4:#50b7e0;--l5:#b4e6f7}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);overflow-wrap:break-word}
@@ -19,28 +21,37 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
 header{position:fixed;inset:0 0 auto;z-index:10;background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(171,171,171,.3);padding:env(safe-area-inset-top) 24px 0}
 .nav{max-width:48rem;margin:0 auto;height:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap}
-.brand{font-size:1.25rem;font-weight:700}
-.where{font:12px/1.4 var(--mono);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.brand{display:flex;flex:none;align-self:flex-end}
+.menu{flex:1;align-self:stretch;display:flex;justify-content:space-evenly}
+.menu a{display:flex;align-items:center;padding:0 12px;color:#fff;border-block:3px solid transparent}
+.menu a[aria-current]{border-bottom-color:#00add8;font-weight:700}
+.burger{display:none;margin-left:auto;width:2.5rem;height:2.5rem;border:0;background:none;color:#fff}
+#drawer{position:fixed;inset:0 0 0 auto;margin:0;border:0;width:85%;max-width:27rem;height:100%;max-height:none;padding:env(safe-area-inset-top) 0 0;background:var(--bg);color:var(--fg);translate:100%;transition:translate .1s ease-in-out,display .1s allow-discrete,overlay .1s allow-discrete}
+#drawer:popover-open{translate:0}
+@starting-style{#drawer:popover-open{translate:100%}}
+header :focus-visible,footer :focus-visible{outline-color:#fff}
+#drawer :focus-visible{outline-color:var(--link)}
+#drawer::backdrop{background:rgba(0,0,0,.32)}
+#drawer .brand{padding:12px 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
+#drawer a:not(.brand){display:block;margin:0 16px;padding:8px;font-size:1.125rem;border-radius:4px}
+#drawer a[aria-current]{background:var(--soft);font-weight:700}
 main{max-width:51rem;margin:0 auto;padding:calc(3.5rem + env(safe-area-inset-top)) 24px 0}
 section{padding-top:40px;scroll-margin-top:3.5rem}
 section+section{border-top:1px solid var(--line);margin-top:40px}
 h1{font-size:2.25rem;line-height:1.2;margin-bottom:8px}
 h2{font-size:1.4rem;margin-bottom:8px}
-h3{font-size:1.125rem;margin:32px 0 12px}
-.byline,.meta{font-size:.875rem;color:var(--mut)}
+h3{font-size:1.125rem;margin:32px 0 12px;scroll-margin-top:4.5rem}
+.meta{font-size:.875rem;color:var(--mut)}
 .lead{margin-top:16px}
 .sub{color:var(--mut)}
 .note{font-size:.875rem;color:var(--mut);margin-top:8px}
-.cmd,.diff{background:var(--soft);border-radius:4px;font:.83rem/1.6 var(--mono)}
-.cmd{padding:8px 28px;margin-bottom:24px;min-height:3.6em}
-.typing #hero{visibility:hidden}
-.diff{padding:12px 0;margin-top:24px;overflow:hidden}
-.diff p{padding:0 28px}
-.diff .a{color:var(--add);background:color-mix(in srgb,var(--add) 10%,transparent)}
-.diff .d{color:var(--del);background:color-mix(in srgb,var(--del) 10%,transparent)}
-.diff .h{color:var(--mut)}
+.term{background:var(--soft);border-radius:4px;font:.83rem/1.6 var(--mono);padding:12px 28px;margin-top:24px}
+.term pre{font:inherit;white-space:pre-wrap;margin-top:8px}
+#gopher{font:inherit;font-size:min(1em,2.3vw);line-height:1.2;overflow-x:auto}
+.typing #out,.typing #gopher{visibility:hidden}
 .card{border:1px solid var(--line);border-radius:4px;padding:20px;margin-top:24px;min-width:0}
 .card h3{margin-top:0}
+.quiz{scroll-margin-top:4.5rem}
 .quiz{background:var(--soft)}
 .quiz>.meta{font-family:var(--mono);margin-bottom:8px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 0 8px}
@@ -48,6 +59,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .opts button{padding:10px;color:var(--link);font-weight:700}
 .opts button:not(:disabled):hover{border-color:var(--link)}
 .opts button:disabled{cursor:default;color:var(--mut);font-weight:400}
+.opts button[aria-pressed=true]{border:2px solid var(--link)}
+.code button{font-family:var(--mono);white-space:pre-line}
+.quiz .term{background:var(--bg);margin-top:12px;overflow-x:auto}
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
+.stories img{display:block;width:100%;border-radius:4px}
+.stories button{border:0;background:none;padding:0}
+#gallery{margin:auto;border:0;background:none;color:#fff;text-align:center;max-width:100vw;max-height:100dvh;padding:8px;overflow:hidden}
+#gallery::backdrop{background:rgba(0,0,0,.85)}
+#gallery img{display:block;margin:0 auto 8px;max-width:100%;max-height:calc(100dvh - 72px);border-radius:4px;touch-action:pan-y}
+#gallery button,#gallery a{display:inline-block;min-width:3rem;padding:8px 12px;border:0;background:none;color:#fff}
 .opts button.ok{border:2px solid var(--add);color:var(--add);font-weight:700}
 .opts button.no{border:2px solid var(--del);color:var(--del)}
 .quiz .skip{border:0;background:none;color:var(--mut);font-size:.875rem;text-decoration:underline;padding:4px 0}
@@ -64,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .grid button.sel{outline:2px solid var(--fg);outline-offset:1px}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:12px;color:var(--mut);--c:12px}
 .legend span{display:flex;align-items:center;gap:4px}
-#day{font-size:.875rem;min-height:3.4em;margin-top:12px}
+#day{font-size:.875rem;min-height:1.7em;margin-top:12px}
 .posts{list-style:none}
 .posts li{padding:12px 0}
 .posts a{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;margin-bottom:2px}
@@ -73,68 +94,112 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .track{grid-column:1/-1;height:8px}
 .track i{display:block;height:100%;background:var(--brand);border-radius:0 4px 4px 0;min-width:2px}
 .up{color:var(--add)}.down{color:var(--del)}
-footer{background:#253443;color:#fff;font-size:.875rem;margin-top:64px;padding:32px 24px calc(32px + env(safe-area-inset-bottom));text-align:center}
+footer{background:#253443;color:#fff;margin-top:64px;padding-bottom:env(safe-area-inset-bottom)}
+footer a{color:#fff}
+.columns{max-width:51rem;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:2rem 1.5rem 2.625rem}
+.columns div{flex:0 0 9.5rem}
+.columns a{display:block;font-size:.875rem;line-height:1.4;padding:.3rem 0}
+.columns a:first-child{font-size:1.125rem;margin:.75rem 0 .5rem}
+.bottom{font-size:.875rem;line-height:1.4;display:flex;align-items:center;margin:0 1.5rem;min-height:4.125rem;border-top:1px solid #6e7072}
+.bottom img{align-self:flex-end;width:5rem;height:auto}
+.bottom ul{flex:1;display:flex;flex-wrap:wrap;list-style:none;text-align:center}
+.bottom li{flex:1 100%;display:flex;justify-content:center;align-items:center;gap:.3em;margin:.4rem 0;padding:0 1rem}
+#theme{border:0;background:none;padding:4px;line-height:0}
+#theme svg{display:none}
+:root:not([data-theme]) #theme [data-value=auto],:root[data-theme=dark] #theme [data-value=dark],:root[data-theme=light] #theme [data-value=light]{display:block}
 .js .reveal{opacity:0;transform:translateY(8px);transition:opacity .25s ease-out,transform .25s ease-out}
 .js .reveal.in{opacity:1;transform:none}
-@media (max-width:480px){h1{font-size:1.75rem}.cmd,.diff p{padding-left:12px;padding-right:12px}.card{padding:16px}}
+@media (max-width:480px){h1{font-size:1.75rem}.term{padding-left:12px;padding-right:12px}.card{padding:16px}}
+@media (max-width:40rem){.menu{display:none}.burger{display:block}}
+@media (min-width:52rem){.bottom li{flex:initial}.bottom li+li{border-left:1px solid #6e7072}}
 @media (pointer:coarse){.hm{--c:18px}}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<header aria-hidden="true">
+<header>
 <div class="nav">
-<span class="brand">GolangUA</span>
-<div class="where"><div id="chname">func init()</div><div><span id="ch">chapter 0/2</span> <span id="bar">░░░░░░░░░░ 0%</span></div></div>
+<a class="brand" href="#overview"><img alt="GolangUA" width="54" height="48" src="data:image/webp;base64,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"></a>
+<nav class="menu"></nav>
+<button class="burger" popovertarget="drawer" aria-label="Меню"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
 </div>
+<nav id="drawer" popover></nav>
 </header>
 <main>
 
-<section data-name="func init()">
-<p class="cmd" id="cmd">$ go run ./golangua-2026 --wrapped</p>
-<div id="hero">
-<h1>GolangUA 2026 — v2026.0 Release Notes</h1>
-<p class="byline">30 грудня 2026, спільнота GolangUA</p>
-<p class="lead">Що змінилося в українській Go-спільноті за рік. Головний breaking change: флудити ми стали ще більше.</p>
+<section id="overview" data-name="Огляд">
+<h1>GolangUA 2026 Wrapped</h1>
+<p class="lead">Що відбулося <a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">в чаті української Go-спільноти за рік</a>.</p>
+<div class="term">
+<p id="cmd">$ go run github.com/alexandear/golangua-2026-wrapped@latest</p>
+<pre id="gopher" aria-hidden="true">                                               #@#
+                        ####@@@@@@####   ###@@@@
+                     #@###@@@@@@@@@@@@@@@@@@@@#
+                    #@#@@@@@@@@@@@@@@@@@@@##
+                   @##@@@@@#                ###
+           :       #@@@@@#               ##::::##
+        #:::::#  :#@@@@::::::::::::##  #::::::::#
+         #::###:::#@@@::::::::::::::::::::###::##
+          ##:::::::@@::::::::::::::::::::::####
+         #::::::::::::::::::::::::::::::::###
+        #:::::::::::::::::::::::::::::::::::##
+     #     ::::::::::::::::         ##::::::::@
+  #           :::::::::::#            ##:::::::#
+ #            #:::::::::#       ###    #:::::::##
+#     ..#@@    #::::::::#     .##@@#    @:::::::@
+#     #@@@@    #::::::::#     #@@@@  ...#::::::::#
+ #      #   ...#:::::::::#         ....#:::::::::@
+  #       ...##:#######:::#      .... #::::::::::##
+     #########@########@@:::###....:::::::::::::::@
+      #:::::#@#ooooooooo@@::::::::::::::::::::::::@
+      ##:::#@@@########@@@#::::::#::::::::::::::::#
+      ##@@@@@@::# . #::@@@@@#@#@@#::::::::::::::::##
+</pre>
+<pre id="out"></pre>
 </div>
-<div class="card diff reveal">
-<p class="h">$ git diff v2025.0 v2026.0 -- chat/</p>
-<p class="h">@@ повідомлення @@</p>
-<p class="d">- total_messages = 26 498</p><p class="a">+ total_messages = 37 487</p>
-<p class="d">- flood_share    = 82.5%</p><p class="a">+ flood_share    = 89.9% // 33 693 пов.</p>
-<p class="h">@@ теми @@</p>
-<p class="d">- ai_llm_share   = 3.1%</p><p class="a">+ ai_llm_share   = 5.7%</p>
-<p class="d">- go_share       = 4.9%</p><p class="a">+ go_share       = 3.4% // defer learnGo()</p>
-<p class="h">@@ люди та місяці @@</p>
-<p class="d">- active_members = 273</p><p class="a">+ active_members = 200</p>
-<p class="d">- peak_month     = "Грудень: 4 921"</p><p class="a">+ peak_month     = "Лютий: 7 043"</p>
-<p class="d">- quiet_month    = "Вересень: 996"</p><p class="a">+ quiet_month    = "Листопад: 428"</p>
-</div>
-<p class="note">Дані за 2026 рік зібрано до 30 грудня, 16:59 за Києвом. Частку flood рахували від усіх повідомлень, а AI та Go приблизно, за ключовими словами, від повідомлень із текстом. Активні учасники: ті, хто написав хоча б раз.</p>
-</section>
 
-<section data-name="runtime.Trace">
-<h2>runtime.Trace</h2>
-<p class="sub">Коли в чаті було гаряче, а коли тихо.</p>
-
-<div class="card reveal quiz" data-name="TestLongestConversation" data-fact="12 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
-<p class="meta">$ go test -run TestLongestConversation</p>
-<p>Скільки повідомлень тривала найдовша безперервна розмова в чаті (вечір 12 березня)?</p>
-<div class="opts"><button>120</button><button>285</button><button data-ok>466</button><button>610</button></div>
+<div class="card reveal quiz" data-name="TestRecordYear" data-fact="2026 рік став рекордним. Це майже вчетверо більше повідомлень, ніж у 2022.">
+<p class="meta">$ go test -run TestRecordYear</p>
+<p>Як думаєте, в якому році з 2022 по 2026 в чаті настрочили найбільше повідомлень?</p>
+<div class="opts"><button>2023</button><button>2024</button><button>2025</button><button data-ok>2026</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
+<div data-after="TestRecordYear" hidden>
+<div class="card reveal"><h3>Повідомлення по роках</h3><div id="years"></div></div>
+</div>
+<div class="card reveal quiz" data-name="TestAppend" data-fact="make дає слайс a з довжиною 2 і місткістю 4. Місце ще є, тому append записує 3 в той самий масив і повертає слайс b з довжиною 3. Довжина a не змінилася, тож трійку він не бачить. Зате a[0] = 1 змінить і b[0].">
+<p class="meta">$ go test -run TestAppend</p>
+<p>Останній тест по Go в цьому році. Що виведе даний код?</p>
+<pre class="term">a := make([]int, 2, 4)
+b := append(a, 3)
+
+fmt.Println(a)
+fmt.Println(b)</pre>
+<div class="opts code"><button>[0 0 3]
+[0 0 3]</button><button>[0 0 0 0]
+[0 0 0 0 3]</button><button>Залежить від
+фази місяця</button><button data-ok>[0 0]
+[0 0 3]</button><button>panic: пишіть
+на Rust</button><button>[]
+[3]</button></div>
+<p class="note" data-after="TestAppend" hidden><a href="https://go.dev/play/p/v4IqPVBS2BZ" target="_blank" rel="noopener">Перевірити в Go Playground</a> · <a href="https://t.me/golang_ua_official/37569/130990" target="_blank" rel="noopener">Оригінал повідомлення з тестом</a></p>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+</section>
+
+<section id="activity" data-name="Активність">
+<h2>Активність</h2>
+<p class="sub">Коли в чаті було гаряче, про що тоді говорили і хто писав найбільше.</p>
 
 <h3 class="reveal">Активність по днях</h3>
 <div class="card reveal">
 <div class="scroll"><div class="hm"><div class="months" id="months"></div><div class="grid" id="grid"></div></div></div>
 <div class="legend" id="legend"></div>
-<div id="day" aria-live="polite">// наведіть на клітинку або торкніться її</div>
+<div id="day" aria-live="polite"></div>
+<p class="note">Клік по дню відкриває обговорення. На телефоні торкніться двічі.</p>
 </div>
-
-<h3 class="reveal">Найдовші розмови</h3>
-<p class="note reveal">Розмовою вважаємо повідомлення в одній темі, між якими минало не більше 30 хвилин.</p>
-<ol class="posts" id="talks"></ol>
 
 <div class="card reveal quiz" data-name="TestHottestDay" data-fact="17 лютого написали 889 повідомлень. Того дня «Віктор» прийшов із фейковою вакансією, і чат узявся перевіряти, хто тут справжній.">
 <p class="meta">$ go test -run TestHottestDay</p>
@@ -144,13 +209,63 @@ footer{background:#253443;color:#fff;font-size:.875rem;margin-top:64px;padding:3
 <button class="skip">Пропустити</button>
 </div>
 
+<div data-after="TestHottestDay" hidden>
 <h3 class="reveal">Найгарячіші дні</h3>
 <ol class="posts" id="spikes"></ol>
+</div>
+
+<div class="card reveal quiz" data-name="TestLongestConversation" data-fact="12 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
+<p class="meta">$ go test -run TestLongestConversation</p>
+<p>Увечері 12 березня почалася найдовша безперервна розмова року. Скільки повідомлень у ній було?</p>
+<div class="opts"><button>120</button><button>285</button><button data-ok>466</button><button>610</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+
+<div data-after="TestLongestConversation" hidden>
+<h3 class="reveal">Найдовші розмови</h3>
+<p class="note reveal">Розмовою вважаємо повідомлення в одній темі, між якими минало не більше 30 хвилин.</p>
+<ol class="posts" id="talks"></ol>
+</div>
+
+<div class="card reveal quiz" data-name="TestMostReactions" data-fact="@alexandear отримав 4 283 реакції. @baibula наступний з 3 672.">
+<p class="meta">$ go test -run TestMostReactions</p>
+<p>Хто отримав найбільше реакцій у 2026 році?</p>
+<div class="opts"><button>Микола С. @Ox101010</button><button>Олег Б. @baibula</button><button data-ok>Олександр Р. @alexandear</button><button>Андрій Д. @andrsj</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+<div data-after="TestMostReactions" hidden>
+<div class="card reveal"><h3>Хто отримав найбільше реакцій</h3><div id="reacted"></div><p class="note">Скільки реакцій отримали за рік.</p></div>
+</div>
+
+<div class="card reveal quiz" data-name="TestTopAuthor" data-fact="@Ox101010 написав 5 200 повідомлень, це 13.9% усього чату. @andrsj відстав на 393 повідомлення.">
+<p class="meta">$ go test -run TestTopAuthor</p>
+<p>Хто написав найбільше повідомлень у 2026 році?</p>
+<div class="opts"><button>Андрій Д. @andrsj</button><button data-ok>Микола С. @Ox101010</button><button>Андрій Х. @xomiachuna</button><button>Олег Б. @baibula</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+<div data-after="TestTopAuthor" hidden>
+<div class="card reveal"><h3>Хто писав найбільше</h3><div id="authors"></div><p class="note">Скільки повідомлень написали за рік.</p></div>
+</div>
 </section>
 
-<section data-name="go.mod">
-<h2>go.mod</h2>
+<section id="themes" data-name="Теми">
+<h2>Теми</h2>
 <p class="sub">Про що говорили, які AI-інструменти згадували і на які мови заглядалися.</p>
+<div class="card reveal quiz" data-name="TestPopularTopics" data-fact="Про AI та LLM говорили найбільше, далі йдуть робота й співбесіди. Війна та політика відстала лише на 5 повідомлень.">
+<p class="meta">$ go test -run TestPopularTopics</p>
+<p>Які дві теми були найпопулярнішими? Виберіть обидві.</p>
+<div class="opts"><button>Go та інструменти</button><button data-ok>AI та LLM</button><button>Гроші та ціни</button><button>Інші мови</button><button data-ok>Робота та співбесіди</button><button>Бекенд та бази даних</button><button>Мобілізація та бронювання</button><button>Спорт і кава</button></div>
+<div class="result" aria-live="polite"></div>
+<button class="skip">Пропустити</button>
+</div>
+
+<div data-after="TestPopularTopics" hidden>
+<div class="card reveal"><h3>Теми, які найчастіше обговорювали</h3><div id="topics"></div><p class="note">Відсотки від повідомлень із текстом. Одне повідомлення може потрапити в кілька тем. Кольорові числа показують різницю з 2025 роком у відсоткових пунктах.</p></div>
+</div>
+
 <div class="card reveal quiz" data-name="TestFavoriteAI" data-fact="Claude згадали 574 рази. Це більше, ніж усі інші інструменти разом.">
 <p class="meta">$ go test -run TestFavoriteAI</p>
 <p>Який AI-інструмент згадували найчастіше?</p>
@@ -158,6 +273,11 @@ footer{background:#253443;color:#fff;font-size:.875rem;margin-top:64px;padding:3
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
+
+<div data-after="TestFavoriteAI" hidden>
+<div class="card reveal"><h3>AI-інструменти, які найчастіше згадувались</h3><div id="ai"></div><p class="note">Скільки разів згадували.</p></div>
+</div>
+
 <div class="card reveal quiz" data-name="TestRivalLanguage" data-fact="Rust згадали 186 разів, Python 182. Майже фотофініш.">
 <p class="meta">$ go test -run TestRivalLanguage</p>
 <p>Яку іншу мову згадували найчастіше?</p>
@@ -165,15 +285,48 @@ footer{background:#253443;color:#fff;font-size:.875rem;margin-top:64px;padding:3
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
-<div class="card reveal"><h3>require ( теми )</h3><div id="topics"></div><p class="note">Відсотки від повідомлень із текстом. Одне повідомлення може потрапити в кілька тем. Кольорові числа показують різницю з 2025 роком у відсоткових пунктах.</p></div>
-<div class="card reveal"><h3>require ( AI-інструменти )</h3><div id="ai"></div><p class="note">Скільки разів згадували.</p></div>
-<div class="card reveal"><h3>replace golang.org/go =&gt; ???</h3><div id="langs"></div><p class="note">Скільки разів згадували інші мови.</p></div>
+
+<div data-after="TestRivalLanguage" hidden>
+<div class="card reveal"><h3>Мови, які найчастіше згадувались</h3><div id="langs"></div><p class="note">Скільки разів згадували інші мови.</p></div>
+</div>
+
+<h3 class="reveal">Результати тестів</h3>
+<div class="term">
+<p>$ go test -v ./...</p>
+<pre id="report" aria-live="polite"></pre>
+</div>
+</section>
+
+<section id="pictures" data-name="Картинки">
+<h2>Факти року в картинках</h2>
+<p><a href="#pictures" id="all">Завантажити всі картинки</a></p>
+<div class="stories" id="stories"></div>
 </section>
 </main>
-<footer>// EOF. Побачимось у v2027.0</footer>
+<dialog id="gallery" aria-label="Картинки">
+<img id="shot" alt="">
+<button id="prev" aria-label="Попередня">‹</button>
+<span id="pos"></span>
+<button id="next" aria-label="Наступна">›</button>
+<a id="save">Завантажити</a>
+<button id="close">Закрити</button>
+</dialog>
+<footer>
+<nav class="columns">
+<div><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Спільнота</a><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Telegram</a></div>
+</nav>
+<div class="bottom">
+<ul>
+<li><a href="https://github.com/alexandear" target="_blank" rel="noopener">Автор @alexandear</a></li>
+<li><a href="https://go.dev" target="_blank" rel="noopener">Стиль go.dev</a></li>
+<li><a href="https://github.com/GolangUA/gopher-logos/blob/master/PNG/go_ua.png" target="_blank" rel="noopener">Гофер RedPanda</a></li>
+<li><button id="theme" aria-label="Перемкнути тему"><svg data-value="auto" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 15.31L23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"/></svg><svg data-value="dark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2z"/></svg><svg data-value="light" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0 c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2 c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1 C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06 c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41 l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41 c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36 c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg></button></li>
+</ul>
+</div>
+</footer>
 
 <script>
-const D = {"days":[[27,92806],[128,92833],[111,92988],[54,93113],[87,93182],[65,93281],[115,93351],[126,93474],[237,93604],[120,93849],[12,93975],[450,94095],[246,94474],[187,94730],[154,94961],[353,95236],[165,95571],[49,95740],[393,95798],[202,96270],[198,96525],[287,96755],[179,97074],[118,97265],[62,97388],[273,97453],[273,97745],[438,98240],[215,98484],[99,98780],[166,98873],[125,99159],[220,99223],[169,99451],[211,99631],[127,99871],[179,100011],[154,100232],[155,100394],[83,100564],[450,100661],[287,101155],[446,101517],[612,102250],[80,102694],[177,102811],[127,103004],[889,103665],[316,104320],[516,104802],[129,105232],[120,105393],[143,105544],[290,105692],[214,106028],[215,106256],[22,106509],[472,106753],[115,107028],[92,107149],[196,107259],[163,107487],[48,107669],[43,107735],[40,107790],[105,107849],[224,107972],[201,108205],[358,108471],[116,108844],[223,109044],[678,109215],[33,109943],[114,109984],[349,110157],[142,110472],[47,110633],[23,110688],[64,110717],[26,110794],[23,110825],[10,110849],[46,110862],[28,110911],[196,110952],[44,111154],[333,111221],[97,111605],[136,111704],[168,111850],[193,112024],[144,112220],[57,112368],[23,112429],[76,112454],[107,112547],[103,112655],[174,112768],[48,112953],[26,113004],[91,113031],[33,113122],[1,113156],[13,113157],[213,113171],[79,113408],[67,113502],[125,113577],[46,113708],[176,113755],[148,113984],[256,114135],[138,114395],[209,114535],[14,114753],[20,114768],[122,114788],[150,114914],[230,115091],[212,115337],[332,115581],[172,115943],[173,116119],[212,116302],[119,116519],[113,116643],[218,116771],[216,117091],[169,117229],[128,117416],[57,117544],[167,117604],[185,117806],[111,118009],[459,118185],[190,118583],[24,118776],[102,118802],[217,118919],[268,119148],[535,119468],[266,120000],[154,120280],[45,120436],[402,120506],[64,120889],[129,120964],[80,121105],[105,121195],[50,121312],[7,121379],[113,121388],[150,121526],[43,121686],[82,121733],[31,121819],[47,121850],[37,121897],[129,121934],[139,122068],[340,122216],[141,122571],[187,122775],[210,122974],[38,123194],[226,123243],[71,123511],[135,123600],[152,123752],[351,124087],[84,124296],[14,124391],[71,124421],[148,124494],[58,124647],[105,124721],[85,124844],[46,124934],[6,124990],[198,125000],[78,125207],[7,125289],[129,125296],[99,125432],[9,125539],[52,125550],[74,125604],[69,125681],[96,125773],[137,125876],[77,126024],[16,126143],[26,126167],[26,126200],[32,126229],[59,126276],[182,126336],[96,126522],[97,126625],[44,126747],[139,126792],[156,126964],[214,127123],[169,127341],[30,127533],[31,127568],[8,127604],[45,127624],[3,127677],[8,127683],[34,127697],[150,127752],[9,127930],[5,127945],[107,127955],[118,128073],[209,128197],[41,128429],[11,128476],[1,128492],[24,128493],[45,128523],[206,128586],[100,128845],[192,128953],[129,129169],[101,129305],[12,129410],[215,129450],[123,129665],[120,129806],[130,129927],[30,130062],[14,130099],[13,130116],[20,130133],[9,130164],[102,130177],[17,130287],[9,130310],[3,130335],[18,130340],[18,130363],[23,130388],[109,130421],[54,130532],[53,130589],[1,130645],[4,130647],[13,130655],[6,130686],[24,130697],[33,130739],[64,130775],[72,130844],[21,130948],[44,130973],[4,131025],[18,131033],[13,131087],[51,131111],[4,131169],[12,131182],[24,131200],[35,131234],[23,131270],[6,131302],[3,131314],[1,131323],[9,131326],[1,131338],[3,131339],[9,131350],[33,131364],[10,131407],[17,131422],[7,131446],[60,131453],[37,131516],[35,131557],[3,131603],[41,131615],[65,131662],[16,131735],[96,131759],[27,131885],[17,131927],[45,131947],[5,132006],[4,132023],[6,132033],[14,132040],[8,132057],[56,132085],[64,132157],[31,132241],[17,132279],[13,132305],[24,132330],[80,132360],[34,132447],[145,132496],[140,132679],[42,132896],[6,132946],[20,132964],[39,132992],[3,133041],[20,133048],[26,133069],[6,133122],[21,133128],[39,133150],[80,133190],[32,133272],[4,133311],[19,133315],[3,133335],[0,0],[36,133339],[20,133378],[10,133398],[5,133409],[3,133414],[4,133418],[0,0],[10,133426],[11,133436],[0,0],[1,133451],[9,133452],[0,0],[1,133461],[0,0],[25,133463],[5,133489],[32,133496],[15,133528],[0,0],[2,133545],[0,0],[43,133547],[0,0],[2,133608],[90,133611],[24,133730],[4,133756],[23,133761],[26,133786],[15,133812],[0,0],[135,133831],[117,134018],[31,134152],[23,134187],[234,134217],[56,134478],[75,134536],[112,134613],[28,134727],[6,134757],[43,134764],[137,134807],[86,134947]],"spikes":[{"date":"2026-02-17","n":889,"title":"«Віктор» із фейковою вакансією і перевірка, хто тут справжній","id":103665},{"date":"2026-03-13","n":678,"title":"Після марафону: мова, найм і архітектура","id":109215},{"date":"2026-02-13","n":612,"title":"Гігантські Docker-образи та ескалація до менеджера","id":102250},{"date":"2026-05-21","n":535,"title":"Бронювання, мобілізація і співбесіди","id":119468},{"date":"2026-02-19","n":516,"title":"Тестові від AI, суперечки про соціалізм і чи потрібна Cobra","id":104663},{"date":"2026-02-27","n":472,"title":"Де вести технічний блог","id":106753}],"talks":[{"date":"2026-03-12","n":466,"people":15,"channel":"flood","title":"Побачення, мова спілкування та робота","link":"https://t.me/golang_ua_official/109044"},{"date":"2026-02-17","n":457,"people":23,"channel":"flood","title":"Після фейкової вакансії: хто тут справжній?","link":"https://t.me/golang_ua_official/103665"},{"date":"2026-01-12","n":363,"people":12,"channel":"flood","title":"Рейтинг мов програмування","link":"https://t.me/golang_ua_official/94095"},{"date":"2026-05-21","n":320,"people":13,"channel":"flood","title":"Бронювання, мобілізація і співбесіди","link":"https://t.me/golang_ua_official/119468"},{"date":"2026-03-28","n":287,"people":21,"channel":"flood","title":"Російська мова під час війни","link":"https://t.me/golang_ua_official/111221"},{"date":"2026-01-16","n":271,"people":18,"channel":"flood","title":"AI-асистенти та життя без світла","link":"https://t.me/golang_ua_official/95236"},{"date":"2026-05-25","n":270,"people":16,"channel":"flood","title":"Найм в IT і чи пише AI хороший Rust","link":"https://t.me/golang_ua_official/120506"},{"date":"2026-02-17","n":268,"people":22,"channel":"flood","title":"Фейкова вакансія від «Віктора»","link":"https://t.me/golang_ua_official/103308"}],"topics":[["AI та LLM: Claude, Copilot, вайбкодинг",5.7,3.1],["Робота, співбесіди та ринок праці",3.9,4.2],["Війна та політика",3.9,3.6],["Go: мова та інструменти",3.4,4.9],["Гроші, банки та ціни",2,1.3],["Інші мови програмування",2,3.1],["Бекенд, бази даних та архітектура",1.8,2.4],["Мобілізація та бронювання",1.6,0.9]],"ai":[["Claude",574],["ChatGPT / OpenAI",130],["GitHub Copilot",70],["Gemini",51],["Cursor",25],["DeepSeek",9],["Grok",9]],"langs":[["Rust",186],["Python",182],["Java",150],["C / C++",108],["JavaScript / TypeScript",93],["Zig",78],["PHP",49],["C#",33],["Ruby",33],["Kotlin",27]]};
+const D = {"members":426,"authors":200,"channels":[["flood",89.9],["tech (non-Go)",2.9],["main()",2.8],["learning",1.7]],"peakHour":[14,3369],"top":[["Микола С. @Ox101010",5200],["Андрій Д. @andrsj",4807],["Олег Б. @baibula",3472],["Андрій Х. @xomiachuna",2995],["Will R.",2588],["Олександр Р. @alexandear",2120],["Макс Г. @maxisgrom",2052],["Юрій К. @yura_korovkin",1623],["SergUA @SergTc",1385],["Артем З. @we_are_boo",943]],"reacted":[["Олександр Р. @alexandear",4283],["Олег Б. @baibula",3672],["Андрій Д. @andrsj",3572],["Микола С. @Ox101010",3570]],"days":[[27,92806],[128,92833],[111,92988],[54,93113],[87,93182],[65,93281],[115,93351],[126,93474],[237,93604],[120,93849],[12,93975],[450,94095],[246,94474],[187,94730],[154,94961],[353,95236],[165,95571],[49,95740],[393,95798],[202,96270],[198,96525],[287,96755],[179,97074],[118,97265],[62,97388],[273,97453],[273,97745],[438,98240],[215,98484],[99,98780],[166,98873],[125,99159],[220,99223],[169,99451],[211,99631],[127,99871],[179,100011],[154,100232],[155,100394],[83,100564],[450,100661],[287,101155],[446,101517],[612,102250],[80,102694],[177,102811],[127,103004],[889,103665],[316,104320],[516,104802],[129,105232],[120,105393],[143,105544],[290,105692],[214,106028],[215,106256],[22,106509],[472,106753],[115,107028],[92,107149],[196,107259],[163,107487],[48,107669],[43,107735],[40,107790],[105,107849],[224,107972],[201,108205],[358,108471],[116,108844],[223,109044],[678,109215],[33,109943],[114,109984],[349,110157],[142,110472],[47,110633],[23,110688],[64,110717],[26,110794],[23,110825],[10,110849],[46,110862],[28,110911],[196,110952],[44,111154],[333,111221],[97,111605],[136,111704],[168,111850],[193,112024],[144,112220],[57,112368],[23,112429],[76,112454],[107,112547],[103,112655],[174,112768],[48,112953],[26,113004],[91,113031],[33,113122],[1,113156],[13,113157],[213,113171],[79,113408],[67,113502],[125,113577],[46,113708],[176,113755],[148,113984],[256,114135],[138,114395],[209,114535],[14,114753],[20,114768],[122,114788],[150,114914],[230,115091],[212,115337],[332,115581],[172,115943],[173,116119],[212,116302],[119,116519],[113,116643],[218,116771],[216,117091],[169,117229],[128,117416],[57,117544],[167,117604],[185,117806],[111,118009],[459,118185],[190,118583],[24,118776],[102,118802],[217,118919],[268,119148],[535,119468],[266,120000],[154,120280],[45,120436],[402,120506],[64,120889],[129,120964],[80,121105],[105,121195],[50,121312],[7,121379],[113,121388],[150,121526],[43,121686],[82,121733],[31,121819],[47,121850],[37,121897],[129,121934],[139,122068],[340,122216],[141,122571],[187,122775],[210,122974],[38,123194],[226,123243],[71,123511],[135,123600],[152,123752],[351,124087],[84,124296],[14,124391],[71,124421],[148,124494],[58,124647],[105,124721],[85,124844],[46,124934],[6,124990],[198,125000],[78,125207],[7,125289],[129,125296],[99,125432],[9,125539],[52,125550],[74,125604],[69,125681],[96,125773],[137,125876],[77,126024],[16,126143],[26,126167],[26,126200],[32,126229],[59,126276],[182,126336],[96,126522],[97,126625],[44,126747],[139,126792],[156,126964],[214,127123],[169,127341],[30,127533],[31,127568],[8,127604],[45,127624],[3,127677],[8,127683],[34,127697],[150,127752],[9,127930],[5,127945],[107,127955],[118,128073],[209,128197],[41,128429],[11,128476],[1,128492],[24,128493],[45,128523],[206,128586],[100,128845],[192,128953],[129,129169],[101,129305],[12,129410],[215,129450],[123,129665],[120,129806],[130,129927],[30,130062],[14,130099],[13,130116],[20,130133],[9,130164],[102,130177],[17,130287],[9,130310],[3,130335],[18,130340],[18,130363],[23,130388],[109,130421],[54,130532],[53,130589],[1,130645],[4,130647],[13,130655],[6,130686],[24,130697],[33,130739],[64,130775],[72,130844],[21,130948],[44,130973],[4,131025],[18,131033],[13,131087],[51,131111],[4,131169],[12,131182],[24,131200],[35,131234],[23,131270],[6,131302],[3,131314],[1,131323],[9,131326],[1,131338],[3,131339],[9,131350],[33,131364],[10,131407],[17,131422],[7,131446],[60,131453],[37,131516],[35,131557],[3,131603],[41,131615],[65,131662],[16,131735],[96,131759],[27,131885],[17,131927],[45,131947],[5,132006],[4,132023],[6,132033],[14,132040],[8,132057],[56,132085],[64,132157],[31,132241],[17,132279],[13,132305],[24,132330],[80,132360],[34,132447],[145,132496],[140,132679],[42,132896],[6,132946],[20,132964],[39,132992],[3,133041],[20,133048],[26,133069],[6,133122],[21,133128],[39,133150],[80,133190],[32,133272],[4,133311],[19,133315],[3,133335],[0,0],[36,133339],[20,133378],[10,133398],[5,133409],[3,133414],[4,133418],[0,0],[10,133426],[11,133436],[0,0],[1,133451],[9,133452],[0,0],[1,133461],[0,0],[25,133463],[5,133489],[32,133496],[15,133528],[0,0],[2,133545],[0,0],[43,133547],[0,0],[2,133608],[90,133611],[24,133730],[4,133756],[23,133761],[26,133786],[15,133812],[0,0],[135,133831],[117,134018],[31,134152],[23,134187],[234,134217],[56,134478],[75,134536],[112,134613],[28,134727],[6,134757],[43,134764],[137,134807],[86,134947]],"spikes":[{"date":"2026-02-17","n":889,"title":"«Віктор» із фейковою вакансією і перевірка, хто тут справжній","id":103665},{"date":"2026-03-13","n":678,"title":"Після марафону: мова, найм і архітектура","id":109215},{"date":"2026-02-13","n":612,"title":"Гігантські Docker-образи та ескалація до менеджера","id":102250},{"date":"2026-05-21","n":535,"title":"Бронювання, мобілізація і співбесіди","id":119468},{"date":"2026-02-19","n":516,"title":"Тестові від AI, суперечки про соціалізм і чи потрібна Cobra","id":104663},{"date":"2026-02-27","n":472,"title":"Де вести технічний блог","id":106753}],"talks":[{"date":"2026-03-12","n":466,"people":15,"channel":"flood","title":"Побачення, мова спілкування та робота","link":"https://t.me/golang_ua_official/109044"},{"date":"2026-02-17","n":457,"people":23,"channel":"flood","title":"Після фейкової вакансії: хто тут справжній?","link":"https://t.me/golang_ua_official/103665"},{"date":"2026-01-12","n":363,"people":12,"channel":"flood","title":"Рейтинг мов програмування","link":"https://t.me/golang_ua_official/94095"},{"date":"2026-05-21","n":320,"people":13,"channel":"flood","title":"Бронювання, мобілізація і співбесіди","link":"https://t.me/golang_ua_official/119468"},{"date":"2026-03-28","n":287,"people":21,"channel":"flood","title":"Російська мова під час війни","link":"https://t.me/golang_ua_official/111221"},{"date":"2026-01-16","n":271,"people":18,"channel":"flood","title":"AI-асистенти та життя без світла","link":"https://t.me/golang_ua_official/95236"},{"date":"2026-05-25","n":270,"people":16,"channel":"flood","title":"Найм в IT і чи пише AI хороший Rust","link":"https://t.me/golang_ua_official/120506"},{"date":"2026-02-17","n":268,"people":22,"channel":"flood","title":"Фейкова вакансія від «Віктора»","link":"https://t.me/golang_ua_official/103308"},{"date":"2026-05-15","n":253,"people":16,"channel":"flood","title":"Політика, корупція та кава","link":"https://t.me/golang_ua_official/118185"},{"date":"2026-02-13","n":230,"people":18,"channel":"flood","title":"Гігантські Docker-образи та ескалація до менеджера","link":"https://t.me/golang_ua_official/102250"}],"topics":[["AI та LLM: Claude, Copilot, вайбкодинг",5.7,3.1],["Робота, співбесіди та ринок праці",3.9,4.2],["Війна та політика",3.9,3.6],["Go: мова та інструменти",3.4,4.9],["Гроші, банки та ціни",2,1.3],["Інші мови програмування",2,3.1],["Бекенд, бази даних та архітектура",1.8,2.4],["Мобілізація та бронювання",1.6,0.9]],"ai":[["Claude",574],["ChatGPT / OpenAI",130],["GitHub Copilot",70],["Gemini",51],["Cursor",25],["DeepSeek",9],["Grok",9]],"langs":[["Rust",186],["Python",182],["Java",150],["C / C++",108],["JavaScript / TypeScript",93],["Zig",78],["PHP",49],["C#",33],["Ruby",33],["Kotlin",27]]};
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -197,49 +350,158 @@ const plural = n => {
 const dateFmt = new Intl.DateTimeFormat('uk-UA', {day: 'numeric', month: 'long', timeZone: 'UTC'});
 const dayOf = i => new Date(Date.UTC(2026, 0, 1 + i));
 
+// stories: 1080x1920 images to share, one with the chat numbers and one per quiz
+function story(blocks) {
+  const canvas = Object.assign(el('canvas'), {width: 1080, height: 1920});
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#007d9c';
+  ctx.fillRect(0, 0, 1080, 1920);
+  ctx.textBaseline = 'top';
+  let y = 120;
+  for (const {text, size, bold, mono, color = '#fff', panel} of [{text: 'GolangUA 2026 Wrapped', size: 44, bold: true}, ...blocks]) {
+    ctx.font = `${bold ? 700 : 400} ${size}px ${mono ? 'Menlo, Consolas, monospace' : '-apple-system, "Segoe UI", Arial, sans-serif'}`;
+    const lines = text.split('\n').flatMap(paragraph => {
+      const wrapped = [''];
+      // a non-breaking space keeps numbers like 4 283 on one line
+      for (const word of paragraph.replace(/(\d) (?=\d{3})/g, '$1\u00a0').split(' ')) {
+        const line = wrapped.at(-1), next = line ? line + ' ' + word : word;
+        if (line && ctx.measureText(next).width > 880) wrapped.push(word);
+        else wrapped[wrapped.length - 1] = next;
+      }
+      return wrapped;
+    });
+    const height = lines.length * size * 1.35;
+    if (panel) {
+      ctx.fillStyle = '#202224';
+      ctx.fillRect(60, y, 960, height + 60);
+      y += 30;
+    }
+    ctx.fillStyle = color;
+    lines.forEach((line, i) => ctx.fillText(line, 100, y + i * size * 1.35));
+    y += height + (panel ? 90 : 56);
+  }
+  const gopher = document.querySelector('.brand img');
+  const width = 340, height = width * gopher.naturalHeight / gopher.naturalWidth;
+  ctx.drawImage(gopher, 60, 1920 - height, width, height);
+  ctx.font = '36px -apple-system, "Segoe UI", Arial, sans-serif';
+  ctx.fillStyle = '#fff';
+  ctx.fillText('t.me/golang_ua_official', 560, 1840);
+  return canvas;
+}
+function stories(quizzes) {
+  const pages = [
+    [{text: $('out').textContent, size: 38, mono: true, panel: true}],
+    ...quizzes.map(q => {
+      const code = q.querySelector('pre');
+      return [
+        {text: q.querySelector(':scope > p:not(.meta, .note)').textContent, size: 60, bold: true},
+        ...code ? [{text: code.textContent, size: 40, mono: true, panel: true}] : [],
+        {text: [...q.querySelectorAll('[data-ok]')].map(b => b.textContent).join('\n'), size: 80, bold: true, color: '#b4e6f7'},
+        {text: q.dataset.fact, size: 48},
+      ];
+    }),
+  ];
+  pages.forEach((blocks, i) => {
+    const img = el('img');
+    img.alt = `Сторіз ${i + 1}`;
+    const thumb = el('button');
+    thumb.onclick = () => { view(i); $('gallery').showModal(); };
+    thumb.append(img);
+    $('stories').append(thumb);
+    story(blocks).toBlob(blob => img.src = URL.createObjectURL(blob));
+  });
+}
+
 // quizzes
+// mentions fills e with text, turning every @username into a Telegram link.
+const mentions = (e, text) => {
+  e.append(...text.split(/(@\w+)/).map(part => {
+    if (!part.startsWith('@')) return part;
+    // a deleted account has no page to link to
+    if (part === '@baibula') {
+      const gone = el('abbr', '', part);
+      gone.title = 'Видалений акаунт';
+      return gone;
+    }
+    return link('https://t.me/' + part.slice(1), part);
+  }));
+  return e;
+};
+
+function report() {
+  const quizzes = [...document.querySelectorAll('.quiz')];
+  const left = quizzes.filter(q => !q.dataset.status).length;
+  if (left) {
+    $('report').textContent = `// дайте відповідь на всі quiz або пропустіть їх, і тут з'явиться результат\n// залишилось: ${left} з ${quizzes.length}`;
+    return;
+  }
+  const count = status => quizzes.filter(q => q.dataset.status === status).length;
+  const result = count('FAIL') ? 'FAIL' : 'PASS';
+  $('report').textContent = [
+    ...quizzes.map(q => `--- ${q.dataset.status}: ${q.dataset.name}`),
+    result,
+    `${result === 'PASS' ? 'ok  ' : 'FAIL'} github.com/alexandear/golangua-2026-wrapped`,
+    '',
+    `пройдено: ${count('PASS')}`,
+    `провалено: ${count('FAIL')}`,
+    `пропущено: ${count('SKIP')}`,
+  ].join('\n');
+}
 document.querySelectorAll('.quiz').forEach(quiz => {
   const opts = [...quiz.querySelectorAll('.opts button')];
   const skip = quiz.querySelector('.skip');
   const {name} = quiz.dataset;
-  function answer(btn) {
-    const want = opts.find(b => 'ok' in b.dataset);
+  const wanted = opts.filter(b => 'ok' in b.dataset);
+  // people are reported by username alone
+  const names = buttons => buttons.map(b => b.textContent.match(/@\w+/)?.[0] ?? b.textContent).join(' і ');
+  const picked = new Set();
+  function answer(skipped) {
     opts.forEach(b => b.disabled = true);
-    want.classList.add('ok');
-    const ok = btn === want;
-    if (btn && !ok) btn.classList.add('no');
-    const title = !btn ? `--- SKIP: ${name}` : ok ? `--- PASS: ${name}` : `--- FAIL: ${name} (want ${want.textContent}, got ${btn.textContent})`;
-    quiz.querySelector('.result').append(el('b', !btn ? 'sub' : ok ? 'pass' : 'fail', title), el('p', '', quiz.dataset.fact));
+    wanted.forEach(b => b.classList.add('ok'));
+    const ok = !skipped && wanted.every(b => picked.has(b));
+    picked.forEach(b => { if (!wanted.includes(b)) b.classList.add('no'); });
+    const title = skipped ? `--- SKIP: ${name}` : ok ? `--- PASS: ${name}` : `--- FAIL: ${name}: want ${names(wanted)}, got ${names([...picked])}`;
+    quiz.dataset.status = skipped ? 'SKIP' : ok ? 'PASS' : 'FAIL';
+    report();
+    quiz.querySelector('.result').append(mentions(el('b', skipped ? 'sub' : ok ? 'pass' : 'fail'), title), mentions(el('p'), quiz.dataset.fact));
     skip.hidden = true;
+    document.querySelectorAll(`[data-after="${name}"]`).forEach(e => e.hidden = false);
+    document.querySelectorAll(`[data-until="${name}"]`).forEach(e => e.hidden = true);
   }
-  opts.forEach(b => b.onclick = () => answer(b));
-  skip.onclick = () => answer(null);
+  // a quiz with several right answers waits until that many options are selected
+  opts.forEach(b => b.onclick = () => {
+    if (!picked.delete(b)) picked.add(b);
+    if (wanted.length > 1) b.setAttribute('aria-pressed', picked.has(b));
+    if (picked.size === wanted.length) answer(false);
+  });
+  skip.onclick = () => answer(true);
 });
+
+report();
 
 // heatmap
 const offset = (dayOf(0).getUTCDay() + 6) % 7; // Monday-first weeks
 const limits = [1, 50, 100, 200, 400];
 for (let i = 0; i < offset; i++) $('grid').append(el('span'));
-let pointer, selected;
+let pointer, selected, again;
 function show(i, cell) {
   selected?.classList.remove('sel');
   (selected = cell).classList.add('sel');
-  const [n, id] = D.days[i] || [null, 0];
+  const n = D.days[i]?.[0];
   const box = $('day');
   box.textContent = dateFmt.format(dayOf(i)) + ': ' + (n == null ? 'ще не настало' : n ? plural(n) : 'тиша, як у select {}');
-  if (id) box.append(el('br'), link(url(id), 'відкрити тред'));
 }
 for (let i = 0; i < 365; i++) {
   const n = D.days[i]?.[0];
   const cell = el('button', n == null ? 'future' : 'l' + limits.filter(l => n >= l).length);
   cell.setAttribute('aria-label', dateFmt.format(dayOf(i)) + ': ' + (n == null ? 'ще не настало' : plural(n)));
-  cell.onpointerdown = e => pointer = e.pointerType;
+  cell.onpointerdown = e => { pointer = e.pointerType; again = selected === cell; };
   cell.onpointerenter = e => { if (e.pointerType === 'mouse') show(i, cell); };
   cell.onfocus = () => show(i, cell);
   cell.onclick = () => {
     show(i, cell);
-    // touch and keyboard users get the link below the grid instead of being navigated away
-    if (pointer === 'mouse' && D.days[i]?.[1]) window.open(url(D.days[i][1]), '_blank', 'noopener');
+    // the first tap only shows the day, so that it does not navigate away by accident
+    if ((pointer !== 'touch' || again) && D.days[i]?.[1]) window.open(url(D.days[i][1]), '_blank', 'noopener');
     pointer = null;
   };
   $('grid').append(cell);
@@ -263,8 +525,8 @@ function item(list, meta, title, href) {
   li.append(link(href, title), el('div', 'meta', meta));
   $(list).append(li);
 }
-D.talks.forEach(c => item('talks', `${dateFmt.format(new Date(c.date))}, ${plural(c.n)}, учасників: ${c.people}, #${c.channel}`, c.title, c.link));
-D.spikes.forEach(s => item('spikes', `${dateFmt.format(new Date(s.date))}, ${plural(s.n)}`, s.title, url(s.id)));
+D.talks.slice(0, 5).forEach(c => item('talks', `${dateFmt.format(new Date(c.date))}, ${plural(c.n)}, учасників: ${c.people}, #${c.channel}`, c.title, c.link));
+D.spikes.slice(0, 5).forEach(s => item('spikes', `${dateFmt.format(new Date(s.date))}, ${plural(s.n)}`, s.title, url(s.id)));
 
 // bars
 function bars(box, rows) {
@@ -278,12 +540,112 @@ function bars(box, rows) {
     $(box).append(row);
   }
 }
+// the builder reads only this year's dump, so earlier years are typed in
+const years = [['2018', 300], ['2019', 816], ['2020', 1317], ['2021', 2171], ['2022', 9678], ['2023', 17342], ['2024', 26306], ['2025', 26489], ['2026', D.days.reduce((sum, [n]) => sum + n, 0)]];
+bars('years', years.map(([year, n]) => [year, n, fmt(n)]));
+bars('reacted', D.reacted.map(([name, n]) => [name, n, fmt(n)]));
+bars('authors', D.top.map(([name, n]) => [name, n, fmt(n)]));
 bars('topics', D.topics.map(([name, now, was]) => [name, now, now.toFixed(1) + '%', now - was]));
-bars('ai', D.ai.map(([name, n]) => [name, n, fmt(n)]));
-bars('langs', D.langs.map(([name, n]) => [name, n, fmt(n)]));
+bars('ai', D.ai.slice(0, 5).map(([name, n]) => [name, n, fmt(n)]));
+bars('langs', D.langs.slice(0, 7).map(([name, n]) => [name, n, fmt(n)]));
 
-// status bar
+// console output
+const monthFmt = new Intl.DateTimeFormat('uk-UA', {month: 'long', timeZone: 'UTC'});
+const weekdayFmt = new Intl.DateTimeFormat('uk-UA', {weekday: 'long', timeZone: 'UTC'});
+const months = [], weekdays = new Map();
+D.days.forEach(([n], i) => {
+  const date = dayOf(i), m = date.getUTCMonth(), w = weekdayFmt.format(date);
+  months[m] = (months[m] || 0) + n;
+  weekdays.set(w, (weekdays.get(w) || 0) + n);
+});
+const month = n => `${monthFmt.format(Date.UTC(2026, months.indexOf(n)))}, ${plural(n)}`;
+const [weekday, weekdayN] = [...weekdays].sort((a, b) => b[1] - a[1])[0];
+$('out').textContent = [
+  '',
+  `повідомлень за рік: ${fmt(D.days.reduce((sum, [n]) => sum + n, 0))}`,
+  `всього учасників: ${fmt(D.members)}`,
+  `людей, які написали хоч раз: ${fmt(D.authors)}`,
+  '',
+  'теми чату:',
+  ...D.channels.map(([name, share]) => `  ${name}: ${share.toFixed(1)}%`),
+  '',
+  `гарячий місяць: ${month(Math.max(...months))}`,
+  `тихий місяць: ${month(Math.min(...months))}`,
+  `днів повної тиші: ${D.days.filter(([n]) => !n).length}`,
+  `найактивніший день тижня: ${weekday}, ${plural(weekdayN)}`,
+  `піковий час: ${D.peakHour[0]}:00, ${plural(D.peakHour[1])}`,
+].join('\n');
+
+document.querySelector('.bottom').prepend(document.querySelector('.brand img').cloneNode());
+
+// theme switch
+$('theme').onclick = () => {
+  const {dataset} = document.documentElement;
+  const theme = dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  localStorage.theme = dataset.theme = theme === 'dark' ? 'light' : 'dark';
+};
+
+// footer columns: a chapter and its headings
+document.querySelector('.columns').prepend(...[...document.querySelectorAll('section')].map(s => {
+  const column = el('div');
+  const links = [[s.id, s.dataset.name], ...[...s.querySelectorAll('h3')].map((h, i) => [h.id ||= `${s.id}-${i}`, h.textContent])];
+  column.append(...links.map(([id, text]) => Object.assign(el('a', '', text), {href: '#' + id})));
+  return column;
+}));
+
+// a block still locked behind a quiz cannot be scrolled to, so go to that quiz
+document.querySelector('.columns').onclick = e => {
+  const locked = e.target.hash && $(e.target.hash.slice(1))?.closest('[data-after][hidden]');
+  if (!locked) return;
+  e.preventDefault();
+  document.querySelector(`.quiz[data-name="${locked.dataset.after}"]`).scrollIntoView();
+};
+
+// header navigation
+document.querySelector('.brand img').decode().then(() => stories([...document.querySelectorAll('.quiz')]));
+
+const fileName = i => `golangua-2026-${i + 1}.png`;
+let current = 0;
+function view(i) {
+  const images = $('stories').querySelectorAll('img');
+  current = (i + images.length) % images.length;
+  const {src, alt} = images[current];
+  Object.assign($('shot'), {src, alt});
+  Object.assign($('save'), {href: src, download: fileName(current)});
+  $('pos').textContent = `${current + 1} з ${images.length}`;
+}
+$('prev').onclick = () => view(current - 1);
+$('next').onclick = () => view(current + 1);
+$('close').onclick = () => $('gallery').close();
+// a click beside the picture and the controls lands on the dialog itself
+$('gallery').onclick = e => { if (e.target === $('gallery')) $('gallery').close(); };
+$('gallery').onkeydown = e => {
+  if (e.key === 'ArrowLeft') view(current - 1);
+  if (e.key === 'ArrowRight') view(current + 1);
+};
+let swipeFrom;
+$('shot').onpointerdown = e => swipeFrom = e.clientX;
+$('shot').onpointerup = e => {
+  const dx = e.clientX - swipeFrom;
+  if (Math.abs(dx) > 40) view(current - Math.sign(dx));
+};
+$('shot').ondragstart = () => false;
+
+$('all').onclick = e => {
+  e.preventDefault();
+  $('stories').querySelectorAll('img[src]').forEach((img, i) => Object.assign(el('a'), {href: img.src, download: fileName(i)}).click());
+};
+
+const drawer = $('drawer');
+drawer.append(document.querySelector('.brand').cloneNode(true));
+drawer.onclick = e => { if (e.target.closest('a')) drawer.hidePopover(); };
 const sections = [...document.querySelectorAll('section')];
+const chapters = [document.querySelector('.menu'), drawer].map(nav => sections.map(s => {
+  const a = el('a', '', s.dataset.name);
+  a.href = '#' + s.id;
+  nav.append(a);
+  return a;
+}));
 let queued;
 function status() {
   queued = false;
@@ -292,10 +654,7 @@ function status() {
   let cur = 0;
   sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight / 2) cur = i; });
   if (p > .995) cur = sections.length - 1;
-  const full = Math.round(p * 10);
-  $('ch').textContent = `chapter ${cur}/${sections.length - 1}`;
-  $('chname').textContent = sections[cur].dataset.name;
-  $('bar').textContent = '█'.repeat(full) + '░'.repeat(10 - full) + ' ' + Math.round(p * 100) + '%';
+  chapters.forEach(links => links.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
 const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(status); } };
 addEventListener('scroll', schedule, {passive: true});
@@ -315,10 +674,11 @@ if ('IntersectionObserver' in window) {
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const cmd = $('cmd'), text = cmd.textContent, start = performance.now();
   document.body.classList.add('typing');
-  cmd.textContent = '';
+  const type = n => cmd.replaceChildren(text.slice(0, n), Object.assign(el('span', '', text.slice(n)), {style: 'visibility:hidden'}));
+  type(0);
   const tick = now => {
     const t = Math.min(1, (now - start) / 1300);
-    cmd.textContent = text.slice(0, Math.ceil(t * text.length));
+    type(Math.ceil(t * text.length));
     if (t < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
