@@ -50,23 +50,25 @@ const (
 //go:embed page.tmpl
 var page string
 
-// manual holds hand-written titles for days that the conversation list does not describe.
+// manual holds hand-written day titles that take precedence over the conversation list.
 var manual = map[string]spike{
-	"2026-02-17": {Title: "«Віктор» із фейковою вакансією і перевірка, хто тут справжній", ID: 103665},
-	"2026-02-19": {Title: "Тестові від AI, суперечки про соціалізм і чи потрібна Cobra", ID: 104663},
-	"2026-03-13": {Title: "Після марафону: мова, найм і архітектура", ID: 109215},
+	"2026-02-13": {Title: "Пастка context.Canceled, Docker-образ на 10 ГБ і чи етично працювати на казино", ID: 102239},
+	"2026-02-17": {Title: "Вакансія від «Віктора», новенька в чаті й полювання на ботів", ID: 103531},
+	"2026-02-19": {Title: "Тестове на 12 годин, соціалізм проти приватної власності й претензії до Cobra", ID: 104657},
+	"2026-03-13": {Title: "Кого наймають у Genesis і SKELAR, DDD без ООП та SQLite на 5 тисяч RPS", ID: 109533},
+	"2026-05-21": {Title: "«Are you eligible for mobilization?» на співбесіді та план перейти в embedded", ID: 119473},
 }
 
 // ukrainian holds first and last names that the profiles spell in Latin letters.
 var ukrainian = map[string][2]string{
 	"Ox101010":      {"Микола", "С"},
-	"SergTc":        {"SergUA"},
-	"alexandear":    {"Олександр", "Редько"},
-	"andrsj":        {"Андрій", "Деркач"},
-	"arbrix":        {"Іван", "Кутузов"},
-	"maxisgrom":     {"Макс", "Гром"},
-	"we_are_boo":    {"Артем", "Зубрич"},
-	"yura_korovkin": {"Юрій", "Коровкін"},
+	"SergTc":        {"Сергій", "SergUA"},
+	"alexandear":    {"Олександр", "Р."},
+	"andrsj":        {"Андрій", "Д."},
+	"arbrix":        {"Іван", "К."},
+	"maxisgrom":     {"Макс", "Г."},
+	"we_are_boo":    {"Артем", "З."},
+	"yura_korovkin": {"Юрій", "К."},
 }
 
 // restored names people whose accounts are deleted, by sender ID.
@@ -141,6 +143,7 @@ type talk struct {
 }
 
 type pageData struct {
+	AsOf     int64    `json:"asOf"`    // Unix time of the newest message
 	Members  int      `json:"members"` // wrote or joined during the year
 	Authors  int      `json:"authors"`
 	Channels [][2]any `json:"channels"`
@@ -165,6 +168,7 @@ type activity struct {
 	members  int
 	total    int
 	received map[string]int // reactions by sender ID
+	last     int64          // Unix time of the newest message
 }
 
 func main() {
@@ -208,6 +212,7 @@ func run(history, out string) error {
 		return err
 	}
 	data.Members = act.members
+	data.AsOf = act.last
 	top, names, err := readSenders(filepath.Join(history, sendersFile))
 	if err != nil {
 		return err
@@ -350,6 +355,9 @@ func readActivity(path string) (activity, error) {
 		}
 	}
 	act.members, act.total = len(members), len(messages)
+	if len(messages) > 0 {
+		act.last = messages[len(messages)-1].Date
+	}
 	return act, nil
 }
 

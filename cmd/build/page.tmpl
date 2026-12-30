@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .md h2{margin-top:32px}
 .md ul,.md ol{padding-left:1.4em}
 .md p,.md li{margin-top:8px}
-#reset{font-family:var(--mono);margin-top:12px;padding:8px 16px;color:var(--link)}
+#reset{font-family:var(--mono);font-weight:700;margin-top:12px;padding:8px 16px;border:0;background:#004b5e;color:#fff}
 .opts button.ok{border:2px solid var(--add);color:var(--add);font-weight:700}
 .opts button.no{border:2px solid var(--del);color:var(--del)}
 .quiz .skip{border:0;background:none;color:var(--mut);font-size:.875rem;text-decoration:underline;padding:4px 0}
@@ -141,6 +141,7 @@ footer a{color:#fff}
 <section id="overview" data-name="Огляд">
 <h1>GolangUA 2026 Wrapped</h1>
 <p class="lead">Що відбулося <a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">в чаті української Go-спільноти</a> за 2026 рік. Про 2025 рік читайте <a href="#y2025">тут</a>.</p>
+<p class="note" id="asof"></p>
 <div class="term run">
 <button id="run" title="Перезапустити анімацію">Run</button>
 <p id="cmd">$ go run github.com/alexandear/golangua-2026-wrapped@latest</p>
@@ -148,9 +149,9 @@ footer a{color:#fff}
 <pre id="out"></pre>
 </div>
 
-<div class="card reveal quiz" data-name="TestRecordYear" data-fact="2026 рік став рекордним. Це майже вчетверо більше повідомлень, ніж у 2022.">
+<div class="card reveal quiz" data-name="TestRecordYear" data-fact="2026 рік став абсолютним рекордом за кількістю повідомлень з моменту заснування чату. Це майже вчетверо більше повідомлень, ніж у 2022.">
 <p class="meta">$ go test -run TestRecordYear</p>
-<p>Як думаєте, в якому році з 2022 по 2026 в чаті настрочили найбільше повідомлень?</p>
+<p>Як думаєте, в якому році в чаті настрочили найбільше повідомлень?</p>
 <div class="opts"><button>2023</button><button>2024</button><button>2025</button><button data-ok>2026</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -158,9 +159,9 @@ footer a{color:#fff}
 <div data-after="TestRecordYear" hidden>
 <div class="card reveal"><h3>Повідомлення по роках</h3><div id="years"></div></div>
 </div>
-<div class="card reveal quiz" data-name="TestAppend" data-fact="make дає слайс a з довжиною 2 і місткістю 4. Місце ще є, тому append записує 3 в той самий масив і повертає слайс b з довжиною 3. Довжина a не змінилася, тож трійку він не бачить. Зате a[0] = 1 змінить і b[0].">
+<div class="card reveal quiz" data-name="TestAppend" data-fact="make дає слайс `a` len=2 cap=4. Місце ще є, тому append записує 3 в той самий масив і повертає слайс `b` довжиною 3. Довжина `a` не змінилася, тож трійку він не бачить. Зате `a[0] = 1` змінить і `b[0]`, бо вони мають спільний масив.">
 <p class="meta">$ go test -run TestAppend</p>
-<p>Останній тест по Go в цьому році. Що виведе даний код?</p>
+<p>Перевіримо вашу уважність, тест публікувався в каналі "learning". Що виведе даний код?</p>
 <pre class="term">a := make([]int, 2, 4)
 b := append(a, 3)
 
@@ -173,7 +174,7 @@ fmt.Println(b)</pre>
 [0 0 3]</button><button>panic: пишіть
 на Rust</button><button>[]
 [3]</button></div>
-<p class="note" data-after="TestAppend" hidden><a href="https://go.dev/play/p/v4IqPVBS2BZ" target="_blank" rel="noopener">Перевірити в Go Playground</a> · <a href="https://t.me/golang_ua_official/37569/130990" target="_blank" rel="noopener">Оригінал повідомлення з тестом</a></p>
+<p class="note" data-after="TestAppend" hidden><a href="https://go.dev/play/p/v4IqPVBS2BZ" target="_blank" rel="noopener">Перевірити в Go Playground</a> · <a href="https://t.me/golang_ua_official/37569/130990" target="_blank" rel="noopener">Оригінал повідомлення</a></p>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
@@ -181,19 +182,19 @@ fmt.Println(b)</pre>
 
 <section id="activity" data-name="Активність">
 <h2>Активність</h2>
-<p class="sub">Коли в чаті було гаряче, про що тоді говорили і хто писав найбільше.</p>
+<p class="sub">Коли в чаті було активно, про що тоді говорили і хто ж писав найбільше.</p>
 
-<h3 class="reveal">Активність по днях</h3>
+<h3 class="reveal">Активність по днях в GitHub стилі</h3>
 <div class="card reveal">
 <div class="scroll"><div class="hm"><div class="months" id="months"></div><div class="grid" id="grid"></div></div></div>
 <div class="legend" id="legend"></div>
 <div id="day" aria-live="polite"></div>
-<p class="note">Клік по дню відкриває обговорення. На телефоні торкніться двічі.</p>
+<p class="note">Клік по дню відкриває повідомлення. На телефоні клікнути двічі.</p>
 </div>
 
-<div class="card reveal quiz" data-name="TestHottestDay" data-fact="17 лютого написали 889 повідомлень. Того дня «Віктор» прийшов із фейковою вакансією, і чат узявся перевіряти, хто тут справжній.">
+<div class="card reveal quiz" data-name="TestHottestDay" data-fact="17 лютого написали аж 889 повідомлень. Того дня «Віктор» прийшов із вакансією від Третьої штурмової, і чат узявся перевіряти, хто ж насправді справжній.">
 <p class="meta">$ go test -run TestHottestDay</p>
-<p>Який день став найгарячішим у 2026 році?</p>
+<p>Коли було найбільше повідомлень?</p>
 <div class="opts"><button>13 лютого</button><button data-ok>17 лютого</button><button>13 березня</button><button>21 травня</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -268,7 +269,7 @@ fmt.Println(b)</pre>
 <div class="card reveal"><h3>AI-інструменти, які найчастіше згадувались</h3><div id="ai"></div><p class="note">Скільки разів згадували.</p></div>
 </div>
 
-<div class="card reveal quiz" data-name="TestRivalLanguage" data-fact="Rust згадали 186 разів, Python 182. Майже фотофініш.">
+<div class="card reveal quiz" data-name="TestRivalLanguage" data-fact="Rust згадали трішки більше, ніж Python - 186 проти 182. Що наступне переписуємо на Rust?">
 <p class="meta">$ go test -run TestRivalLanguage</p>
 <p>Яку іншу мову згадували найчастіше?</p>
 <div class="opts"><button>Python</button><button data-ok>Rust</button><button>Java</button><button>Zig</button></div>
@@ -562,6 +563,10 @@ bars('topics', D.topics.map(([name, now, was]) => [name, now, now.toFixed(1) + '
 bars('ai', D.ai.slice(0, 5).map(([name, n]) => [name, n, fmt(n)]));
 bars('langs', D.langs.slice(0, 7).map(([name, n]) => [name, n, fmt(n)]));
 
+// the data ends with the newest message of the dump
+const asOf = new Date(D.asOf * 1000), inKyiv = options => new Intl.DateTimeFormat('uk-UA', {...options, timeZone: 'Europe/Kyiv'}).format(asOf);
+$('asof').textContent = `Дані експортовані з 1 січня 00:00 по ${inKyiv({day: 'numeric', month: 'long'})} ${inKyiv({hour: '2-digit', minute: '2-digit'})}.`;
+
 // console output
 const monthFmt = new Intl.DateTimeFormat('uk-UA', {month: 'long', timeZone: 'UTC'});
 const weekdayFmt = new Intl.DateTimeFormat('uk-UA', {weekday: 'long', timeZone: 'UTC'});
@@ -576,17 +581,16 @@ const [weekday, weekdayN] = [...weekdays].sort((a, b) => b[1] - a[1])[0];
 $('out').textContent = [
   '',
   `повідомлень за рік: ${fmt(D.days.reduce((sum, [n]) => sum + n, 0))}`,
-  `всього учасників: ${fmt(D.members)}`,
-  `людей, які написали хоч раз: ${fmt(D.authors)}`,
+  `учасників, які написали хоч щось: ${fmt(D.authors)}`,
   '',
-  'теми чату:',
+  'активність в каналах:',
   ...D.channels.map(([name, share]) => `  ${name}: ${share.toFixed(1)}%`),
   '',
-  `гарячий місяць: ${month(Math.max(...months))}`,
-  `тихий місяць: ${month(Math.min(...months))}`,
-  `днів повної тиші: ${D.days.filter(([n]) => !n).length}`,
+  `активний місяць: ${month(Math.max(...months))}`,
+  `спокійний місяць: ${month(Math.min(...months))}`,
+  `повна тиша: нуль повідомлень за ${D.days.filter(([n]) => !n).length} днів`,
   `найактивніший день тижня: ${weekday}, ${plural(weekdayN)}`,
-  `піковий час: ${D.peakHour[0]}:00, ${plural(D.peakHour[1])}`,
+  `піковий час, щоб поспілкуватися: ${D.peakHour[0]}:00, ${plural(D.peakHour[1])}`,
 ].join('\n');
 
 document.querySelector('.bottom').prepend(document.querySelector('.brand img').cloneNode());
