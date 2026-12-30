@@ -2,18 +2,12 @@
 
 The 2026 year in review of the Ukrainian Go community chat [GolangUA](https://t.me/golang_ua_official).
 
+Read it online at <https://alexandear.github.io/golangua-2026-wrapped/>.
+
 ## Run
 
-The repository is private, so Go must fetch it directly from GitHub. Tell Git once to use SSH for it:
-
 ```sh
-git config --global url."git@github.com:alexandear/golangua-2026-wrapped".insteadOf https://github.com/alexandear/golangua-2026-wrapped
-```
-
-Then run:
-
-```sh
-GOPRIVATE=github.com/alexandear/golangua-2026-wrapped go run github.com/alexandear/golangua-2026-wrapped@latest
+go run github.com/alexandear/golangua-2026-wrapped@latest
 ```
 
 Then open <http://localhost:8080>. Use `-addr` to listen elsewhere.
@@ -26,7 +20,7 @@ Chat history is not stored here. Dump it with [tg_history_dumper](https://github
 go run ./cmd/build -history ../tg_history_dumper/history_2026
 ```
 
-This overwrites `index.html`. Edit `cmd/build/page.tmpl`, not the output.
+This overwrites `index.html`. Edit `cmd/build/page.tmpl`, not the output. A push to `main` publishes the new page to GitHub Pages.
 
 The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed into the template and into `cmd/build/main.go`.
 
