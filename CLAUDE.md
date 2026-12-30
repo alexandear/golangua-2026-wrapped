@@ -14,4 +14,4 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `cmd/build` renders `index.html` from `page.tmpl` and a local chat dump. Run it after any template change.
 - `cmd/report` is an independent Markdown report over the same dump.
 
-This repository is public. Commit aggregates only: no raw messages, user records or Telegram sessions.
+The repository is private for now and may become public. Commit aggregates only: no raw messages, user records or Telegram sessions.

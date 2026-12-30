@@ -4,8 +4,10 @@ The 2026 year in review of the Ukrainian Go community chat [GolangUA](https://t.
 
 ## Run
 
+The repository is private, so Go must fetch it directly from GitHub with your Git credentials:
+
 ```sh
-go run github.com/alexandear/golangua-2026-wrapped@latest
+GOPRIVATE=github.com/alexandear/golangua-2026-wrapped go run github.com/alexandear/golangua-2026-wrapped@latest
 ```
 
 Then open <http://localhost:8080>. Use `-addr` to listen elsewhere.
