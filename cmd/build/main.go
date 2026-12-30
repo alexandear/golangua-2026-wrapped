@@ -38,6 +38,7 @@ const (
 	maxReacted  = 4
 	maxReactors = 4
 	deletedName = "видалений акаунт"
+	unknownName = "невідомий учасник"
 	maxTopics   = 8
 	maxChannels = 4
 	placeholder = "__DATA__"
@@ -168,6 +169,7 @@ type activity struct {
 	hours    [24]int
 	members  int
 	total    int
+	unsigned int            // messages with no user sender
 	received map[string]int // reactions by sender ID
 	given    map[string]int // reactions to others by reactor ID
 	last     int64          // Unix time of the newest message
@@ -215,7 +217,7 @@ func run(history, out string) error {
 	}
 	data.Members = act.members
 	data.AsOf = act.last
-	top, names, err := readSenders(filepath.Join(history, sendersFile))
+	top, names, err := readSenders(filepath.Join(history, sendersFile), act.total-act.unsigned)
 	if err != nil {
 		return err
 	}
@@ -232,14 +234,17 @@ func run(history, out string) error {
 	return os.WriteFile(out, []byte(strings.NewReplacer(placeholder, string(encoded), gopherPlaceholder, html.EscapeString(string(gopher)), "__REVIEW__", review).Replace(page)), 0o644)
 }
 
-// topPeople returns the names with the highest counts, leaving out the unnamed.
+// topPeople returns the names with the highest counts.
 func topPeople(counts map[string]int, names map[string]string, limit int) [][2]any {
 	var top [][2]any
 	for _, r := range ranked(counts) {
-		name, ok := names[r[0].(string)]
-		if !ok || name == deletedName {
+		id := r[0].(string)
+		// messages sent on behalf of a chat have no user
+		if id == "0" {
 			continue
 		}
+		// those who never wrote have no name in the senders file
+		name := cmp.Or(names[id], unknownName)
 		if top = append(top, [2]any{name, r[1]}); len(top) == limit {
 			break
 		}
@@ -252,6 +257,8 @@ var (
 	quoted  = regexp.MustCompile(`(?m)^(>|!\[).*\n?`)
 	deleted = regexp.MustCompile(`Deleted account #\d+`)
 	chatID  = regexp.MustCompile(` \(#\d+\)`)
+	// links to the handles of deleted accounts lead nowhere
+	goneLink = regexp.MustCompile(`\[(@baibula)\]\([^)]*\)`)
 )
 
 func renderReview(path string) (string, error) {
@@ -262,14 +269,15 @@ func renderReview(path string) (string, error) {
 	src = quoted.ReplaceAll(src, nil)
 	src = deleted.ReplaceAll(src, []byte(deletedName))
 	src = chatID.ReplaceAll(src, nil)
+	src = goneLink.ReplaceAll(src, []byte("$1"))
 	var out strings.Builder
 	err = goldmark.Convert(src, &out)
 	return out.String(), err
 }
 
 // readSenders returns the most active authors and the names of all senders by ID.
-// It expects the file to be sorted by message count.
-func readSenders(path string) ([][2]any, map[string]string, error) {
+// It expects the file to be sorted by message count, and the counts to add up to total.
+func readSenders(path string, total int) ([][2]any, map[string]string, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, nil, err
@@ -280,7 +288,11 @@ func readSenders(path string) ([][2]any, map[string]string, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+	if len(rows) == 0 {
+		return nil, nil, fmt.Errorf("%s is empty", path)
+	}
 	var top [][2]any
+	var sum int
 	names := make(map[string]string)
 	// columns: id, username, first_name, last_name, is_bot, is_deleted, messages
 	for _, r := range rows[1:] {
@@ -289,14 +301,17 @@ func readSenders(path string) ([][2]any, map[string]string, error) {
 			name = cmp.Or(restored[r[0]], deletedName)
 		}
 		names[r[0]] = name
-		if r[4] == "True" || len(top) == maxAuthors {
-			continue
-		}
 		n, err := strconv.Atoi(r[6])
 		if err != nil {
 			return nil, nil, err
 		}
-		top = append(top, [2]any{name, n})
+		sum += n
+		if r[4] != "True" && len(top) < maxAuthors {
+			top = append(top, [2]any{name, n})
+		}
+	}
+	if sum != total {
+		return nil, nil, fmt.Errorf("%s counts %d messages, the dump has %d", path, sum, total)
 	}
 	return top, names, nil
 }
@@ -364,6 +379,9 @@ func readActivity(path string) (activity, error) {
 		d.count++
 		act.days[key] = d
 
+		if m.FromID.UserID == 0 {
+			act.unsigned++
+		}
 		sender := strconv.FormatInt(m.FromID.UserID, 10)
 		for _, r := range m.Reactions.Results {
 			act.received[sender] += r.Count
@@ -408,7 +426,9 @@ func newPageData(st stats, days map[string]day) (pageData, error) {
 		d, id := days[date], 0
 		if d.count > 0 {
 			id = d.firstID
-			if c, ok := best[date]; ok {
+			if s, ok := manual[date]; ok {
+				id = s.ID
+			} else if c, ok := best[date]; ok {
 				var err error
 				if id, err = messageID(c.Link); err != nil {
 					return data, err
