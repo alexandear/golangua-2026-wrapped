@@ -62,7 +62,6 @@ var manual = map[string]spike{
 // ukrainian holds first and last names that the profiles spell in Latin letters.
 var ukrainian = map[string][2]string{
 	"Ox101010":      {"Микола", "С"},
-	"SergTc":        {"Сергій", "SergUA"},
 	"alexandear":    {"Олександр", "Р."},
 	"andrsj":        {"Андрій", "Д."},
 	"arbrix":        {"Іван", "К."},
