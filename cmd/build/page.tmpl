@@ -69,6 +69,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 #gallery::backdrop{background:rgba(0,0,0,.85)}
 #gallery img{display:block;margin:0 auto 8px;max-width:100%;max-height:calc(100dvh - 72px);border-radius:4px;touch-action:pan-y}
 #gallery button,#gallery a{display:inline-block;min-width:3rem;padding:8px 12px;border:0;background:none;color:#fff}
+#y2025,body:has(#y2025:target) main:not(#y2025){display:none}
+#y2025:target{display:block}
+.md h2{margin-top:32px}
+.md ul,.md ol{padding-left:1.4em}
+.md p,.md li{margin-top:8px}
 .opts button.ok{border:2px solid var(--add);color:var(--add);font-weight:700}
 .opts button.no{border:2px solid var(--del);color:var(--del)}
 .quiz .skip{border:0;background:none;color:var(--mut);font-size:.875rem;text-decoration:underline;padding:4px 0}
@@ -281,6 +286,11 @@ fmt.Println(b)</pre>
 <div class="stories" id="stories"></div>
 </section>
 </main>
+<main id="y2025" class="md">
+<section>
+<p><a href="https://t.me/golang_ua_official/93251" target="_blank" rel="noopener">Оригінал у Telegram</a></p>
+__REVIEW__</section>
+</main>
 <dialog id="gallery" aria-label="Картинки">
 <img id="shot" alt="">
 <button id="prev" aria-label="Попередня">‹</button>
@@ -292,6 +302,7 @@ fmt.Println(b)</pre>
 <footer>
 <nav class="columns">
 <div><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Спільнота</a><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Telegram</a></div>
+<div><a href="#y2025">Підсумки 2025</a></div>
 </nav>
 <div class="bottom">
 <ul>
@@ -564,7 +575,7 @@ $('theme').onclick = () => {
 };
 
 // footer columns: a chapter and its headings
-document.querySelector('.columns').prepend(...[...document.querySelectorAll('section')].map(s => {
+document.querySelector('.columns').prepend(...[...document.querySelectorAll('main:not(#y2025) section')].map(s => {
   const column = el('div');
   const links = [[s.id, s.dataset.name], ...[...s.querySelectorAll('h3')].map((h, i) => [h.id ||= `${s.id}-${i}`, h.textContent])];
   column.append(...links.map(([id, text]) => Object.assign(el('a', '', text), {href: '#' + id})));
@@ -617,13 +628,18 @@ $('all').onclick = e => {
 const drawer = $('drawer');
 drawer.append(document.querySelector('.brand').cloneNode(true));
 drawer.onclick = e => { if (e.target.closest('a')) drawer.hidePopover(); };
-const sections = [...document.querySelectorAll('section')];
-const chapters = [document.querySelector('.menu'), drawer].map(nav => sections.map(s => {
-  const a = el('a', '', s.dataset.name);
-  a.href = '#' + s.id;
-  nav.append(a);
-  return a;
-}));
+const sections = [...document.querySelectorAll('main:not(#y2025) section')];
+// the header links to last year's review in place of the pictures chapter
+const chapters = [document.querySelector('.menu'), drawer].map(nav => {
+  const links = sections.filter(s => s.id !== 'pictures').map(s => {
+    const a = el('a', '', s.dataset.name);
+    a.href = '#' + s.id;
+    nav.append(a);
+    return a;
+  });
+  nav.append(Object.assign(el('a', '', '2025'), {href: '#y2025'}));
+  return links;
+});
 let queued;
 function status() {
   queued = false;
@@ -632,11 +648,15 @@ function status() {
   let cur = 0;
   sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight / 2) cur = i; });
   if (p > .995) cur = sections.length - 1;
+  const review = location.hash === '#y2025';
+  document.querySelectorAll('a[href="#y2025"]').forEach(a => review ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  if (review) cur = -1;
   chapters.forEach(links => links.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
 const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(status); } };
 addEventListener('scroll', schedule, {passive: true});
 addEventListener('resize', schedule);
+addEventListener('hashchange', schedule);
 status();
 
 // reveals

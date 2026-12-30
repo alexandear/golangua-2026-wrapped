@@ -16,11 +16,14 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 	_ "time/tzdata"
+
+	"github.com/yuin/goldmark"
 )
 
 const (
@@ -37,6 +40,7 @@ const (
 	maxTopics   = 8
 	maxChannels = 4
 	placeholder = "__DATA__"
+	reviewFile  = "reports/2025_yearinreview_GolangUA.md"
 
 	gopherPlaceholder = "__GOPHER__"
 	dateLayout        = time.DateOnly
@@ -178,6 +182,10 @@ func run(history, out string) error {
 	if err != nil {
 		return err
 	}
+	review, err := renderReview(reviewFile)
+	if err != nil {
+		return err
+	}
 	raw, err := os.ReadFile(filepath.Join(history, statsFile))
 	if err != nil {
 		return err
@@ -221,7 +229,27 @@ func run(history, out string) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(out, []byte(strings.NewReplacer(placeholder, string(encoded), gopherPlaceholder, html.EscapeString(string(gopher))).Replace(page)), 0o644)
+	return os.WriteFile(out, []byte(strings.NewReplacer(placeholder, string(encoded), gopherPlaceholder, html.EscapeString(string(gopher)), "__REVIEW__", review).Replace(page)), 0o644)
+}
+
+// message quotes, their image previews and IDs of deleted users must not get into the page
+var (
+	quoted  = regexp.MustCompile(`(?m)^(>|!\[).*\n?`)
+	deleted = regexp.MustCompile(`Deleted account #\d+`)
+	chatID  = regexp.MustCompile(` \(#\d+\)`)
+)
+
+func renderReview(path string) (string, error) {
+	src, err := os.ReadFile(path)
+	if err != nil {
+		return "", err
+	}
+	src = quoted.ReplaceAll(src, nil)
+	src = deleted.ReplaceAll(src, []byte(deletedName))
+	src = chatID.ReplaceAll(src, nil)
+	var out strings.Builder
+	err = goldmark.Convert(src, &out)
+	return out.String(), err
 }
 
 // readSenders returns the most active authors and the names of all senders by ID.
