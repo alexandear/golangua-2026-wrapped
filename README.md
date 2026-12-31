@@ -3,6 +3,9 @@
 The 2026 year in review of the Ukrainian Go community chat [GolangUA](https://t.me/golang_ua_official).
 Read it online at <https://alexandear.github.io/golangua-2026-wrapped/>.
 
+<a href="screenshots/1-overview.png"><img src="screenshots/1-overview.png" width="400" alt="Overview"></a>
+<a href="screenshots/2-activity.png"><img src="screenshots/2-activity.png" width="400" alt="Activity heatmap"></a>
+
 To run the published version and open it in the browser:
 
 	go run github.com/alexandear/golangua-2026-wrapped@latest -open
