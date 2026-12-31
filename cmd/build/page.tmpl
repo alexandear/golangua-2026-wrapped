@@ -470,8 +470,9 @@ function findPerson(query) {
 }
 function personal(p) {
   if (!p) return [
-    {text: 'Цього року від тебе було тихо, як у порожньому select {}', size: 60, bold: true},
-    {text: 'У 2027 постав реакцію, спитай про горутини або поділися своїм проєктом. Спільнота чекає саме на тебе!', size: 44, top: 610},
+    // may be shown to someone with fewer reactions than the builder publishes
+    {text: 'Цього року від тебе було майже тихо, як у порожньому select {}', size: 60, bold: true},
+    {text: 'У 2027 частіше став реакції, питай про горутини й ділися своїми проєктами. Спільнота чекає саме на тебе!', size: 44, top: 610},
     {text: 'go say("Привіт, GolangUA!")', size: 44, color: '#b4e6f7', foot: true},
   ];
   const share = n => n / p.messages < .005 ? '<1%' : Math.round(n / p.messages * 100) + '%';
