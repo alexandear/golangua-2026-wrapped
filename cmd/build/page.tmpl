@@ -71,8 +71,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .opts button[aria-pressed=true]{border:2px solid var(--link)}
 .code button{font-family:var(--mono);white-space:pre-line}
 .quiz .term{background:var(--bg);margin-top:12px;overflow-x:auto}
-.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
-.stories img{display:block;width:100%;border-radius:4px}
+.stories,.actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
+.actions>*{grid-column:1}
+.stories img,#share img{display:block;width:100%;border-radius:4px}
 .stories button{border:0;background:none;padding:0}
 #gallery{margin:auto;border:0;background:none;color:#fff;text-align:center;max-width:100vw;max-height:100dvh;padding:8px;overflow:hidden}
 #gallery::backdrop{background:rgba(0,0,0,.85)}
@@ -83,7 +84,10 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .md h2{margin-top:32px}
 .md ul,.md ol{padding-left:1.4em}
 .md p,.md li{margin-top:8px}
-#reset{font-family:var(--mono);font-weight:700;margin-top:12px;padding:8px 16px;border:0;background:#004b5e;color:#fff}
+#reset{font-family:var(--mono);font-size:.875rem;font-weight:700;padding:8px;border:0;background:#004b5e;color:#fff}
+/* wider than the picture and apart from it, so that it is not clicked by accident */
+#reset{grid-column:1/-1;justify-self:start;width:12.5rem;margin-top:32px}
+#teaser{aspect-ratio:9/16;padding:12px;border:2px dashed var(--brand);white-space:pre-line;font-size:.875rem}
 .opts button.ok{border:2px solid var(--add);color:var(--add);font-weight:700}
 .opts button.no{border:2px solid var(--del);color:var(--del)}
 .quiz .skip{border:0;background:none;color:var(--mut);font-size:.875rem;text-decoration:underline;padding:4px 0}
@@ -303,7 +307,11 @@ fmt.Println(b)</pre>
 <p>$ go test -v ./...</p>
 <pre id="report" aria-live="polite"></pre>
 </div>
+<div class="actions">
+<button id="teaser" title="Перейти до тесту"></button>
+<a id="share" download="golangua-2026-result.png" title="Завантажити картинку" hidden><img alt="Картинка з результатом тесту"></a>
 <button id="reset" title="Скинути варіанти відповідей">git reset --hard</button>
+</div>
 </section>
 
 <section id="pictures" data-name="Картинки">
@@ -444,10 +452,16 @@ const mentions = (e, text) => {
   return e;
 };
 
+// titles by the least number of right answers
+const ranks = [[10, 'Go-гуру зі 100% coverage 🏆'], [8, 'Сеньйор флуду 🔥'], [5, 'Горутина з досвідом 🧵'], [3, 'Read-only джун 👀'], [0, 'nil-гофер 🐣']];
+const rank = passed => ranks.find(([min]) => passed >= min)[1];
 function report() {
   const quizzes = [...document.querySelectorAll('.quiz')];
   const left = quizzes.filter(q => !q.dataset.status).length;
+  $('teaser').hidden = !left;
   if (left) {
+    $('teaser').textContent = `🎁\nЯке в тебе гоферське звання?\n\nПройди тести й отримай картинку з результатом.\n\nЗалишилось: ${left}`;
+    $('teaser').onclick = () => quizzes.find(q => !q.dataset.status).scrollIntoView();
     $('report').textContent = `// дайте відповідь на всі quiz або пропустіть їх, і тут з'явиться результат\n// залишилось: ${left} з ${quizzes.length}`;
     return;
   }
@@ -461,8 +475,25 @@ function report() {
     `правильно: ${count('PASS')}`,
     `неправильно: ${count('FAIL')}`,
     `пропущено: ${count('SKIP')}`,
+    `звання: ${rank(count('PASS'))}`,
     ...count('PASS') === quizzes.length ? ['', 'Усе вгадано! Ви справжній фанат GolangUA, який читає всі повідомлення.'] : [],
   ].join('\n');
+  showResult(quizzes, count('PASS'));
+}
+async function showResult(quizzes, passed) {
+  // saved answers are replayed before the gopher is ready to be drawn
+  await document.querySelector('.brand img').decode();
+  const icons = {PASS: '✅', FAIL: '❌', SKIP: '⏭️'};
+  const canvas = story([
+    {text: `Мій результат: ${passed} з ${quizzes.length}`, size: 60, bold: true},
+    {text: rank(passed), size: 52, color: '#b4e6f7', bold: true},
+    {text: quizzes.map(q => `${icons[q.dataset.status]} ${q.dataset.name}`).join('\n'), size: 44, top: 610},
+    {text: 'Перевір себе: alexandear.github.io/golangua-2026-wrapped', size: 30, color: '#b4e6f7', foot: true},
+  ]);
+  canvas.toBlob(blob => {
+    $('share').href = $('share').firstChild.src = URL.createObjectURL(blob);
+    $('share').hidden = false;
+  });
 }
 // storage throws when the browser blocks site data, then nothing is kept
 let storage = {};
