@@ -31,7 +31,8 @@ Air needs the chat dump described below. `.air.toml` reads it from
 
 Chat history is not stored here. Dump it with the
 [`golangua-year-in-review-2026` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2026).
-The `-history` directory must hold the `1204859208_GolangUA` dump, `year_in_review_2026.json` and `golangua_senders.csv`.
+The `-history` directory must hold the `1204859208_GolangUA` dump, `year_in_review_2026.json`, `golangua_senders.csv`
+and `golangua_reactions.jsonl` with everyone who reacted. The full `history/users` file must lie next to that directory.
 
 The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed
 into the template and into `cmd/build/main.go`.

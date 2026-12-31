@@ -73,7 +73,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .quiz .term{background:var(--bg);margin-top:12px;overflow-x:auto}
 .stories,.actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
 .actions>*{grid-column:1}
-.stories img,#share img{display:block;width:100%;border-radius:4px}
+.stories img,#share img,#mine img{display:block;width:100%;border-radius:4px}
+#me{display:flex;flex-wrap:wrap;gap:8px}
+#me input{flex:1;min-width:12rem;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px}
 .stories button{border:0;background:none;padding:0}
 #gallery{margin:auto;border:0;background:none;color:#fff;text-align:center;max-width:100vw;max-height:100dvh;padding:8px;overflow:hidden}
 #gallery::backdrop{background:rgba(0,0,0,.85)}
@@ -87,7 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 #reset{font-family:var(--mono);font-size:.875rem;font-weight:700;padding:8px;border:0;background:#004b5e;color:#fff}
 /* wider than the picture and apart from it, so that it is not clicked by accident */
 #reset{grid-column:1/-1;justify-self:start;width:12.5rem;margin-top:32px}
-#teaser{aspect-ratio:9/16;padding:12px;border:2px dashed var(--brand);white-space:pre-line;font-size:.875rem}
+#teaser,#gift{aspect-ratio:9/16;padding:12px;border:2px dashed var(--brand);white-space:pre-line;font-size:.875rem}
 .opts button.ok{border:2px solid var(--add);color:var(--add);font-weight:700}
 .opts button.no{border:2px solid var(--del);color:var(--del)}
 .quiz .skip{border:0;background:none;color:var(--mut);font-size:.875rem;text-decoration:underline;padding:4px 0}
@@ -240,7 +242,7 @@ fmt.Println(b)</pre>
 <div class="card reveal"><h3>Хто отримав найбільше реакцій ❤️</h3><div id="reacted"></div><p class="note">Скільки реакцій отримали за рік. Найчастіше в чаті ставили 😁 👍 🤣 🔥 ❤️</p></div>
 </div>
 
-<div class="card reveal quiz" data-name="TestTopReactor" data-fact="Will R. поставив щонайменше 7 623 реакції на чужі повідомлення. @andrsj наступний, у нього щонайменше 7 023.">
+<div class="card reveal quiz" data-name="TestTopReactor" data-fact="Will R. поставив 8 240 реакцій на чужі повідомлення. @andrsj наступний, у нього 7 967.">
 <p class="meta">$ go test -run TestTopReactor</p>
 <p>Хто поставив найбільше реакцій на повідомлення інших? 👍</p>
 <div class="opts"><button>Андрій Д. @andrsj</button><button>Артем З. @we_are_boo</button><button data-ok>Will R.</button><button>Микола С. @Ox101010</button></div>
@@ -248,7 +250,7 @@ fmt.Println(b)</pre>
 <button class="skip">Пропустити</button>
 </div>
 <div data-after="TestTopReactor" hidden>
-<div class="card reveal"><h3>Хто поставив найбільше реакцій 👍</h3><div id="reactors"></div><p class="note">Скільки реакцій поставили на чужі повідомлення. Дамп зберігає не всіх, хто реагував, тому справжні числа більші.</p></div>
+<div class="card reveal"><h3>Хто поставив найбільше реакцій 👍</h3><div id="reactors"></div><p class="note">Скільки реакцій поставили на чужі повідомлення.</p></div>
 </div>
 
 <div class="card reveal quiz" data-name="TestTopAuthor" data-fact="@Ox101010 написав 5 214 повідомлень, це 13.9% усього чату. @andrsj відстав на 403 повідомлення.">
@@ -260,6 +262,21 @@ fmt.Println(b)</pre>
 </div>
 <div data-after="TestTopAuthor" hidden>
 <div class="card reveal"><h3>Хто писав найбільше</h3><div id="authors"></div><p class="note">Скільки повідомлень написали за рік.</p></div>
+</div>
+<div class="card reveal">
+<h3>Твій рік у GolangUA</h3>
+<form id="me">
+<input id="who" list="people" required aria-label="Ім'я або нік" placeholder="Ім'я або @нік" autocomplete="off">
+</form>
+<datalist id="people"></datalist>
+<p class="note" id="hint" aria-live="polite"></p>
+<div class="actions">
+<button type="button" id="gift" title="Ввести нік">🎁
+Яким був твій рік у GolangUA?
+
+Введи свій нік і отримай картинку: повідомлення, реакції та улюблені канали.</button>
+<a id="mine" title="Завантажити картинку" hidden><img alt=""></a>
+</div>
 </div>
 </section>
 
@@ -336,12 +353,12 @@ __REVIEW__</section>
 </dialog>
 <footer>
 <nav class="columns">
-<div><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Спільнота</a><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Telegram</a></div>
+<div><a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">Спільнота</a></div>
 <div><a href="#y2025">Підсумки 2025</a></div>
 </nav>
 <div class="bottom">
 <ul>
-<li><a href="https://github.com/alexandear" target="_blank" rel="noopener">Автор @alexandear</a></li>
+<li><a href="https://alexandear.github.io" target="_blank" rel="noopener">Автор @alexandear</a></li>
 <li><a href="https://go.dev" target="_blank" rel="noopener">Стиль go.dev</a></li>
 <li><a href="https://github.com/GolangUA/gopher-logos/blob/master/PNG/go_ua.png" target="_blank" rel="noopener">Гофер RedPanda</a></li>
 <li><button id="theme" aria-label="Перемкнути тему"><svg data-value="auto" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20 15.31L23.31 12 20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69zM12 18V6c3.31 0 6 2.69 6 6s-2.69 6-6 6z"/></svg><svg data-value="dark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M10 2c-1.82 0-3.53.5-5 1.35C7.99 5.08 10 8.3 10 12s-2.01 6.92-5 8.65C6.47 21.5 8.18 22 10 22c5.52 0 10-4.48 10-10S15.52 2 10 2z"/></svg><svg data-value="light" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0 c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2 c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1 C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06 c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41 l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41 c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36 c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"/></svg></button></li>
@@ -401,7 +418,8 @@ function story(blocks) {
     if (foot) y = gopherTop - 250;
     y = top ?? y;
     ctx.fillStyle = color;
-    lines.forEach((line, i) => ctx.fillText(line, 100, y + i * size * 1.35));
+    // a word wider than the picture is squeezed into it
+    lines.forEach((line, i) => ctx.fillText(line, 100, y + i * size * 1.35, 880));
     y += height + 56;
   }
   ctx.drawImage(gopher, 100, gopherTop, width, 1920 - gopherTop);
@@ -434,6 +452,77 @@ function stories(quizzes) {
     story(blocks).toBlob(blob => img.src = URL.createObjectURL(blob));
   });
 }
+
+// personal numbers
+for (const p of D.people) $('people').append(new Option(p.name));
+// findPerson accepts a suggestion, a username with or without @, or a name without it
+function findPerson(query) {
+  const key = s => s.trim().replace(/^@/, '').toLowerCase();
+  const q = key(query);
+  const matches = part => D.people.filter(p => key(part(p.name) ?? '') === q);
+  for (const part of [name => name, name => name.split('@')[1], name => name.split(' @')[0]]) {
+    const found = matches(part);
+    // two people may share a name
+    if (found.length === 1) return found[0];
+  }
+}
+function personal(p) {
+  if (!p) return [
+    {text: 'Цього року від тебе було тихо, як у порожньому select {}', size: 60, bold: true},
+    {text: 'У 2027 постав реакцію, спитай про горутини або поділися своїм проєктом. Спільнота чекає саме на тебе!', size: 44, top: 610},
+    {text: 'go say("Привіт, GolangUA!")', size: 44, color: '#b4e6f7', foot: true},
+  ];
+  const share = n => n / p.messages < .005 ? '<1%' : Math.round(n / p.messages * 100) + '%';
+  return [
+    {text: p.name, size: 60, bold: true},
+    {text: [
+      `Повідомлень: ${fmt(p.messages)}`,
+      `Поставлено реакцій: ${fmt(p.given)}`,
+      `Отримано реакцій: ${fmt(p.received)}`,
+      p.emoji?.map(([emoji, n]) => `${emoji === '❤' ? '❤️' : emoji}\u00a0${fmt(n)}`).join('   '),
+    ].filter(Boolean).join('\n'), size: 44, top: 400},
+    ...p.channels?.length ? [{text: ['Найчастіше в каналах:', ...p.channels.map(([name, n]) => `${name}: ${share(n)}`)].join('\n'), size: 44, top: 860}] : [],
+    {text: 'Дізнайся своє: alexandear.github.io/golangua-2026-wrapped', size: 30, color: '#b4e6f7', foot: true},
+  ];
+}
+$('gift').onclick = () => $('who').focus();
+// picking a suggestion is enough, Enter submits anything typed by hand
+$('who').oninput = () => {
+  if (!$('who').value) {
+    $('mine').hidden = true;
+    $('gift').hidden = false;
+    $('hint').textContent = '';
+  }
+  if (D.people.some(p => p.name === $('who').value)) $('me').requestSubmit();
+};
+$('me').onsubmit = async e => {
+  e.preventDefault();
+  await document.querySelector('.brand img').decode();
+  const query = $('who').value.trim().toLowerCase();
+  const p = findPerson(query);
+  // a part of a name may belong to someone active, who must not be told that they were silent
+  if (!p && D.people.some(p => p.name.toLowerCase().includes(query))) {
+    $('hint').textContent = 'Під цей запит не вдалося знайти одну людину. Вибери ім\'я з підказок.';
+    $('mine').hidden = true;
+    $('gift').hidden = false;
+    return;
+  }
+  $('hint').textContent = p ? '' : 'Для цього імені немає особистої статистики. Якщо це одрук, вибери ім\'я з підказок.';
+  const blocks = personal(p);
+  story(blocks).toBlob(blob => {
+    // the field may have been cleared while the picture was drawn
+    if (!$('who').value) return;
+    URL.revokeObjectURL($('mine').href);
+    $('mine').href = $('mine').firstChild.src = URL.createObjectURL(blob);
+    $('mine').firstChild.alt = blocks.map(b => b.text).join('\n');
+    // the username, or the name of one who has none
+    const owner = p ? p.name.split('@')[1] ?? p.name : $('who').value.replace('@', '');
+    const slug = owner.replace(/[^\p{L}\p{M}\p{N}_]+/gu, '-').replace(/^-|-$/g, '');
+    $('mine').download = `golangua-2026-wrapped-${slug}.png`;
+    $('mine').hidden = false;
+    $('gift').hidden = true;
+  });
+};
 
 // quizzes
 // mentions fills e with text, turning every @username into a Telegram link and `code` into code.

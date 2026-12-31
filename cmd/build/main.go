@@ -23,6 +23,7 @@ import (
 	"strings"
 	"time"
 	_ "time/tzdata"
+	"unicode"
 
 	"github.com/alexandear/golangua-2026-wrapped/internal/markdown"
 )
@@ -32,6 +33,10 @@ const (
 	historyFile = "1204859208_GolangUA"
 	statsFile   = "year_in_review_2026.json"
 	sendersFile = "golangua_senders.csv"
+	// everyone who reacted to each message: the dump lists only the latest few
+	reactionsFile = "golangua_reactions.jsonl"
+	// only the full history keeps user records, it lies next to the year's slice
+	usersFile   = "../history/users"
 	messageURL  = "https://t.me/golang_ua_official/"
 	maxSpikes   = 6
 	maxTalks    = 10
@@ -42,8 +47,12 @@ const (
 	unknownName = "невідомий учасник"
 	maxTopics   = 8
 	maxChannels = 4
-	placeholder = "__DATA__"
-	reviewFile  = "docs/2025_yearinreview_GolangUA.md"
+	maxEmoji    = 5
+	maxFavorite = 2
+	// those who never wrote get their own numbers from this many reactions
+	minReactions = 10
+	placeholder  = "__DATA__"
+	reviewFile   = "docs/2025_yearinreview_GolangUA.md"
 
 	gopherPlaceholder = "__GOPHER__"
 	dateLayout        = time.DateOnly
@@ -84,7 +93,8 @@ func displayName(username, first, last string) string {
 		first, last = u[0], u[1]
 	}
 	name := first
-	if initial := []rune(last); len(initial) > 0 {
+	// half of a flag emoji or a lone symbol makes no initial
+	if initial := []rune(last); len(initial) > 0 && (unicode.IsLetter(initial[0]) || unicode.IsDigit(initial[0])) {
 		name += " " + string(initial[0]) + "."
 	}
 	if username != "" {
@@ -108,6 +118,7 @@ type stats struct {
 		Authors       int `json:"authors"`
 	} `json:"meta"`
 	Channels []struct {
+		ID      int     `json:"id"`
 		Name    string  `json:"name"`
 		Percent float64 `json:"percent"`
 	} `json:"channels"`
@@ -144,6 +155,16 @@ type talk struct {
 	Link    string `json:"link"`
 }
 
+// person holds the year of one member of the chat.
+type person struct {
+	Name     string   `json:"name"`
+	Messages int      `json:"messages"`
+	Given    int      `json:"given"`
+	Received int      `json:"received"`
+	Emoji    [][2]any `json:"emoji"`    // the most received ones
+	Channels [][2]any `json:"channels"` // where they wrote the most, with message counts
+}
+
 type pageData struct {
 	AsOf     int64    `json:"asOf"`    // Unix time of the newest message
 	Members  int      `json:"members"` // wrote or joined during the year
@@ -153,7 +174,8 @@ type pageData struct {
 	Top      [][2]any `json:"top"`      // most active authors
 	Reacted  [][2]any `json:"reacted"`  // people with the most reactions received
 	Reactors [][2]any `json:"reactors"` // people who reacted to others' messages the most
-	Days     [][2]int `json:"days"`     // message count and ID of the message to open
+	People   []person `json:"people"`
+	Days     [][2]int `json:"days"` // message count and ID of the message to open
 	Spikes   []spike  `json:"spikes"`
 	Talks    []talk   `json:"talks"`
 	Topics   [][3]any `json:"topics"`
@@ -170,10 +192,22 @@ type activity struct {
 	hours    [24]int
 	members  int
 	total    int
-	unsigned int            // messages with no user sender
-	received map[string]int // reactions by sender ID
-	given    map[string]int // reactions to others by reactor ID
-	last     int64          // Unix time of the newest message
+	unsigned int                       // messages with no user sender
+	received map[string]int            // reactions by sender ID
+	given    map[string]int            // reactions to others by reactor ID
+	last     int64                     // Unix time of the newest message
+	written  map[string]int            // messages by sender ID
+	emoji    map[string]map[string]int // received reactions by sender ID and emoji
+	channels map[string]map[int]int    // messages by sender ID and channel ID
+}
+
+type user struct {
+	ID        int64
+	Username  string
+	FirstName string
+	LastName  string
+	IsBot     bool
+	IsDeleted bool
 }
 
 func main() {
@@ -205,7 +239,11 @@ func run(history, out string) error {
 		return err
 	}
 
-	act, err := readActivity(filepath.Join(history, historyFile))
+	reactors, err := readReactions(filepath.Join(history, reactionsFile))
+	if err != nil {
+		return err
+	}
+	act, err := readActivity(filepath.Join(history, historyFile), reactors)
 	if err != nil {
 		return err
 	}
@@ -223,6 +261,20 @@ func run(history, out string) error {
 	if err != nil {
 		return err
 	}
+	users, err := readUsers(filepath.Join(history, usersFile))
+	if err != nil {
+		return err
+	}
+	for id, u := range users {
+		if _, ok := names[id]; !ok {
+			names[id] = u.name(id)
+		}
+	}
+	channels := make(map[int]string)
+	for _, c := range st.Channels {
+		channels[c.ID] = c.Name
+	}
+	data.People = newPeople(act, users, names, channels)
 	data.Top = top
 	data.Reacted = topPeople(act.received, names, maxReacted)
 	data.Reactors = topPeople(act.given, names, maxReactors)
@@ -275,6 +327,97 @@ func renderReview(path string) (string, error) {
 	return markdown.ToHTML(string(src)), nil
 }
 
+func (u user) name(id string) string {
+	if u.IsDeleted {
+		return cmp.Or(restored[id], deletedName)
+	}
+	return displayName(u.Username, u.FirstName, u.LastName)
+}
+
+// decodeLines reads a JSON Lines file.
+func decodeLines[T any](path string) ([]T, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var values []T
+	for dec := jsontext.NewDecoder(bytes.NewReader(raw)); ; {
+		var v T
+		if err := json.UnmarshalDecode(dec, &v); errors.Is(err, io.EOF) {
+			return values, nil
+		} else if err != nil {
+			return nil, err
+		}
+		values = append(values, v)
+	}
+}
+
+// readUsers returns user records by ID, the last record for an ID wins.
+func readUsers(path string) (map[string]user, error) {
+	records, err := decodeLines[user](path)
+	if err != nil {
+		return nil, err
+	}
+	users := make(map[string]user)
+	for _, u := range records {
+		users[strconv.FormatInt(u.ID, 10)] = u
+	}
+	return users, nil
+}
+
+// readReactions returns the IDs of users who reacted to a message, once per reaction.
+func readReactions(path string) (map[int][]string, error) {
+	records, err := decodeLines[struct {
+		ID        int `json:"msg_id"`
+		Reactions []struct {
+			UserID string `json:"user_id"`
+		} `json:"reactions"`
+	}](path)
+	if err != nil {
+		return nil, err
+	}
+	reactors := make(map[int][]string)
+	for _, r := range records {
+		ids := make([]string, len(r.Reactions))
+		for i, x := range r.Reactions {
+			ids[i] = x.UserID
+		}
+		reactors[r.ID] = ids
+	}
+	return reactors, nil
+}
+
+// newPeople returns everyone who wrote or reacted enough, ordered by name.
+// Bots and deleted accounts are skipped unless restored by hand.
+func newPeople(act activity, users map[string]user, names map[string]string, channels map[int]string) []person {
+	ids := slices.Collect(maps.Keys(act.written))
+	for id, n := range act.given {
+		if act.written[id] == 0 && n >= minReactions {
+			ids = append(ids, id)
+		}
+	}
+	var people []person
+	for _, id := range ids {
+		name := names[id]
+		// ID 0 stands for messages sent on behalf of a chat
+		if id == "0" || name == "" || name == deletedName || users[id].IsBot {
+			continue
+		}
+		p := person{Name: name, Messages: act.written[id], Given: act.given[id], Received: act.received[id]}
+		p.Emoji = ranked(act.emoji[id])
+		p.Emoji = p.Emoji[:min(maxEmoji, len(p.Emoji))]
+		favorite := make(map[string]int)
+		for channel, n := range act.channels[id] {
+			favorite[channels[channel]] = n
+		}
+		p.Channels = ranked(favorite)
+		p.Channels = p.Channels[:min(maxFavorite, len(p.Channels))]
+		people = append(people, p)
+	}
+	slices.SortFunc(people, func(a, b person) int { return cmp.Compare(a.Name, b.Name) })
+	return people
+}
+
 // readSenders returns the most active authors and the names of all senders by ID.
 // It expects the file to be sorted by message count, and the counts to add up to total.
 func readSenders(path string, total int) ([][2]any, map[string]string, error) {
@@ -296,10 +439,7 @@ func readSenders(path string, total int) ([][2]any, map[string]string, error) {
 	names := make(map[string]string)
 	// columns: id, username, first_name, last_name, is_bot, is_deleted, messages
 	for _, r := range rows[1:] {
-		name := displayName(r[1], r[2], r[3])
-		if r[5] == "True" {
-			name = cmp.Or(restored[r[0]], deletedName)
-		}
+		name := user{Username: r[1], FirstName: r[2], LastName: r[3], IsDeleted: r[5] == "True"}.name(r[0])
 		names[r[0]] = name
 		n, err := strconv.Atoi(r[6])
 		if err != nil {
@@ -317,7 +457,8 @@ func readSenders(path string, total int) ([][2]any, map[string]string, error) {
 }
 
 // readActivity aggregates the year's messages by Kyiv time.
-func readActivity(path string) (activity, error) {
+// The reactors of a message replace the latest few that the dump lists.
+func readActivity(path string, reactors map[int][]string) (activity, error) {
 	var act activity
 	loc, err := time.LoadLocation(timeZoneName)
 	if err != nil {
@@ -335,9 +476,16 @@ func readActivity(path string) (activity, error) {
 		FromID struct {
 			UserID int64 `json:"UserID,string"`
 		} `json:"FromID"`
+		ReplyTo struct {
+			Top  int `json:"ReplyToTopID"`
+			Root int `json:"ReplyToMsgID"`
+		} `json:"ReplyTo"`
 		Reactions struct {
 			Results []struct {
-				Count int `json:"Count"`
+				Count    int `json:"Count"`
+				Reaction struct {
+					Emoticon string `json:"Emoticon"` // empty for a custom emoji
+				} `json:"Reaction"`
 			} `json:"Results"`
 			// only a few of the latest reactors are listed for a popular message
 			RecentReactions []struct {
@@ -374,6 +522,9 @@ func readActivity(path string) (activity, error) {
 	act.days = make(map[string]day)
 	act.received = make(map[string]int)
 	act.given = make(map[string]int)
+	act.written = make(map[string]int)
+	act.emoji = make(map[string]map[string]int)
+	act.channels = make(map[string]map[int]int)
 	for _, m := range messages {
 		t := time.Unix(m.Date, 0).In(loc)
 		act.hours[t.Hour()]++
@@ -389,12 +540,28 @@ func readActivity(path string) (activity, error) {
 			act.unsigned++
 		}
 		sender := strconv.FormatInt(m.FromID.UserID, 10)
+		act.written[sender]++
+		if act.channels[sender] == nil {
+			act.channels[sender] = make(map[int]int)
+			act.emoji[sender] = make(map[string]int)
+		}
+		// a reply names the channel in ReplyToTopID, other messages in ReplyToMsgID
+		act.channels[sender][cmp.Or(m.ReplyTo.Top, m.ReplyTo.Root)]++
 		for _, r := range m.Reactions.Results {
 			act.received[sender] += r.Count
+			if e := r.Reaction.Emoticon; e != "" {
+				act.emoji[sender][e] += r.Count
+			}
 		}
-		for _, r := range m.Reactions.RecentReactions {
-			if id := r.PeerID.UserID; id != 0 && id != m.FromID.UserID {
-				act.given[strconv.FormatInt(id, 10)]++
+		ids, ok := reactors[m.ID]
+		if !ok {
+			for _, r := range m.Reactions.RecentReactions {
+				ids = append(ids, strconv.FormatInt(r.PeerID.UserID, 10))
+			}
+		}
+		for _, id := range ids {
+			if id != "0" && id != sender {
+				act.given[id]++
 			}
 		}
 	}
