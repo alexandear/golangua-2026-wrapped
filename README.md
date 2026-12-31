@@ -1,40 +1,59 @@
-# GolangUA 2026 Wrapped
+# golangua-2026-wrapped
 
 The 2026 year in review of the Ukrainian Go community chat [GolangUA](https://t.me/golang_ua_official).
-
 Read it online at <https://alexandear.github.io/golangua-2026-wrapped/>.
 
-## Run
+To run the published version and open it in the browser:
 
-```sh
-go run github.com/alexandear/golangua-2026-wrapped@latest
-```
+	go run github.com/alexandear/golangua-2026-wrapped@latest -open
 
-Then open <http://localhost:8080>. Use `-addr` to listen elsewhere.
+## Local Development
 
-## Rebuild the page
+For local development, simply build and run. It serves on localhost:8080.
+Use `-http` to listen elsewhere, `-open` to open the browser and `-help` to list the flags.
 
-Chat history is not stored here. Dump it with [tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2026), then point the builder at the directory that holds the `1204859208_GolangUA` dump, `year_in_review_2026.json` and `golangua_senders.csv`:
+	go run .
 
-```sh
-go run ./cmd/build -history ../tg_history_dumper/history_2026
-```
+To rebuild the page and reload the browser when a `.go` or `.tmpl` file changes,
+use [Air](https://github.com/air-verse/air), then open <http://localhost:8080>:
 
-This overwrites `web/index.html`. Edit `cmd/build/page.tmpl`, not the output. A push to `main` publishes the new page to GitHub Pages.
+	go install github.com/air-verse/air@latest
+	air
 
-The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed into the template and into `cmd/build/main.go`.
+Air needs the chat dump described below. `.air.toml` reads it from
+`../../alexandear-org/tg_history_dumper/history_2026`. Change the path there if your dump is elsewhere.
 
-### Live reload
+## Rebuilding the page
 
-[Air](https://github.com/air-verse/air) rebuilds the page and reloads the browser when a `.go` or `.tmpl` file changes:
+`web/index.html` is generated. Edit `cmd/build/page.tmpl` instead, then run:
 
-```sh
-go install github.com/air-verse/air@latest
-air
-```
+	go run ./cmd/build -history ../tg_history_dumper/history_2026
 
-Then open <http://localhost:8080>. `.air.toml` reads the dump from `../../alexandear-org/tg_history_dumper/history_2026`. Change the path there if your dump is elsewhere.
+Chat history is not stored here. Dump it with the
+[`golangua-year-in-review-2026` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2026).
+The `-history` directory must hold the `1204859208_GolangUA` dump, `year_in_review_2026.json` and `golangua_senders.csv`.
 
-## Year in review 2025
+The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed
+into the template and into `cmd/build/main.go`.
 
-The committed `docs/2025_yearinreview_GolangUA.md` was generated with the [`golangua-year-in-review-2025` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2025).
+The page also includes the 2025 review from `docs/2025_yearinreview_GolangUA.md`, generated with the
+[`golangua-year-in-review-2025` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2025).
+
+## Testing
+
+The integration tests run the server and check the flags, the served page and `-open`.
+They can be run with:
+
+	go test ./...
+
+They also run on every pull request and push to `main`, together with these static checks:
+
+	go mod tidy -diff
+	go vet ./...
+	go fix -diff ./...
+
+## Deploying to GitHub Pages
+
+Each time a push to `main` changes `web/index.html`, the site is automatically deployed
+by `.github/workflows/pages.yml`. The workflow can also be run manually from the
+[Actions tab](https://github.com/alexandear/golangua-2026-wrapped/actions/workflows/pages.yml).
