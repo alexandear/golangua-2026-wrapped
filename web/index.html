@@ -1052,7 +1052,8 @@ $('shot').ondragstart = () => false;
 
 $('all').onclick = e => {
   e.preventDefault();
-  $('stories').querySelectorAll('img[src]').forEach((img, i) => Object.assign(el('a'), {href: img.src, download: fileName(i)}).click());
+  // Chrome drops downloads after the tenth within a second
+  $('stories').querySelectorAll('img[src]').forEach((img, i) => setTimeout(() => Object.assign(el('a'), {href: img.src, download: fileName(i)}).click(), i * 150));
 };
 
 const drawer = $('drawer');
