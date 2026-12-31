@@ -12,6 +12,9 @@ This file provides guidance to coding agents when working with code in this repo
 
 - `main.go` serves the embedded `web/index.html`. The file is committed so that `go run ...@latest` works.
 - `cmd/build` renders `web/index.html` from `page.tmpl` and a local chat dump. Run it after any template change.
+- `internal/markdown` renders the 2025 report for `cmd/build`. It supports only the Markdown that the report uses.
+
+Use only the standard library and `golang.org/x` packages.
 
 The repository is public. Commit aggregates only: no raw messages, user records or Telegram sessions.
 

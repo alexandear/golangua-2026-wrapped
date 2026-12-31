@@ -24,7 +24,7 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	"github.com/yuin/goldmark"
+	"github.com/alexandear/golangua-2026-wrapped/internal/markdown"
 )
 
 const (
@@ -254,9 +254,9 @@ func topPeople(counts map[string]int, names map[string]string, limit int) [][2]a
 	return top
 }
 
-// message quotes, their image previews and IDs of deleted users must not get into the page
+// message quotes, their image previews, page breaks for print and IDs of deleted users must not get into the page
 var (
-	quoted  = regexp.MustCompile(`(?m)^(>|!\[).*\n?`)
+	quoted  = regexp.MustCompile(`(?m)^(>|!\[|<div ).*\n?`)
 	deleted = regexp.MustCompile(`Deleted account #\d+`)
 	chatID  = regexp.MustCompile(` \(#\d+\)`)
 	// links to the handles of deleted accounts lead nowhere
@@ -272,9 +272,7 @@ func renderReview(path string) (string, error) {
 	src = deleted.ReplaceAll(src, []byte(deletedName))
 	src = chatID.ReplaceAll(src, nil)
 	src = goneLink.ReplaceAll(src, []byte("$1"))
-	var out strings.Builder
-	err = goldmark.Convert(src, &out)
-	return out.String(), err
+	return markdown.ToHTML(string(src)), nil
 }
 
 // readSenders returns the most active authors and the names of all senders by ID.
