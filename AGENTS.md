@@ -18,7 +18,9 @@ Use only the standard library and `golang.org/x` packages.
 
 The repository is public. Commit aggregates only: no raw messages, user records or Telegram sessions.
 Per-person totals with the name and username are aggregates. Do not add IDs or full last names.
-The exception is `docs/2025_yearinreview_GolangUA.md`, which may contain raw messages, user IDs and full last names.
+
+Do not edit `docs/2025_yearinreview_GolangUA.md`. It is an old artifact, and its issues are accepted:
+raw messages, user IDs, full last names, dead links and wrong plural forms.
 
 ## GitHub Pages
 
