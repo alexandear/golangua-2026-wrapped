@@ -15,6 +15,8 @@ try { if (['light', 'dark'].includes(localStorage.theme)) document.documentEleme
 --l0:light-dark(#ebedef,#2f3235);--l1:light-dark(#c5e7f2,#0f3f50);--l2:light-dark(#8acfe6,#0a6179);--l3:light-dark(#3fa9cf,#1788ab);--l4:light-dark(#007d9c,#50b7e0);--l5:light-dark(#004b5e,#b4e6f7);
 --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji';
 --mono:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace}
+/* browsers older than light-dark() get the light theme */
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--soft:#f8f8f8;--line:#c6c8ca;--fg:#202224;--mut:#6e7072;--link:#007d9c;--add:#1a7f37;--del:#cf222e;--l0:#ebedef;--l1:#c5e7f2;--l2:#8acfe6;--l3:#3fa9cf;--l4:#007d9c;--l5:#004b5e}#theme{display:none}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -135,6 +137,8 @@ footer a{color:#fff}
 /* the controls take two lines here */
 #gallery img{max-height:calc(100dvh - 112px)}}
 @media (max-width:40rem){.menu{display:none}.burger{display:block}}
+/* without popovers the footer is the only menu */
+@supports not selector(:popover-open){.burger,#drawer{display:none}}
 @media (min-width:52rem){.bottom li{flex:initial}.bottom li+li{border-left:1px solid #6e7072}}
 @media (pointer:coarse){.hm{--c:24px}}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
@@ -608,7 +612,8 @@ function story(blocks) {
     const lines = text.split('\n').flatMap(paragraph => {
       const wrapped = [''];
       // a non-breaking space keeps numbers like 4 283 on one line
-      for (const word of paragraph.replace(/(\d) (?=\d{3})/g, '$1\u00a0').split(/(?<=\S) /)) {
+      // splitting in two steps avoids a lookbehind, which breaks the whole script before Safari 16.4
+      for (const word of paragraph.replace(/(\d) (?=\d{3})/g, '$1\u00a0').replace(/(\S) /g, '$1\n').split('\n')) {
         const line = wrapped.at(-1), next = line ? line + ' ' + word : word;
         if (line && ctx.measureText(next).width > 880) wrapped.push(word);
         else wrapped[wrapped.length - 1] = next;
