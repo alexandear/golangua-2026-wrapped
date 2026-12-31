@@ -22,23 +22,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);overflow-wrap:break-word}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px}
-header{position:fixed;inset:0 0 auto;z-index:10;background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(171,171,171,.3);padding:env(safe-area-inset-top) 24px 0}
+header{position:fixed;inset:0 0 auto;z-index:10;background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(171,171,171,.3);padding:env(safe-area-inset-top) max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
 .nav{max-width:48rem;margin:0 auto;height:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap}
 .brand{display:flex;flex:none;align-self:flex-end}
 .menu{flex:1;align-self:stretch;display:flex;justify-content:space-evenly}
 .menu a{display:flex;align-items:center;padding:0 12px;color:#fff;border-block:3px solid transparent}
 .menu a[aria-current]{border-bottom-color:#00add8;font-weight:700}
 .burger{display:none;margin-left:auto;width:2.5rem;height:2.5rem;border:0;background:none;color:#fff}
-#drawer{position:fixed;inset:0 0 0 auto;margin:0;border:0;width:85%;max-width:27rem;height:100%;max-height:none;padding:env(safe-area-inset-top) 0 0;background:var(--bg);color:var(--fg);translate:100%;transition:translate .1s ease-in-out,display .1s allow-discrete,overlay .1s allow-discrete}
+#drawer{position:fixed;inset:0 0 0 auto;margin:0;border:0;width:85%;max-width:27rem;height:100%;max-height:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 0;background:var(--bg);color:var(--fg);translate:100%;transition:translate .1s ease-in-out,display .1s allow-discrete,overlay .1s allow-discrete}
 #drawer:popover-open{translate:0}
 @starting-style{#drawer:popover-open{translate:100%}}
 header :focus-visible,footer :focus-visible{outline-color:#fff}
 #drawer :focus-visible{outline-color:var(--link)}
 #drawer::backdrop{background:rgba(0,0,0,.32)}
+#drawer .close{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:calc(env(safe-area-inset-right) + 12px);width:2.75rem;height:2.75rem;border:0;background:none;font-size:1.25rem}
 #drawer .brand{padding:12px 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
 #drawer a:not(.brand){display:block;margin:0 16px;padding:8px;font-size:1.125rem;border-radius:4px}
 #drawer a[aria-current]{background:var(--soft);font-weight:700}
-main{max-width:51rem;margin:0 auto;padding:calc(3.5rem + env(safe-area-inset-top)) 24px 0}
+main{max-width:51rem;margin:0 auto;padding:calc(3.5rem + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
 section{padding-top:40px;scroll-margin-top:3.5rem}
 section+section{border-top:1px solid var(--line);margin-top:40px}
 h1{font-size:2.25rem;line-height:1.2;margin-bottom:8px}
@@ -108,7 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .track{grid-column:1/-1;height:8px}
 .track i{display:block;height:100%;background:var(--brand);border-radius:0 4px 4px 0;min-width:2px}
 .up{color:var(--add)}.down{color:var(--del)}
-footer{background:#253443;color:#fff;margin-top:64px;padding-bottom:env(safe-area-inset-bottom)}
+footer{background:#253443;color:#fff;margin-top:64px;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 footer a{color:#fff}
 .columns{max-width:51rem;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding:2rem 1.5rem 2.625rem}
 .columns div{flex:0 0 9.5rem}
@@ -128,7 +129,7 @@ footer a{color:#fff}
 #gallery img{max-height:calc(100dvh - 112px)}}
 @media (max-width:40rem){.menu{display:none}.burger{display:block}}
 @media (min-width:52rem){.bottom li{flex:initial}.bottom li+li{border-left:1px solid #6e7072}}
-@media (pointer:coarse){.hm{--c:18px}}
+@media (pointer:coarse){.hm{--c:24px}}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
@@ -139,7 +140,7 @@ footer a{color:#fff}
 <nav class="menu"></nav>
 <button class="burger" popovertarget="drawer" aria-label="Меню"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
 </div>
-<nav id="drawer" popover></nav>
+<nav id="drawer" popover><button class="close" popovertarget="drawer" popovertargetaction="hide" aria-label="Закрити меню">✕</button></nav>
 </header>
 <main>
 
@@ -213,9 +214,9 @@ fmt.Println(b)</pre>
 
 <h3 class="reveal">Активність по днях в GitHub стилі</h3>
 <div class="card reveal">
-<div class="scroll"><div class="hm"><div class="months" id="months"></div><div class="grid" id="grid"></div></div></div>
+<div class="scroll"><div class="hm"><div class="months" id="months"></div><div class="grid" id="grid" role="group" aria-label="Дні року, перехід стрілками"></div></div></div>
 <div class="legend" id="legend"></div>
-<div id="day" aria-live="polite"></div>
+<div id="day"></div>
 <p class="note">Клік по дню відкриває повідомлення. На телефоні клікнути двічі.</p>
 </div>
 
@@ -285,7 +286,7 @@ fmt.Println(b)</pre>
 <p class="sub">Про що говорили, які AI-інструменти згадували і на які мови заглядалися.</p>
 <div class="card reveal quiz" data-name="TestPopularTopics" data-fact="Про AI та LLM говорили найбільше, далі йдуть робота та співбесіди. Війна та політика відстала лише на 4 повідомлення.">
 <p class="meta">$ go test -run TestPopularTopics</p>
-<p>Які дві теми були найпопулярнішими? Правильним є два варіанти.</p>
+<p>Які дві теми були найпопулярнішими? Правильних варіантів два.</p>
 <div class="opts"><button>Go: мова та інструменти</button><button data-ok>AI та LLM: Claude, Copilot, вайбкодинг</button><button>Гроші, банки та ціни</button><button>Інші мови програмування</button><button data-ok>Робота, співбесіди та ринок праці</button><button>Бекенд, бази даних та архітектура</button><button>Мобілізація та бронювання</button><button>Війна та політика</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -617,7 +618,7 @@ function stories(quizzes) {
   ];
   pages.forEach((blocks, i) => {
     const img = el('img');
-    img.alt = `Сторіз ${i + 1}`;
+    img.alt = [`Сторіз ${i + 1}`, ...blocks.map(b => b.text)].join('\n');
     const thumb = el('button');
     thumb.onclick = () => { view(i); $('gallery').showModal(); };
     thumb.append(img);
@@ -680,6 +681,8 @@ document.querySelectorAll('.quiz').forEach(quiz => {
   // people are reported by username alone
   const names = buttons => buttons.map(b => b.textContent.match(/@\w+/)?.[0] ?? b.textContent).join(' і ');
   const picked = new Set();
+  const result = quiz.querySelector('.result');
+  result.tabIndex = -1;
   function answer(skipped) {
     saved[name] = skipped ? null : [...picked].map(b => b.textContent);
     storage.quiz = JSON.stringify(saved);
@@ -690,7 +693,7 @@ document.querySelectorAll('.quiz').forEach(quiz => {
     const title = skipped ? `--- SKIP: ${name}` : ok ? `--- PASS: ${name}` : `--- FAIL: ${name}: want ${names(wanted)}, got ${names([...picked])}`;
     quiz.dataset.status = skipped ? 'SKIP' : ok ? 'PASS' : 'FAIL';
     report();
-    quiz.querySelector('.result').append(mentions(el('b', skipped ? 'sub' : ok ? 'pass' : 'fail'), title), mentions(el('p'), quiz.dataset.fact));
+    result.append(mentions(el('b', skipped ? 'sub' : ok ? 'pass' : 'fail'), title), mentions(el('p'), quiz.dataset.fact));
     skip.hidden = true;
     document.querySelectorAll(`[data-after="${name}"]`).forEach(e => e.hidden = false);
     document.querySelectorAll(`[data-until="${name}"]`).forEach(e => e.hidden = true);
@@ -699,9 +702,15 @@ document.querySelectorAll('.quiz').forEach(quiz => {
   opts.forEach(b => b.onclick = () => {
     if (!picked.delete(b)) picked.add(b);
     if (wanted.length > 1) b.setAttribute('aria-pressed', picked.has(b));
-    if (picked.size === wanted.length) answer(false);
+    if (picked.size !== wanted.length) return;
+    answer(false);
+    // the focused button is disabled or hidden now
+    result.focus();
   });
-  skip.onclick = () => answer(true);
+  skip.onclick = () => {
+    answer(true);
+    result.focus();
+  };
   // otherwise Firefox keeps the buttons disabled after a reset reloads the page
   [...opts, skip].forEach(b => b.setAttribute('autocomplete', 'off'));
   if (name in saved) {
@@ -732,7 +741,12 @@ for (let i = 0; i < 365; i++) {
   cell.setAttribute('aria-label', dateFmt.format(dayOf(i)) + ': ' + (n == null ? 'ще не настало' : plural(n)));
   cell.onpointerdown = e => { pointer = e.pointerType; again = selected === cell; };
   cell.onpointerenter = e => { if (e.pointerType === 'mouse') show(i, cell); };
-  cell.onfocus = () => show(i, cell);
+  cell.tabIndex = i ? -1 : 0;
+  cell.onfocus = () => {
+    $('grid').querySelector('[tabindex="0"]').tabIndex = -1;
+    cell.tabIndex = 0;
+    show(i, cell);
+  };
   cell.onclick = () => {
     show(i, cell);
     // the first tap only shows the day, so that it does not navigate away by accident
@@ -741,6 +755,14 @@ for (let i = 0; i < 365; i++) {
   };
   $('grid').append(cell);
 }
+$('grid').onkeydown = e => {
+  // a column is a week
+  const step = {ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7}[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const cells = [...$('grid').querySelectorAll('button')];
+  cells[cells.indexOf(e.target) + step]?.focus();
+};
 ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'].forEach((name, m) => {
   const doy = (Date.UTC(2026, m, 1) - Date.UTC(2026, 0, 1)) / 864e5;
   const s = el('span', '', name);
