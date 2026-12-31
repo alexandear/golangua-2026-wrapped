@@ -316,8 +316,8 @@ var (
 	quoted  = regexp.MustCompile(`(?m)^(>|!\[|<div ).*\n?`)
 	deleted = regexp.MustCompile(`Deleted account #\d+`)
 	chatID  = regexp.MustCompile(` \(#\d+\)`)
-	// links to the handles of deleted accounts lead nowhere
-	goneLink = regexp.MustCompile(`\[(@baibula)\]\([^)]*\)`)
+	// links to deleted messages and to the old handles of members lead nowhere
+	goneLink = regexp.MustCompile(`\[([^\]]+)\]\(https://t\.me/(?:baibula|nnn_000_111|odelz67|osokorki_lord|tgphx777|golang_ua_official/(?:77322|91482))\)`)
 )
 
 func renderReview(path string) (string, error) {
