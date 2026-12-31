@@ -1,4 +1,4 @@
-// Command build regenerates index.html from a chat history dump.
+// Command build regenerates web/index.html from a chat history dump.
 package main
 
 import (
@@ -42,7 +42,7 @@ const (
 	maxTopics   = 8
 	maxChannels = 4
 	placeholder = "__DATA__"
-	reviewFile  = "reports/2025_yearinreview_GolangUA.md"
+	reviewFile  = "docs/2025_yearinreview_GolangUA.md"
 
 	gopherPlaceholder = "__GOPHER__"
 	dateLayout        = time.DateOnly
@@ -177,7 +177,7 @@ type activity struct {
 
 func main() {
 	history := flag.String("history", "history_2026", "directory with the chat dump and "+statsFile)
-	out := flag.String("out", "index.html", "output file")
+	out := flag.String("out", "web/index.html", "output file")
 	flag.Parse()
 
 	if err := run(*history, *out); err != nil {
@@ -186,7 +186,7 @@ func main() {
 }
 
 func run(history, out string) error {
-	gopher, err := os.ReadFile("gopher.txt")
+	gopher, err := os.ReadFile("web/gopher.txt")
 	if err != nil {
 		return err
 	}

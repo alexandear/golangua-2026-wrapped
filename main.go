@@ -10,10 +10,10 @@ import (
 	"net/http"
 )
 
-//go:embed index.html
+//go:embed web/index.html
 var page []byte
 
-//go:embed gopher.txt
+//go:embed web/gopher.txt
 var gopher string
 
 func main() {

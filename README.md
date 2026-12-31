@@ -20,7 +20,7 @@ Chat history is not stored here. Dump it with [tg_history_dumper](https://github
 go run ./cmd/build -history ../tg_history_dumper/history_2026
 ```
 
-This overwrites `index.html`. Edit `cmd/build/page.tmpl`, not the output. A push to `main` publishes the new page to GitHub Pages.
+This overwrites `web/index.html`. Edit `cmd/build/page.tmpl`, not the output. A push to `main` publishes the new page to GitHub Pages.
 
 The builder does not create `year_in_review_2026.json`. Some numbers and titles are typed into the template and into `cmd/build/main.go`.
 
@@ -37,4 +37,4 @@ Then open <http://localhost:8080>. `.air.toml` reads the dump from `../../alexan
 
 ## Year in review 2025
 
-The committed `reports/2025_yearinreview_GolangUA.md` was generated with the [`golangua-year-in-review-2025` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2025).
+The committed `docs/2025_yearinreview_GolangUA.md` was generated with the [`golangua-year-in-review-2025` branch of tg_history_dumper](https://github.com/alexandear-org/tg_history_dumper/tree/golangua-year-in-review-2025).
