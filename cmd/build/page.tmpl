@@ -496,7 +496,8 @@ $('who').oninput = () => {
     $('gift').hidden = false;
     $('hint').textContent = '';
   }
-  if (D.people.some(p => p.name === $('who').value)) $('me').requestSubmit();
+  // a name without a username may be the beginning of a longer one
+  if (D.people.some(p => p.name.includes('@') && p.name === $('who').value)) $('me').requestSubmit();
 };
 $('me').onsubmit = async e => {
   e.preventDefault();
@@ -510,7 +511,9 @@ $('me').onsubmit = async e => {
     $('gift').hidden = false;
     return;
   }
-  $('hint').textContent = p ? '' : 'Для цього імені немає особистої статистики. Якщо це одрук, вибери ім\'я з підказок.';
+  const namesake = p && !p.name.includes('@') && D.people.some(other => other.name.startsWith(p.name + ' '));
+  $('hint').textContent = namesake ? 'Є й інші учасники з таким ім\'ям. Якщо це не ти, вибери себе з підказок.'
+    : p ? '' : 'Для цього імені немає особистої статистики. Якщо це одрук, вибери ім\'я з підказок.';
   const blocks = personal(p);
   story(blocks).toBlob(blob => {
     // the field may have been cleared while the picture was drawn
