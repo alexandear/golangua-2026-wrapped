@@ -6,13 +6,14 @@ import (
 	"cmp"
 	_ "embed"
 	"encoding/csv"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"flag"
 	"fmt"
 	"html"
 	"io"
-	"log"
+	"log/slog"
 	"maps"
 	"os"
 	"path/filepath"
@@ -181,7 +182,8 @@ func main() {
 	flag.Parse()
 
 	if err := run(*history, *out); err != nil {
-		log.Fatal(err)
+		slog.Error("cannot build the page", "err", err)
+		os.Exit(1)
 	}
 }
 
@@ -226,8 +228,8 @@ func run(history, out string) error {
 	data.Reactors = topPeople(act.given, names, maxReactors)
 	peak := slices.Max(act.hours[:])
 	data.PeakHour = [2]int{slices.Index(act.hours[:], peak), peak}
-	// json.Marshal escapes "<", so the result is safe inside a script element.
-	encoded, err := json.Marshal(data)
+	// escaping makes the result safe inside a script element
+	encoded, err := json.Marshal(data, jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
 	if err != nil {
 		return err
 	}
@@ -330,22 +332,28 @@ func readActivity(path string) (activity, error) {
 
 	type message struct {
 		Type   string `json:"_"`
-		ID     int
-		Date   int64
+		ID     int    `json:"ID"`
+		Date   int64  `json:"Date"`
 		FromID struct {
-			UserID int64 `json:",string"`
-		}
+			UserID int64 `json:"UserID,string"`
+		} `json:"FromID"`
 		Reactions struct {
-			Results []struct{ Count int }
+			Results []struct {
+				Count int `json:"Count"`
+			} `json:"Results"`
 			// only a few of the latest reactors are listed for a popular message
-			RecentReactions []struct{ PeerID struct{ UserID int64 } }
-		}
+			RecentReactions []struct {
+				PeerID struct {
+					UserID int64 `json:"UserID"`
+				} `json:"PeerID"`
+			} `json:"RecentReactions"`
+		} `json:"Reactions"`
 	}
 	var messages []message
 	members := make(map[int64]bool)
-	for dec := json.NewDecoder(bytes.NewReader(raw)); ; {
+	for dec := jsontext.NewDecoder(bytes.NewReader(raw)); ; {
 		var m message
-		if err := dec.Decode(&m); errors.Is(err, io.EOF) {
+		if err := json.UnmarshalDecode(dec, &m); errors.Is(err, io.EOF) {
 			break
 		} else if err != nil {
 			return act, err
