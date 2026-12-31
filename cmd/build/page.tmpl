@@ -76,6 +76,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .stories img,#share img,#mine img{display:block;width:100%;border-radius:4px}
 #me{display:flex;flex-wrap:wrap;gap:8px}
 #me input{flex:1;min-width:12rem;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px}
+#me button{padding:8px 16px;color:var(--link);font-weight:700}
 .stories button{border:0;background:none;padding:0}
 #gallery{margin:auto;border:0;background:none;color:#fff;text-align:center;max-width:100vw;max-height:100dvh;padding:8px;overflow:hidden}
 #gallery::backdrop{background:rgba(0,0,0,.85)}
@@ -267,6 +268,7 @@ fmt.Println(b)</pre>
 <h3>Твій рік у GolangUA</h3>
 <form id="me">
 <input id="who" list="people" required aria-label="Ім'я або нік" placeholder="Ім'я або @нік" autocomplete="off">
+<button title="Показати картинку">Показати</button>
 </form>
 <datalist id="people"></datalist>
 <p class="note" id="hint" aria-live="polite"></p>
@@ -486,7 +488,8 @@ function personal(p) {
   ];
 }
 $('gift').onclick = () => $('who').focus();
-// picking a suggestion is enough, Enter submits anything typed by hand
+// picking a suggestion is enough, the button submits anything typed by hand:
+// Safari spends the first Enter on closing the suggestions
 $('who').oninput = () => {
   if (!$('who').value) {
     $('mine').hidden = true;
