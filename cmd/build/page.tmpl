@@ -605,7 +605,7 @@ $('out').textContent = [
   '',
   `Активний місяць: ${month(Math.max(...months))}`,
   `Спокійний місяць: ${month(Math.min(...months))}`,
-  `Повна тиша: нуль повідомлень за ${D.days.filter(([n]) => !n).length} днів`,
+  `Повна тиша: ${D.days.filter(([n]) => !n).length} днів з ${D.days.length} в чаті не написали жодного повідомлення`,
   `Найактивніший день тижня: ${weekday}, ${plural(weekdayN)}`,
   `Піковий час, щоб поспілкуватися: ${D.peakHour[0]}:00, ${plural(D.peakHour[1])}`,
 ].join('\n');
