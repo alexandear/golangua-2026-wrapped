@@ -26,9 +26,10 @@ raw messages, user IDs, full last names, dead links and wrong plural forms.
 
 `.github/workflows/pages.yml` publishes <https://alexandear.github.io/golangua-2026-wrapped/>.
 
-- A push to `main` deploys when it changes `web/index.html` or the workflow itself. The workflow can also be run manually.
+- A push to `main` deploys when it changes `web/index.html`, `web/og.png` or the workflow itself. The workflow can also be run manually.
 - A change to `page.tmpl` or `cmd/build` reaches the site only after you rebuild and commit `web/index.html`.
-- Only `web/index.html` is published. Inline any new asset, or add it to the `_site` copy step and the `paths` filter.
+- Only `web/index.html` and the link preview `web/og.png` are published. The preview is a hand-made image: update it when its numbers change.
+- Inline any new asset, or add it to the `_site` copy step and the `paths` filter.
 - Pin actions to commit hashes and keep the version in a trailing comment.
 
 ## Git

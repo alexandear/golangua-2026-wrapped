@@ -58,6 +58,6 @@ They also run on every pull request and push to `main`, together with these stat
 
 ## Deploying to GitHub Pages
 
-Each time a push to `main` changes `web/index.html`, the site is automatically deployed
+Each time a push to `main` changes `web/index.html` or the link preview `web/og.png`, the site is automatically deployed
 by `.github/workflows/pages.yml`. The workflow can also be run manually from the
 [Actions tab](https://github.com/alexandear/golangua-2026-wrapped/actions/workflows/pages.yml).
