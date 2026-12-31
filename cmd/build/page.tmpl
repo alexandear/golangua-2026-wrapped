@@ -789,11 +789,15 @@ document.querySelector('.columns').prepend(...[...document.querySelectorAll('mai
 }));
 
 // a block still locked behind a quiz cannot be scrolled to, so go to that quiz
+const lockingQuiz = hash => {
+  const locked = hash && $(hash.slice(1))?.closest('[data-after][hidden]');
+  return locked ? document.querySelector(`.quiz[data-name="${locked.dataset.after}"]`) : null;
+};
+lockingQuiz(location.hash)?.scrollIntoView();
 document.querySelector('.columns').onclick = e => {
-  const locked = e.target.hash && $(e.target.hash.slice(1))?.closest('[data-after][hidden]');
-  if (!locked) return;
+  const quiz = lockingQuiz(e.target.hash);
+  if (!quiz) return;
   e.preventDefault();
-  const quiz = document.querySelector(`.quiz[data-name="${locked.dataset.after}"]`);
   // leaves the 2025 view, where the quiz is not displayed
   location.hash = quiz.closest('section').id;
   quiz.scrollIntoView();
