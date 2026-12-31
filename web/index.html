@@ -795,7 +795,9 @@ async function showResult(quizzes, passed) {
 let storage = {};
 try { storage = localStorage; } catch {}
 // picked option texts by quiz name, null for a skipped quiz
-const saved = JSON.parse(storage.quiz || '{}');
+const saved = {};
+// other sites on alexandear.github.io may store anything under this key
+try { Object.assign(saved, JSON.parse(storage.quiz)); } catch {}
 $('reset').onclick = () => {
   delete storage.quiz;
   location.reload();
@@ -841,7 +843,7 @@ document.querySelectorAll('.quiz').forEach(quiz => {
   // otherwise Firefox keeps the buttons disabled after a reset reloads the page
   [...opts, skip].forEach(b => b.setAttribute('autocomplete', 'off'));
   if (name in saved) {
-    opts.forEach(b => { if (saved[name]?.includes(b.textContent)) picked.add(b); });
+    opts.forEach(b => { if ([saved[name]].flat().includes(b.textContent)) picked.add(b); });
     // ignore a save made for options that have changed since
     if (saved[name] === null || picked.size === wanted.length) answer(saved[name] === null);
     else picked.clear();
