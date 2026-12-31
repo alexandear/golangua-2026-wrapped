@@ -78,12 +78,13 @@ button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px
 .stories img,#share img,#mine img{display:block;width:100%;border-radius:4px}
 #me{display:flex;flex-wrap:wrap;gap:8px}
 #me input{flex:1;min-width:12rem;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px}
-#me button{padding:8px 16px;color:var(--link);font-weight:700}
-.stories button{border:0;background:none;padding:0}
+#me button{padding:8px 16px;border:0;background:var(--brand);color:#fff;font-weight:700}
+.stories button,#share,#mine{border:0;background:none;padding:0}
 #gallery{margin:auto;border:0;background:none;color:#fff;text-align:center;max-width:100vw;max-height:100dvh;padding:8px;overflow:hidden}
 #gallery::backdrop{background:rgba(0,0,0,.85)}
 #gallery img{display:block;margin:0 auto 8px;max-width:100%;max-height:calc(100dvh - 72px);border-radius:4px;touch-action:pan-y}
 #gallery button,#gallery a{display:inline-block;min-width:3rem;padding:8px 12px;border:0;background:none;color:#fff}
+#gallery [hidden]{display:none}
 #y2025,body:has(#y2025:target) main:not(#y2025){display:none}
 #y2025:target{display:block}
 .md h2{margin-top:32px}
@@ -294,7 +295,7 @@ fmt.Println(b)</pre>
 <h3>Твій рік у GolangUA</h3>
 <form id="me">
 <input id="who" list="people" required aria-label="Ім'я або нік" placeholder="Ім'я або @нік" autocomplete="off">
-<button title="Показати картинку">Показати</button>
+<button title="Згенерувати картинку">Згенерувати</button>
 </form>
 <datalist id="people"></datalist>
 <p class="note" id="hint" aria-live="polite"></p>
@@ -303,7 +304,7 @@ fmt.Println(b)</pre>
 Яким був твій рік у GolangUA?
 
 Введи свій нік і отримай картинку: повідомлення, реакції та улюблені канали.</button>
-<a id="mine" title="Завантажити картинку" hidden><img alt=""></a>
+<button type="button" id="mine" title="Відкрити картинку" hidden><img alt=""></button>
 </div>
 </div>
 </section>
@@ -354,7 +355,7 @@ fmt.Println(b)</pre>
 </div>
 <div class="actions">
 <button id="teaser" title="Перейти до тесту"></button>
-<a id="share" download="golangua-2026-result.png" title="Завантажити картинку" hidden><img alt="Картинка з результатом тесту"></a>
+<button id="share" title="Відкрити картинку" hidden><img alt="Картинка з результатом тесту" data-file="golangua-2026-result.png"></button>
 <button id="reset" title="Скинути варіанти відповідей">git reset --hard</button>
 </div>
 </section>
@@ -648,8 +649,9 @@ function stories(quizzes) {
   pages.forEach((blocks, i) => {
     const img = el('img');
     img.alt = [`Сторіз ${i + 1}`, ...blocks.map(b => b.text)].join('\n');
+    img.dataset.file = `golangua-2026-${i + 1}.png`;
     const thumb = el('button');
-    thumb.onclick = () => { view(i); $('gallery').showModal(); };
+    thumb.onclick = () => openGallery($('stories').querySelectorAll('img'), i);
     thumb.append(img);
     $('stories').append(thumb);
     story(blocks).toBlob(blob => img.src = URL.createObjectURL(blob));
@@ -713,6 +715,7 @@ $('me').onsubmit = async e => {
     $('gift').hidden = false;
     return;
   }
+  if (p) $('who').value = p.name;
   const namesake = p && !p.name.includes('@') && D.people.some(other => other.name.startsWith(p.name + ' '));
   $('hint').textContent = namesake ? 'Є й інші учасники з таким ім\'ям. Якщо це не ти, вибери себе з підказок.'
     : p ? '' : 'Для цього імені немає особистої статистики. Якщо це одрук, вибери ім\'я з підказок.';
@@ -720,13 +723,14 @@ $('me').onsubmit = async e => {
   story(blocks).toBlob(blob => {
     // the field may have been cleared while the picture was drawn
     if (!$('who').value) return;
-    URL.revokeObjectURL($('mine').href);
-    $('mine').href = $('mine').firstChild.src = URL.createObjectURL(blob);
-    $('mine').firstChild.alt = blocks.map(b => b.text).join('\n');
+    const img = $('mine').firstChild;
+    URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(blob);
+    img.alt = blocks.map(b => b.text).join('\n');
     // the username, or the name of one who has none
     const owner = p ? p.name.split('@')[1] ?? p.name : $('who').value.replace('@', '');
     const slug = owner.replace(/[^\p{L}\p{M}\p{N}_]+/gu, '-').replace(/^-|-$/g, '');
-    $('mine').download = `golangua-2026-wrapped-${slug}.png`;
+    img.dataset.file = `golangua-2026-wrapped-${slug}.png`;
     $('mine').hidden = false;
     $('gift').hidden = true;
   });
@@ -788,7 +792,7 @@ async function showResult(quizzes, passed) {
     {text: 'Перевір себе: alexandear.github.io/golangua-2026-wrapped', size: 30, color: '#b4e6f7', foot: true},
   ]);
   canvas.toBlob(blob => {
-    $('share').href = $('share').firstChild.src = URL.createObjectURL(blob);
+    $('share').firstChild.src = URL.createObjectURL(blob);
     $('share').hidden = false;
   });
 }
@@ -1023,16 +1027,21 @@ addEventListener('pointerover', ({target}) => {
 // header navigation
 document.querySelector('.brand img').decode().then(() => stories([...document.querySelectorAll('.quiz')]));
 
-const fileName = i => `golangua-2026-${i + 1}.png`;
-let current = 0;
+let images = [], current = 0;
 function view(i) {
-  const images = $('stories').querySelectorAll('img');
   current = (i + images.length) % images.length;
-  const {src, alt} = images[current];
+  const {src, alt, dataset} = images[current];
   Object.assign($('shot'), {src, alt});
-  Object.assign($('save'), {href: src, download: fileName(current)});
+  Object.assign($('save'), {href: src, download: dataset.file});
   $('pos').textContent = `${current + 1} з ${images.length}`;
 }
+function openGallery(list, i = 0) {
+  images = list;
+  for (const id of ['prev', 'pos', 'next']) $(id).hidden = images.length < 2;
+  view(i);
+  $('gallery').showModal();
+}
+for (const id of ['mine', 'share']) $(id).onclick = () => openGallery($(id).querySelectorAll('img'));
 $('prev').onclick = () => view(current - 1);
 $('next').onclick = () => view(current + 1);
 $('close').onclick = () => $('gallery').close();
@@ -1053,7 +1062,7 @@ $('shot').ondragstart = () => false;
 $('all').onclick = e => {
   e.preventDefault();
   // Chrome drops downloads after the tenth within a second
-  $('stories').querySelectorAll('img[src]').forEach((img, i) => setTimeout(() => Object.assign(el('a'), {href: img.src, download: fileName(i)}).click(), i * 150));
+  $('stories').querySelectorAll('img[src]').forEach((img, i) => setTimeout(() => Object.assign(el('a'), {href: img.src, download: img.dataset.file}).click(), i * 150));
 };
 
 const drawer = $('drawer');
