@@ -157,7 +157,7 @@ footer a{color:#fff}
 
 <section id="overview" data-name="Огляд">
 <h1>GolangUA 2026 Wrapped</h1>
-<p class="lead">Що відбулося <a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">в чаті української Go-спільноти</a> за 2026 рік. Про 2025 рік читайте <a href="#y2025">тут</a>.</p>
+<p class="lead">Що відбулося <a href="https://t.me/golang_ua_official" target="_blank" rel="noopener">в чаті української Go-спільноти</a> за 2026 рік. Про 2025 рік читай <a href="#y2025">тут</a>.</p>
 <p class="note" id="asof"></p>
 <div class="term run">
 <button id="run" title="Перезапустити анімацію">Run</button>
@@ -168,7 +168,7 @@ footer a{color:#fff}
 
 <div class="card reveal quiz" data-name="TestRecordYear" data-fact="2026 рік став абсолютним рекордом за кількістю повідомлень з моменту заснування чату. Це майже вчетверо більше повідомлень, ніж у 2022.">
 <p class="meta">$ go test -run TestRecordYear</p>
-<p>Як думаєте, в якому році в чаті настрочили найбільше повідомлень?</p>
+<p>Як думаєш, в якому році в чаті настрочили найбільше повідомлень?</p>
 <div class="opts"><button>2023</button><button>2024</button><button>2025</button><button data-ok>2026</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
@@ -178,7 +178,7 @@ footer a{color:#fff}
 </div>
 <div class="card reveal quiz" data-name="TestAppend" data-fact="make дає слайс `a` len=2 cap=4. Місце ще є, тому append записує 3 в той самий масив і повертає слайс `b` довжиною 3. Довжина `a` не змінилася, тож трійку він не бачить. Зате `a[0] = 1` змінить і `b[0]`, бо вони мають спільний масив.">
 <p class="meta">$ go test -run TestAppend</p>
-<p>Перевіримо вашу уважність, тест публікувався в каналі "interview preparation". Що виведе даний код?</p>
+<p>Перевіримо твою уважність, тест публікувався в каналі "interview preparation". Що виведе даний код?</p>
 <pre class="term">a := make([]int, 2, 4)
 b := append(a, 3)
 
@@ -188,7 +188,7 @@ fmt.Println(b)</pre>
 [0 0 3]</button><button>[0 0 0 0]
 [0 0 0 0 3]</button><button>Залежить від
 фази місяця</button><button data-ok>[0 0]
-[0 0 3]</button><button>panic: пишіть
+[0 0 3]</button><button>panic: пиши
 на Rust</button><button>[]
 [3]</button></div>
 <p class="note" data-after="TestAppend" hidden><a href="https://go.dev/play/p/v4IqPVBS2BZ" target="_blank" rel="noopener">Перевірити в Go Playground</a> · <a href="https://t.me/golang_ua_official/37569/130990" target="_blank" rel="noopener">Оригінал повідомлення</a></p>
@@ -563,7 +563,7 @@ function report() {
   if (left) {
     $('teaser').textContent = `🎁\nЯке в тебе гоферське звання?\n\nПройди тести й отримай картинку з результатом.\n\nЗалишилось: ${left}`;
     $('teaser').onclick = () => quizzes.find(q => !q.dataset.status).scrollIntoView();
-    $('report').textContent = `// дайте відповідь на всі quiz або пропустіть їх, і тут з'явиться результат\n// залишилось: ${left} з ${quizzes.length}`;
+    $('report').textContent = `// дай відповідь на всі quiz або пропусти їх, і тут з'явиться результат\n// залишилось: ${left} з ${quizzes.length}`;
     return;
   }
   const count = status => quizzes.filter(q => q.dataset.status === status).length;
@@ -577,7 +577,7 @@ function report() {
     `неправильно: ${count('FAIL')}`,
     `пропущено: ${count('SKIP')}`,
     `звання: ${rank(count('PASS'))}`,
-    ...count('PASS') === quizzes.length ? ['', 'Усе вгадано! Ви справжній фанат GolangUA, який читає всі повідомлення.'] : [],
+    ...count('PASS') === quizzes.length ? ['', 'Усе вгадано! Ти справжній фанат GolangUA, який читає всі повідомлення.'] : [],
   ].join('\n');
   showResult(quizzes, count('PASS'));
 }
