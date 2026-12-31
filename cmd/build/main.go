@@ -115,7 +115,6 @@ type conversation struct {
 type stats struct {
 	Meta struct {
 		TotalMessages int `json:"total_messages"`
-		Authors       int `json:"authors"`
 	} `json:"meta"`
 	Channels []struct {
 		ID      int     `json:"id"`
@@ -168,7 +167,7 @@ type person struct {
 type pageData struct {
 	AsOf     int64    `json:"asOf"`    // Unix time of the newest message
 	Members  int      `json:"members"` // wrote or joined during the year
-	Authors  int      `json:"authors"`
+	Authors  int      `json:"authors"` // people who wrote, without bots
 	Channels [][2]any `json:"channels"`
 	PeakHour [2]int   `json:"peakHour"` // Kyiv hour and its message count
 	Top      [][2]any `json:"top"`      // most active authors
@@ -268,6 +267,12 @@ func run(history, out string) error {
 	for id, u := range users {
 		if _, ok := names[id]; !ok {
 			names[id] = u.name(id)
+		}
+	}
+	for id := range act.written {
+		// ID 0 stands for messages sent on behalf of a chat
+		if id != "0" && !users[id].IsBot {
+			data.Authors++
 		}
 	}
 	channels := make(map[int]string)
@@ -575,7 +580,6 @@ func readActivity(path string, reactors map[int][]string) (activity, error) {
 func newPageData(st stats, days map[string]day) (pageData, error) {
 	var data pageData
 
-	data.Authors = st.Meta.Authors
 	for _, c := range st.Channels[:min(maxChannels, len(st.Channels))] {
 		data.Channels = append(data.Channels, [2]any{c.Name, c.Percent})
 	}
