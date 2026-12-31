@@ -166,7 +166,7 @@ footer a{color:#fff}
 </div>
 <div class="card reveal quiz" data-name="TestAppend" data-fact="make дає слайс `a` len=2 cap=4. Місце ще є, тому append записує 3 в той самий масив і повертає слайс `b` довжиною 3. Довжина `a` не змінилася, тож трійку він не бачить. Зате `a[0] = 1` змінить і `b[0]`, бо вони мають спільний масив.">
 <p class="meta">$ go test -run TestAppend</p>
-<p>Перевіримо вашу уважність, тест публікувався в каналі "learning". Що виведе даний код?</p>
+<p>Перевіримо вашу уважність, тест публікувався в каналі "interview preparation". Що виведе даний код?</p>
 <pre class="term">a := make([]int, 2, 4)
 b := append(a, 3)
 
@@ -210,16 +210,16 @@ fmt.Println(b)</pre>
 <ol class="posts" id="spikes"></ol>
 </div>
 
-<div class="card reveal quiz" data-name="TestLongestConversation" data-fact="12 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
+<div class="card reveal quiz" data-name="TestLongestConversation" data-fact="У ніч з 12 на 13 березня 15 людей понад 5 годин не могли зупинитися й написали 466 повідомлень. А найдовше чат мовчав 62 години, починаючи з 29 листопада.">
 <p class="meta">$ go test -run TestLongestConversation</p>
-<p>12 березня тривала найдовша розмова. Скільки повідомлень було написано?</p>
+<p>У ніч з 12 на 13 березня тривала найбільша розмова. Скільки повідомлень було написано?</p>
 <div class="opts"><button>120</button><button>285</button><button data-ok>466</button><button>610</button></div>
 <div class="result" aria-live="polite"></div>
 <button class="skip">Пропустити</button>
 </div>
 
 <div data-after="TestLongestConversation" hidden>
-<h3 class="reveal">Найдовші розмови</h3>
+<h3 class="reveal">Найбільші розмови</h3>
 <p class="note reveal">Розмовою вважаємо повідомлення в одній темі, між якими минало не більше 30 хвилин.</p>
 <ol class="posts" id="talks"></ol>
 </div>
@@ -576,7 +576,7 @@ function bars(box, rows) {
   }
 }
 // the builder reads only this year's dump, so earlier years are typed in
-const years = [['2018', 300], ['2019', 816], ['2020', 1317], ['2021', 2171], ['2022', 9678], ['2023', 17342], ['2024', 26306], ['2025', 26489], ['2026', D.days.reduce((sum, [n]) => sum + n, 0)]];
+const years = [['2018', 300], ['2019', 816], ['2020', 1317], ['2021', 2171], ['2022', 9678], ['2023', 17342], ['2024', 26306], ['2025', 26498], ['2026', D.days.reduce((sum, [n]) => sum + n, 0)]];
 bars('years', years.map(([year, n]) => [year, n, fmt(n)]));
 bars('reacted', D.reacted.map(([name, n]) => [name, n, fmt(n)]));
 bars('reactors', D.reactors.map(([name, n]) => [name, n, fmt(n)]));
